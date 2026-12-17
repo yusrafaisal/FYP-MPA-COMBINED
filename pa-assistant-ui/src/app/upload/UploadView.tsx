@@ -1,18 +1,21 @@
 "use client";
 
 import Link from "next/link";
+import { useSearchParams } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { CircleCheck, CircleX, FileUp, LoaderCircle, Sparkles } from "lucide-react";
 import { USING_MOCK, api } from "@/lib/api";
+import { PAYERS } from "@/lib/labels";
 import type { Run } from "@/lib/types";
-
-const PAYERS = ["UnitedHealthcare", "Cigna", "Humana", "Blue Shield of California", "Blue Shield of California Medi-Cal"];
 
 /** KB reviewer: upload a payer PDF. The ONLY action in the app that runs the extractor (OpenAI credits). */
 export default function UploadView() {
+  // "Policies requested" on the dashboard opens this page as /upload?payer=...&drug=... so the form starts filled in.
+  const params = useSearchParams();
+  const askedPayer = params.get("payer") ?? "";
   const [file, setFile] = useState<File | null>(null);
-  const [payer, setPayer] = useState(PAYERS[0]);
-  const [drug, setDrug] = useState("");
+  const [payer, setPayer] = useState(PAYERS.includes(askedPayer) ? askedPayer : PAYERS[0]);
+  const [drug, setDrug] = useState(params.get("drug") ?? "");
   const [runId, setRunId] = useState<string | null>(null);
   const [run, setRun] = useState<Run | null>(null);
   const [busy, setBusy] = useState(false);

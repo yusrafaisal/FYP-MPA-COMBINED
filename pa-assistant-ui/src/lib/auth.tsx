@@ -48,11 +48,12 @@ export const ROLE_LABEL: Record<Role, string> = {
 };
 
 /** Which pages each role can open. From the SDS: section 4.5 role table and section 8 navigation.
- *  Audit log goes to admin (the SDS names no role for it; agreed with Yusra). */
+ *  Audit log goes to admin (the SDS names no role for it; agreed with Yusra).
+ *  Dec 2026: admin also gets Patients, only to generate PA requests; clinic staff work from the dashboard's requests. */
 export const ROLE_PAGES: Record<Role, string[]> = {
-  clinic_staff: ["/home", "/patients", "/evaluations", "/rule-records"],
+  clinic_staff: ["/home", "/evaluations", "/rule-records"],
   kb_reviewer: ["/review", "/rule-records", "/upload"],
-  admin: ["/users", "/audit"],
+  admin: ["/users", "/audit", "/patients"],
 };
 
 /** Where each role lands after login (SDS section 8). */

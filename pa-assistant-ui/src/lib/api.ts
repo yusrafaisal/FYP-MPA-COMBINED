@@ -4,9 +4,11 @@
 // Routes and shapes: contracts/api.md (C5).
 
 import type {
-  AdminUser, AuditRow, Evaluation, EvaluationSummary, ImportResult, PatientSummary, ReviewDecision,
-  ReviewItem, Role, RuleRecordDetail, RuleRecordSummary, Run, User,
+  AdminUser, AuditRow, Evaluation, EvaluationSummary, ImportResult, NeededPolicy, PaOptions, PaRequest, PatientSummary,
+  RequestPatient, ReviewDecision, ReviewItem, Role, RuleRecordDetail, RuleRecordSummary, Run, User,
 } from "./types";
+import { PAYERS, payerChoice } from "./labels";
+import { activeLatest } from "./records";
 import patientsJson from "@/mock/patients.json";
 import recordsJson from "@/mock/rule_records.json";
 import e1 from "@/mock/evaluations/SYN-RA-0001.json";
@@ -56,6 +58,7 @@ const MOCK_EVALS = [e1, e2, e3, e4, e5, e6] as unknown as Evaluation[];
 const K = {
   session: "pa_mock_session", done: "pa_mock_evaluated", imported: "pa_mock_imported", decisions: "pa_mock_decisions",
   approvals: "pa_mock_approvals", users: "pa_mock_users", audit: "pa_mock_audit", runs: "pa_mock_runs",
+  requests: "pa_mock_requests",
 };
 const wait = (ms: number) => new Promise((r) => setTimeout(r, ms));
 const now = () => new Date().toISOString();
@@ -131,6 +134,28 @@ function mergedRecords(): RuleRecordSummary[] {
   const a = load<Record<string, { by: string; at: string }>>(K.approvals, {});
   return (recordsJson as RuleRecordSummary[]).map((r) => (a[r.record_id] ? { ...r, status: "active" as const } : r));
 }
+
+// ---- PA requests, sample mode: kept in this browser only. A request has a rule record when an approved (active) record exists.
+type StoredRequest = { request_id: string; patient_id: string; drug: string; payer: string; created_by: string; created_at: string };
+const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
+const mockPatients = () => [...load<PatientSummary[]>(K.imported, []), ...(patientsJson as PatientSummary[])];
+function mockRecordFor(drug: string, payer: string): RuleRecordSummary | undefined {
+  return activeLatest(mergedRecords()).find((r) => norm(r.drug) === norm(drug) && payerChoice(r.payer, r.plan_type) === payer);
+}
+function mockRequestOut(s: StoredRequest): PaRequest {
+  const p = mockPatients().find((x) => x.patient_id === s.patient_id);
+  const rec = mockRecordFor(s.drug, s.payer);
+  const done = load<Record<string, EvaluationSummary>>(K.done, {})[s.patient_id];
+  const last = rec && done && done.created_at >= s.created_at ? done : null;
+  return {
+    request_id: s.request_id,
+    patient: { patient_id: s.patient_id, display_name: p?.display_name ?? s.patient_id, age: p?.age ?? null, sex: p?.sex ?? null,
+      disease: p?.disease ?? null, icd10: p?.icd10 ?? null },
+    drug: s.drug, payer: s.payer, created_at: s.created_at, created_by: s.created_by,
+    record_id: rec?.record_id ?? null, state: last ? "checked" : rec ? "waiting" : "no_record", last_evaluation: last,
+  };
+}
+const mockRequests = () => load<StoredRequest[]>(K.requests, []).map(mockRequestOut).sort((a, b) => b.created_at.localeCompare(a.created_at));
 
 function staticUsers(): AdminUser[] {
   return DEMO_USERS.map((u) => ({ id: u.id, username: u.username, display_name: u.display_name, role: u.role,
@@ -333,6 +358,75 @@ export const api = {
       step: steps[Math.min(steps.length - 1, Math.floor(progress / 17))], record_id: null, error: null };
   },
 
+  // ---------------------------------------------------------------- PA requests
+  // Admin makes them, clinic staff check the chart, the KB reviewer sees which policies are missing.
+
+  async paOptions(): Promise<PaOptions> {
+    if (!USING_MOCK) return call<PaOptions>("/pa-requests/options");
+    mockAllow("admin");
+    return { drugs: [...new Set((recordsJson as RuleRecordSummary[]).map((r) => r.drug))].sort(), payers: PAYERS };
+  },
+
+  async listRequestPatients(): Promise<RequestPatient[]> {
+    if (!USING_MOCK) return (await call<{ items: RequestPatient[] }>("/pa-requests/patients")).items;
+    mockAllow("admin");
+    await wait(200);
+    const open = mockRequests().filter((r) => r.state !== "checked");
+    return mockPatients().map((p) => ({
+      patient_id: p.patient_id, display_name: p.display_name, sex: p.sex, birth_date: p.birth_date, age: p.age, disease: p.disease,
+      icd10: p.icd10, requested_drug: p.requested_drug, payer: p.payer, plan_type: p.plan_type, request_date: p.request_date,
+      requests: open.filter((r) => r.patient.patient_id === p.patient_id)
+        .map((r) => ({ request_id: r.request_id, drug: r.drug, payer: r.payer, state: r.state })),
+    })).sort((a, b) => a.display_name.localeCompare(b.display_name));
+  },
+
+  async createPaRequest(body: { patient_id: string; drug: string; payer: string }): Promise<PaRequest> {
+    if (!USING_MOCK) return call<PaRequest>("/pa-requests", post(body));
+    const u = mockAllow("admin");
+    await wait(300);
+    const drug = body.drug.trim();
+    if (!drug) throw new ApiError(400, "BAD_DRUG", "Type the drug name.");
+    if (!PAYERS.includes(body.payer)) throw new ApiError(400, "BAD_PAYER", "Pick one of the listed insurers.");
+    if (mockRequests().some((r) => r.patient.patient_id === body.patient_id && r.payer === body.payer && norm(r.drug) === norm(drug) && r.state !== "checked")) {
+      throw new ApiError(409, "DUPLICATE_REQUEST", `This patient already has an open request for ${drug} with ${body.payer}.`);
+    }
+    const row: StoredRequest = { request_id: `req-${Date.now()}`, patient_id: body.patient_id, drug, payer: body.payer, created_by: u.username, created_at: now() };
+    save(K.requests, [...load<StoredRequest[]>(K.requests, []), row]);
+    audit("pa_request.create", `${body.patient_id} ${drug} ${body.payer}`);
+    return mockRequestOut(row);
+  },
+
+  async listPaRequests(): Promise<PaRequest[]> {
+    if (!USING_MOCK) return (await call<{ items: PaRequest[] }>("/pa-requests")).items;
+    mockAllow("clinic_staff");
+    await wait(200);
+    return mockRequests();
+  },
+
+  /** Runs the chart check for one request, against the approved rule record for its drug and payer. */
+  async checkPaRequest(request_id: string): Promise<Evaluation> {
+    if (!USING_MOCK) return call<Evaluation>(`/pa-requests/${encodeURIComponent(request_id)}/check`, { method: "POST" });
+    mockAllow("clinic_staff");
+    const r = mockRequests().find((x) => x.request_id === request_id);
+    if (!r) throw new ApiError(404, "NOT_FOUND", "No request with that id.");
+    if (!r.record_id) throw new ApiError(409, "NO_RECORD", `No rule record exists yet for ${r.drug} with ${r.payer}.`);
+    return api.createEvaluation(r.patient.patient_id);
+  },
+
+  async listNeededPolicies(): Promise<NeededPolicy[]> {
+    if (!USING_MOCK) return (await call<{ items: NeededPolicy[] }>("/pa-requests/needed")).items;
+    mockAllow("kb_reviewer");
+    const groups = new Map<string, NeededPolicy>();
+    for (const r of [...mockRequests()].reverse()) {
+      if (r.state !== "no_record") continue;
+      const k = `${r.payer}|${norm(r.drug)}`;
+      const g = groups.get(k) ?? { drug: r.drug, payer: r.payer, count: 0, since: r.created_at };
+      g.count += 1;
+      groups.set(k, g);
+    }
+    return [...groups.values()].sort((a, b) => a.since.localeCompare(b.since));
+  },
+
   // ---------------------------------------------------------------- users (admin)
   async listUsers(): Promise<AdminUser[]> {
     if (!USING_MOCK) return (await call<{ items: AdminUser[] }>("/users")).items;
@@ -385,5 +479,5 @@ export const api = {
 
 /** Clear everything done in sample mode (the "reset demo data" link on the login page). */
 export function resetMockData() {
-  for (const k of [K.done, K.imported, K.decisions, K.approvals, K.users, K.audit, K.runs]) localStorage.removeItem(k);
+  for (const k of [K.done, K.imported, K.decisions, K.approvals, K.users, K.audit, K.runs, K.requests]) localStorage.removeItem(k);
 }

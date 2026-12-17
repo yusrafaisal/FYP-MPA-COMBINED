@@ -1,15 +1,12 @@
 "use client";
 
-import Link from "next/link";
-import { useRouter, useSearchParams } from "next/navigation";
 import { useMemo, useState } from "react";
-import { CalendarDays, Search, Sparkles } from "lucide-react";
-import { USING_MOCK, api } from "@/lib/api";
-import { DISEASE, STATUS_LABEL, fmtDate, patientStatus, type PatientStatus } from "@/lib/labels";
+import { CalendarDays, Search } from "lucide-react";
+import { api } from "@/lib/api";
+import { DISEASE, fmtDate } from "@/lib/labels";
 import { useLoad } from "@/lib/useLoad";
-import { EvaluateButton } from "@/components/EvaluateButton";
-import { ImportPatient } from "@/components/ImportPatient";
-import { Avatar, LoadError, PayerChip, StatusPill } from "@/components/ui";
+import { GenerateRequest } from "@/components/GenerateRequest";
+import { Avatar, LoadError, PayerChip } from "@/components/ui";
 
 const FILTERS = [
   { id: "all", label: "Everyone" },
@@ -18,18 +15,12 @@ const FILTERS = [
   { id: "ad", label: "Atopic dermatitis" },
 ] as const;
 
-const STATUSES = Object.keys(STATUS_LABEL) as PatientStatus[];
 const PAGE_SIZE = 25;
 
+// Admin only: pick a patient and generate a PA request for a drug and an insurer.
 export default function PatientsView() {
-  const router = useRouter();
-  const params = useSearchParams();
-  // The dashboard tiles open this page as /patients?status=ready and so on.
-  const statusParam = params.get("status");
-  const status = STATUSES.includes(statusParam as PatientStatus) ? (statusParam as PatientStatus) : "all";
-
   const [version, setVersion] = useState(0);
-  const { data, error, loading } = useLoad(api.listPatients, [version]);
+  const { data, error, loading } = useLoad(api.listRequestPatients, [version]);
   const [q, setQ] = useState("");
   const [filter, setFilter] = useState<(typeof FILTERS)[number]["id"]>("all");
   const [page, setPage] = useState(0);
@@ -37,29 +28,23 @@ export default function PatientsView() {
   const rows = useMemo(() => (data ?? [])
     .filter((p) =>
       (filter === "all" || p.disease === filter) &&
-      (status === "all" || patientStatus(p) === status) &&
       `${p.display_name} ${p.patient_id} ${p.requested_drug} ${p.payer}`.toLowerCase().includes(q.toLowerCase()))
     // Newest request first.
     .sort((a, b) => b.request_date.localeCompare(a.request_date)),
-  [data, q, filter, status]);
+  [data, q, filter]);
 
   const pages = Math.max(1, Math.ceil(rows.length / PAGE_SIZE));
   const at = Math.min(page, pages - 1);
   const shown = rows.slice(at * PAGE_SIZE, (at + 1) * PAGE_SIZE);
-
-  function setStatus(s: string) {
-    setPage(0);
-    router.replace(s === "all" ? "/patients" : `/patients?status=${s}`, { scroll: false });
-  }
 
   return (
     <>
       <div className="rise mb-6 flex flex-wrap items-end justify-between gap-4">
         <div>
           <h1 className="text-4xl font-extrabold tracking-tight">Patients</h1>
+          <p className="mt-1.5 text-ink-soft">Pick a patient and generate a PA request for clinic staff.</p>
         </div>
         <div className="flex w-full flex-wrap items-center gap-3 sm:w-auto">
-        <ImportPatient onImported={() => setVersion((v) => v + 1)} />
         <label className="flex w-full items-center gap-2.5 rounded-full bg-white px-4 py-3 shadow-[var(--shadow-soft)] focus-within:ring-2 focus-within:ring-brand sm:w-80">
           <Search size={18} className="text-ink-soft" />
           <input value={q} onChange={(e) => { setQ(e.target.value); setPage(0); }} placeholder="Search name, drug or payer"
@@ -81,16 +66,9 @@ export default function PatientsView() {
             </button>
           );
         })}
-        <label className="ml-auto flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)]">
-          <span className="text-ink-soft">Status</span>
-          <select value={status} onChange={(e) => setStatus(e.target.value)} className="bg-transparent font-semibold outline-none">
-            <option value="all">All</option>
-            {STATUSES.map((s) => <option key={s} value={s}>{STATUS_LABEL[s]}</option>)}
-          </select>
-        </label>
       </div>
 
-      {error && <LoadError message={error} onRetry={() => setVersion((v) => v + 1)} back={{ href: "/home", label: "Back to dashboard" }} />}
+      {error && <LoadError message={error} onRetry={() => setVersion((v) => v + 1)} back={{ href: "/users", label: "Back to users" }} />}
       {loading && <p className="card p-6 text-ink-soft">Loading patients…</p>}
 
       <ul className="grid gap-3">
@@ -104,9 +82,6 @@ export default function PatientsView() {
                 <div className="min-w-0">
                   <p className="truncate font-bold">{p.display_name}</p>
                   <p className="truncate text-xs text-ink-soft">{p.age} y · {p.sex}</p>
-                  {USING_MOCK && p.scenario && (
-                    <p className="mt-1 inline-flex items-center gap-1 text-[11px] font-medium text-brand"><Sparkles size={11} /> {p.scenario}</p>
-                  )}
                 </div>
               </div>
               <div className="min-w-0">
@@ -114,21 +89,18 @@ export default function PatientsView() {
                 <p className="mt-1.5 flex items-center gap-1.5 text-xs text-ink-soft"><CalendarDays size={13} /> Requested {fmtDate(p.request_date)}</p>
               </div>
               <div className="min-w-0">
+                <p className="text-[10px] font-bold uppercase tracking-wider text-ink-soft">From the chart</p>
                 <p className="text-sm font-extrabold">{p.requested_drug}</p>
                 <div className="mt-1"><PayerChip payer={p.payer} plan={p.plan_type} /></div>
               </div>
-              <div className="flex items-center justify-end gap-3">
-                {p.last_evaluation ? (
-                  <>
-                    <Link href={`/evaluations/${p.last_evaluation.evaluation_id}`} title="Open the last result"><StatusPill e={p.last_evaluation} /></Link>
-                    <EvaluateButton patient={p} variant="small" />
-                  </>
-                ) : (
-                  <>
-                    {p.record_id && <span className="text-xs font-semibold text-ink-soft">Not checked yet</span>}
-                    <EvaluateButton patient={p} variant="small" />
-                  </>
-                )}
+              <div className="flex flex-wrap items-center justify-end gap-2">
+                {p.requests.map((r) => (
+                  <span key={r.request_id} title={r.state === "no_record" ? "No approved rule record yet; the KB reviewer has been asked for one" : "Waiting for clinic staff"}
+                    className={`rounded-full px-2.5 py-1 text-[11px] font-bold ${r.state === "no_record" ? "bg-butter text-butter-deep" : "bg-lavender text-lavender-deep"}`}>
+                    Requested: {r.drug} · {r.payer}
+                  </span>
+                ))}
+                <GenerateRequest patient={p} onDone={() => setVersion((v) => v + 1)} />
               </div>
             </li>
           );

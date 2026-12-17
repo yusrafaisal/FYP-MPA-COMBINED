@@ -1,5 +1,5 @@
 import { CircleCheck, CircleDashed, CircleMinus, CircleQuestionMark, CircleX, type LucideIcon } from "lucide-react";
-import type { PatientSummary, ReviewGroupId, SdsResult } from "./types";
+import type { PaRequest, ReviewGroupId, SdsResult } from "./types";
 
 // The five SDS labels. Each has a colour AND an icon, so it still reads in
 // black-and-white print or for colour-blind viewers.
@@ -91,11 +91,12 @@ export function phaseLabel(phase: string | null | undefined) {
   return phase.replace(/_/g, " ");
 }
 
-/** Where a patient stands, used by the dashboard tiles and the Patients filter so both always agree. */
+/** Where a request stands, used by the dashboard tiles and the request list so both always agree. */
 export type PatientStatus = "waiting" | "ready" | "docs" | "notmet" | "nopolicy";
-export function patientStatus(p: PatientSummary): PatientStatus {
-  const e = p.last_evaluation;
-  if (!e) return p.record_id ? "waiting" : "nopolicy";
+export function requestStatus(r: PaRequest): PatientStatus {
+  if (r.state === "no_record") return "nopolicy";
+  const e = r.last_evaluation;
+  if (!e) return "waiting";
   if (e.decision === "pass") return "ready";
   if (e.root_result_if_attested === "Not Met") return "notmet";
   return "docs";
@@ -105,5 +106,16 @@ export const STATUS_LABEL: Record<PatientStatus, string> = {
   ready: "Ready to submit",
   docs: "Need documents or review",
   notmet: "Don't meet policy",
-  nopolicy: "No policy on file",
+  nopolicy: "No rule record yet",
 };
+
+/** The five insurers the backend knows (same list as the Upload page). */
+export const PAYERS = ["UnitedHealthcare", "Cigna", "Humana", "Blue Shield of California", "Blue Shield of California Medi-Cal"];
+
+/** Best guess of the insurer in the list for a payer name and plan taken from a patient's chart. */
+export function payerChoice(payer: string, plan: string, choices: string[] = PAYERS) {
+  const p = payer.toLowerCase();
+  const want = p.includes("united") ? "UnitedHealthcare" : p.includes("cigna") ? "Cigna" : p.includes("humana") ? "Humana"
+    : p.includes("blue shield") ? (plan.toLowerCase().includes("medi") ? "Blue Shield of California Medi-Cal" : "Blue Shield of California") : "";
+  return choices.includes(want) ? want : choices[0] ?? "";
+}

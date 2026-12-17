@@ -54,6 +54,28 @@ The UI runs on sample data until the backend is up. Setting `NEXT_PUBLIC_API_URL
 | `GET /audit?limit=200` | admin | nothing | `200 {"items": [AuditRow]}`, newest first |
 | `GET /audit/verify` | admin | nothing | `200 {"ok": true, "checked": 128, "first_bad_id": null}` |
 
+## PA requests (added Dec 2026)
+
+Admin (Zara) generates a request for one patient, one drug and one insurer; clinic staff (Ayesha) check the chart; the KB reviewer (Daniyal) sees which policies are still missing. Whether a rule record exists is worked out on every read: it must be **active, in use, and uploaded in the app (source `upload` or `review`)**. Records from the `normalized` folder (source `repo`) never count.
+
+| Method and path | Who | Sends | Returns |
+|---|---|---|---|
+| `GET /pa-requests/options` | admin | nothing | `200 {"drugs": [string], "payers": [string]}` |
+| `GET /pa-requests/patients` | admin | nothing | `200 {"items": [RequestPatient]}` (no chart results) |
+| `POST /pa-requests` | admin | `{"patient_id", "drug", "payer"}` | `201 PaRequest`; `409 DUPLICATE_REQUEST`; `400 BAD_PAYER` / `BAD_DRUG` |
+| `GET /pa-requests` | clinic_staff | nothing | `200 {"items": [PaRequest]}`, newest first |
+| `POST /pa-requests/{id}/check` | clinic_staff | nothing | `201 Evaluation` (same as `POST /evaluations`); `409 NO_RECORD` while no active rule record exists |
+| `GET /pa-requests/needed` | kb_reviewer | nothing | `200 {"items": [{drug, payer, count, since}]}` requests with no rule record, grouped by drug + payer |
+
+```text
+PaRequest      { request_id, patient: {patient_id, display_name, age, sex, disease, icd10}, drug, payer, created_at, created_by,
+                 record_id,                       # the active rule record the check will use; null = none yet
+                 state,                           # no_record | waiting | checked
+                 last_evaluation: EvaluationSummary | null }
+RequestPatient { patient_id, display_name, sex, birth_date, age, disease, icd10, requested_drug, payer, plan_type, request_date,
+                 requests: [{request_id, drug, payer, state}] }          # open requests only
+```
+
 ## Shapes
 
 ```text

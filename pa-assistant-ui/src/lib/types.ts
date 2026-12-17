@@ -266,3 +266,41 @@ export interface ImportResult {
   patient: PatientSummary;
   notes: string[]; // plain sentences: what was read from the file and what was not found
 }
+
+// ---------------------------------------------------------------- PA requests (added Dec 2026)
+
+/** no_record = no approved rule record for this drug + payer yet; waiting = can be checked; checked = has a result */
+export type RequestState = "no_record" | "waiting" | "checked";
+
+export interface PaRequest {
+  request_id: string;
+  patient: { patient_id: string; display_name: string; age: number | null; sex: string | null; disease: string | null; icd10: string | null };
+  drug: string;
+  payer: string;
+  created_at: string;
+  created_by: string;
+  record_id: string | null; // the active rule record the check will use; null = none exists yet
+  state: RequestState;
+  last_evaluation: EvaluationSummary | null;
+}
+
+/** A patient as the admin sees them: no chart results, plus the open requests made for them. */
+export interface RequestPatient {
+  patient_id: string;
+  display_name: string;
+  sex: string;
+  birth_date: string;
+  age: number;
+  disease: "ra" | "asthma" | "ad";
+  icd10: string;
+  requested_drug: string;
+  payer: string;
+  plan_type: string;
+  request_date: string;
+  requests: { request_id: string; drug: string; payer: string; state: RequestState }[];
+}
+
+export interface PaOptions { drugs: string[]; payers: string[] }
+
+/** A policy somebody asked for that nobody has uploaded yet (shown to the KB reviewer). */
+export interface NeededPolicy { drug: string; payer: string; count: number; since: string }

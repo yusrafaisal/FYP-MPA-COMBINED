@@ -7,7 +7,7 @@ import {
 } from "lucide-react";
 import { api } from "@/lib/api";
 import { DISEASE, LABELS, LABEL_ORDER, fmtDate, phaseLabel, verdict } from "@/lib/labels";
-import type { CriterionNode, Evaluation, Evidence, GroupNode, OutstandingItem, SdsResult, TreeNode } from "@/lib/types";
+import type { CriterionNode, Evaluation, Evidence, GroupNode, OutstandingItem, PaRequest, SdsResult, TreeNode } from "@/lib/types";
 import { useLoad } from "@/lib/useLoad";
 import { EvaluateButton } from "@/components/EvaluateButton";
 import { Avatar, LoadError, PayerChip, ResultBadge, Ring } from "@/components/ui";
@@ -25,16 +25,21 @@ export default function EvaluationView() {
   const [version, setVersion] = useState(0);
   const ev = useLoad(() => api.getEvaluation(id), [id, version]);
   const pt = useLoad(async () => (ev.data ? api.getPatient(ev.data.patient_id) : null), [ev.data?.patient_id]);
+  // The request this result belongs to (same patient, same rule record family), so "Check again" can run it again.
+  const reqs = useLoad(api.listPaRequests, []);
+  const baseOf = (rid: string) => rid.replace(/__v\d+$/, "");
+  const request = ev.data ? (reqs.data ?? []).find((r) => r.patient.patient_id === ev.data!.patient_id
+    && r.record_id !== null && baseOf(r.record_id) === baseOf(ev.data!.record_id)) ?? null : null;
 
-  if (ev.error) return <LoadError message={ev.error} onRetry={() => setVersion((v) => v + 1)} back={{ href: "/patients", label: "Back to patients" }} />;
+  if (ev.error) return <LoadError message={ev.error} onRetry={() => setVersion((v) => v + 1)} back={{ href: "/home", label: "Back to dashboard" }} />;
   if (!ev.data) return <p className="card p-8 text-ink-soft">Loading result…</p>;
-  return <Result e={ev.data} patient={pt.data ?? null} />;
+  return <Result e={ev.data} patient={pt.data ?? null} request={request} />;
 }
 
-function Result({ e, patient }: { e: Evaluation; patient: Awaited<ReturnType<typeof api.getPatient>> | null }) {
+function Result({ e, patient, request }: { e: Evaluation; patient: Awaited<ReturnType<typeof api.getPatient>> | null; request: PaRequest | null }) {
   const v = verdict(e.root_result, e.root_result_if_attested);
   // Each "any one of these" group counts as ONE requirement, so a met group never shows its unused options as gaps.
-  const { counts, metThrough } = useMemo(() => requirementCounts(e.tree), [e.tree]);
+  const counts = useMemo(() => requirementCounts(e.tree), [e.tree]);
   const total = LABEL_ORDER.reduce((s, r) => s + counts[r], 0);
   const covered = useMemo(() => coveredKeys(e.tree), [e.tree]);
   const disease = patient ? DISEASE[patient.disease] : null;
@@ -46,7 +51,7 @@ function Result({ e, patient }: { e: Evaluation; patient: Awaited<ReturnType<typ
           <button onClick={() => window.print()} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)] hover:bg-ink hover:text-white">
             <Printer size={16} /> Print
           </button>
-          {patient && <EvaluateButton patient={patient} variant="small" label="Check again" />}
+          {request && <EvaluateButton request={request} variant="small" label="Check again" />}
         </div>
       </div>
 
@@ -65,26 +70,6 @@ function Result({ e, patient }: { e: Evaluation; patient: Awaited<ReturnType<typ
                   <span key={r} className={LABELS[r].fg}>{counts[r]} {r}</span>
                 ))}
               </p>
-              {metThrough.length > 0 && (
-                <div className="mt-3 max-w-xl">
-                  <p className="text-[10px] font-extrabold uppercase tracking-wider text-ink-soft">Met through</p>
-                  <ul className="mt-1 space-y-0.5 text-xs text-ink-soft">
-                    {metThrough.map((m, i) => (
-                      <li key={i} title={m.group ?? undefined} className="line-clamp-2">{m.options.join("; ")}</li>
-                    ))}
-                  </ul>
-                </div>
-              )}
-              <div className="mt-5 flex flex-wrap gap-3">
-                <div className="rounded-2xl bg-white/80 px-4 py-3 backdrop-blur" title="Counts the doctor's signed statements as Missing, because they are never in a chart.">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">Strict result</p>
-                  <div className="mt-1.5"><ResultBadge result={e.root_result} /></div>
-                </div>
-                <div className="rounded-2xl bg-white/80 px-4 py-3 backdrop-blur" title="Assumes the doctor signs those statements.">
-                  <p className="text-[11px] font-bold uppercase tracking-wider text-ink-soft">Once the doctor signs</p>
-                  <div className="mt-1.5"><ResultBadge result={e.root_result_if_attested} /></div>
-                </div>
-              </div>
             </div>
             <Ring size={168} stroke={18} segments={LABEL_ORDER.map((r) => ({ value: counts[r], color: LABELS[r].hex }))}>
               <span>
@@ -226,23 +211,16 @@ function coveredKeys(root: GroupNode) {
 }
 
 /** Counts for the ring and the headline. A group of the "any one of these" kind counts as ONE requirement with the
- *  group's own result; everything else is counted line by line. Also lists the option(s) that met each met group. */
+ *  group's own result; everything else is counted line by line. */
 function requirementCounts(root: GroupNode) {
   const counts = Object.fromEntries(LABEL_ORDER.map((r) => [r, 0])) as Record<SdsResult, number>;
-  const metThrough: { group: string | null; options: string[] }[] = [];
-  const texts = (n: TreeNode): string[] => (n.node_type === "criterion" ? [n.text] : n.children.flatMap(texts));
-  const optionText = (n: TreeNode) => (n.node_type === "criterion" ? n.text : (n.label ?? texts(n).join(" + ")));
   const walk = (n: TreeNode) => {
     if (n.node_type === "criterion") { counts[n.result] += 1; return; }
-    if (n.operator === "ANY") {
-      counts[n.result] += 1;
-      if (n.result === "Met") metThrough.push({ group: n.label, options: n.children.filter((c) => c.result === "Met").map(optionText) });
-      return;
-    }
+    if (n.operator === "ANY") { counts[n.result] += 1; return; }
     n.children.forEach(walk);
   };
   walk(root);
-  return { counts, metThrough };
+  return counts;
 }
 
 function Outstanding({ items, covered }: { items: OutstandingItem[]; covered: Set<string> }) {

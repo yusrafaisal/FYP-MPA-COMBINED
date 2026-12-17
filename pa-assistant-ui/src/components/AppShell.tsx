@@ -67,7 +67,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         <Link href={LANDING[user.role]}><Logo /></Link>
         <nav className="order-3 flex w-full gap-1.5 overflow-x-auto rounded-full bg-white/70 p-1.5 shadow-[var(--shadow-soft)] backdrop-blur md:order-none md:ml-6 md:w-auto">
           {NAV.filter((n) => allowed.includes(n.href)).map(({ href, label, icon: Icon }) => {
-            const active = section === href || (href === "/patients" && section === "/evaluations");
+            const active = section === href || (href === "/home" && section === "/evaluations");
             return (
               <Link key={href} href={href}
                 className={`flex items-center gap-2 whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${

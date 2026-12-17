@@ -94,6 +94,13 @@ def check_diagnosis(p, chart, ctx):
         return R(NOT_MET if chart["conditions"] else MISSING, "VALUE_FAILS" if chart["conditions"] else "NO_DATA",
                  "diagnosis not found on the problem list")
     evid = [ev(hits[-1])]
+    mind = p.get("min_duration_days")           # "diagnosis for at least N months": counted from the earliest start date on the problem list
+    if mind:
+        longest = max((days(c["onset"], ctx["as_of"]) for c in hits if c.get("onset")), default=None)
+        if longest is None:
+            return R(UNCLEAR, "INSUFFICIENT_DETAIL", "the diagnosis has no start date, so how long it has lasted cannot be checked: manual review", evid)
+        if longest < mind:
+            return R(NOT_MET, "VALUE_FAILS", f"diagnosis on the problem list for {longest} days; the policy needs {mind}", evid)
     sev = p.get("severity_rule")
     if not sev:
         return R(MET, "VALUE_OK", "diagnosis on the problem list", evid)
@@ -172,7 +179,7 @@ def _prior_dose_gated(p, chart, ctx):
     table, ics, ics_laba = V.v["ics_dose"]["products"], set(V.v["classes"]["ICS"]), set(V.v["classes"]["ICS_LABA"])
     thr, tag = _ics_threshold(ctx)
     need = p.get("min_days") or 0
-    partner = bool({"LABA", "LTRA"} & set(p.get("drug_classes") or []))
+    partner = bool({"LABA", "LTRA", "asthma_controllers"} & set(p.get("drug_classes") or []))
     meds = orders(chart, ctx, upto=ctx["start"])
     notes = N(ctx, tag) + (N(ctx, "MONTH_DAYS") if need else [])
     if re.search(r"controlled|adequate control", leaf_text(ctx)):

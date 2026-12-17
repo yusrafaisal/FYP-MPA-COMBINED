@@ -174,6 +174,8 @@ def _apply_fields(check: str, criterion: dict, params: dict, V, notes: list, rev
         why = HUMAN_FLAG.format(what=str(p["needs_human"]).strip().rstrip("."))
         params["wording_flags"] = list(params.get("wording_flags") or []) + [why]
         review.append(why)
+        if check == "response" and params.get("wording_flags"):
+            notes[:] = [n for n in notes if "used the disease's usual score" not in n]
     return params
 
 

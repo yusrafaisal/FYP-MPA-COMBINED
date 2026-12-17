@@ -16,7 +16,7 @@ from sqlalchemy import inspect
 
 from . import config, errors
 from .db import SessionLocal, engine, init_db
-from .routers import audit_log, auth, evaluations, patients, policies, records, users
+from .routers import audit_log, auth, evaluations, pa_requests, patients, policies, records, users
 from .seed import run_all as seed_all
 
 logging.basicConfig(level=logging.INFO, format="%(levelname)s %(name)s: %(message)s")
@@ -50,6 +50,7 @@ app.include_router(records.router)
 app.include_router(patients.router)
 app.include_router(evaluations.router)
 app.include_router(policies.router)
+app.include_router(pa_requests.router)
 
 
 @app.get("/health")

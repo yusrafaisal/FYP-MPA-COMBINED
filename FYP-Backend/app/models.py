@@ -142,3 +142,16 @@ class ChartFile(Base):
     checked_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
     outcome: Mapped[str] = mapped_column(String)
     patient_id: Mapped[str | None] = mapped_column(String, nullable=True)
+
+
+class PaRequest(Base):
+    """A PA request made by an admin (Zara) for one patient, one drug and one payer. Clinic staff (Ayesha) check the chart.
+    Whether a rule record exists for the drug + payer is NOT stored: it is worked out each time, so a request
+    becomes checkable by itself once a KB reviewer approves a matching record."""
+    __tablename__ = "pa_requests"
+    request_id: Mapped[str] = mapped_column(String, primary_key=True)
+    patient_id: Mapped[str] = mapped_column(ForeignKey("patients.patient_id"), index=True)
+    drug: Mapped[str] = mapped_column(String)               # as typed or picked by the admin
+    payer: Mapped[str] = mapped_column(String)              # one of the five payer names (extraction.PAYER_NAMES)
+    created_by: Mapped[str] = mapped_column(String)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
