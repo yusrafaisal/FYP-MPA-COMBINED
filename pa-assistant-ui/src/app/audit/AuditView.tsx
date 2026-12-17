@@ -1,30 +1,22 @@
 "use client";
 
 import { useMemo, useState } from "react";
-import { FingerprintPattern, LoaderCircle, ScrollText } from "lucide-react";
 import { api } from "@/lib/api";
 import { ROLE_LABEL } from "@/lib/auth";
-import { LABELS, fmtDate } from "@/lib/labels";
+import { fmtDate } from "@/lib/labels";
 import { useLoad } from "@/lib/useLoad";
-import { Avatar, Ring } from "@/components/ui";
+import { Avatar } from "@/components/ui";
 
-/** Admin: the audit log with its hash-chain check (plan decision 8). */
+/** Admin: the audit log. */
 export default function AuditView() {
   const rows = useLoad(api.listAudit);
   const [actor, setActor] = useState("");
   const [action, setAction] = useState("");
-  const [check, setCheck] = useState<{ ok: boolean; checked: number; first_bad_id: number | null } | null>(null);
-  const [checking, setChecking] = useState(false);
 
   const all = useMemo(() => rows.data ?? [], [rows.data]);
   const actors = [...new Set(all.map((r) => r.actor))].sort();
   const actions = [...new Set(all.map((r) => r.action))].sort();
   const shown = all.filter((r) => (!actor || r.actor === actor) && (!action || r.action === action));
-
-  async function verify() {
-    setChecking(true);
-    try { setCheck(await api.verifyAudit()); } finally { setChecking(false); }
-  }
 
   return (
     <>
@@ -32,7 +24,7 @@ export default function AuditView() {
         <h1 className="text-4xl font-extrabold tracking-tight">Audit log</h1>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_320px]">
+      <div className="grid items-start gap-5">
         <section className="card rise min-w-0 p-6">
           <div className="mb-4 flex flex-wrap gap-2">
             <select value={actor} onChange={(e) => setActor(e.target.value)} className="rounded-full bg-canvas px-4 py-2 text-sm font-semibold outline-none">
@@ -69,27 +61,6 @@ export default function AuditView() {
             </table>
           </div>
         </section>
-
-        <aside className="rise flex flex-col items-center rounded-[var(--radius-card)] bg-gradient-to-b from-mint to-white p-6 text-center shadow-[var(--shadow-soft)]" style={{ animationDelay: "60ms" }}>
-          <h2 className="self-start text-lg font-bold">Chain check</h2>
-          <p className="self-start text-left text-xs text-ink-soft">Each row stores the hash of the row before it. The check recomputes every link.</p>
-          <div className="my-6">
-            <Ring size={160} stroke={16} segments={[{ value: 1, color: check ? (check.ok ? LABELS.Met.hex : LABELS["Not Met"].hex) : "#d9d4ee" }]}>
-              <span>
-                {checking ? <LoaderCircle size={30} className="mx-auto animate-spin text-brand" /> : <FingerprintPattern size={30} className={`mx-auto ${check?.ok === false ? "text-peach-deep" : "text-mint-deep"}`} />}
-                <span className="mt-1 block text-sm font-extrabold">{checking ? "Checking…" : check ? (check.ok ? "Chain intact" : "Chain broken") : "Not checked"}</span>
-              </span>
-            </Ring>
-          </div>
-          {check && (
-            <p className="text-sm text-ink-soft">
-              {check.ok ? <>All <b className="text-ink">{check.checked}</b> rows link correctly.</> : <>First bad row: <b className="text-peach-deep">#{check.first_bad_id}</b></>}
-            </p>
-          )}
-          <button onClick={verify} disabled={checking} className="mt-5 inline-flex items-center gap-2 rounded-full bg-ink px-5 py-3 text-sm font-bold text-white disabled:opacity-50">
-            <ScrollText size={16} /> Check chain
-          </button>
-        </aside>
       </div>
     </>
   );

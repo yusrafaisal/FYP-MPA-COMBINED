@@ -6,3 +6,6 @@ results_*/
 extra_batch*/
 checks_backup.py
 *.zip
+normalized
+normalized_backup_13dec
+patients

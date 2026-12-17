@@ -12,7 +12,6 @@ const FILTERS = [
   { id: "all", label: "Everyone" },
   { id: "ra", label: "Rheumatoid arthritis" },
   { id: "asthma", label: "Asthma" },
-  { id: "ad", label: "Atopic dermatitis" },
 ] as const;
 
 const PAGE_SIZE = 25;

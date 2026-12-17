@@ -248,6 +248,23 @@ export interface ReviewItem {
   };
 }
 
+/** One message in the chat on a review item (the conversational Correct). */
+export interface ReviewChatMessage {
+  id: number;
+  role: "user" | "assistant";
+  author: string;
+  text: string;
+  at: string;
+  proposal: null | {
+    before: { check: string; params: Record<string, unknown> | null; plain: string };
+    after: { check: string; params: Record<string, unknown> | null; plain: string };
+    note?: string;
+    override?: boolean;
+    state: "open" | "applied" | "superseded";
+    can_apply: boolean;
+  };
+}
+
 export interface Run {
   run_id: string;
   status: "queued" | "running" | "done" | "failed";

@@ -76,6 +76,30 @@ RequestPatient { patient_id, display_name, sex, birth_date, age, disease, icd10,
                  requests: [{request_id, drug, payer, state}] }          # open requests only
 ```
 
+## Conversational Correct (added Dec 2026)
+
+The Correct button on a review item opens a chat. The reviewer says what is wrong; the AI (Yusra's fixer) either asks a
+question or proposes a fix. Nothing is saved on the record until the reviewer presses Apply. Each message is a real AI call
+(`LLM_MODE=openai`, same model, prices and `MAX_SPEND_USD` cap as an upload; 409 `CHAT_OFF` otherwise, 409 `AI_BUSY` while an
+upload or another chat message is running). The conversation is saved in the new `review_chat` table and each message and
+each Apply is written to the audit log.
+
+| Route | Who | |
+|---|---|---|
+| `GET /review-items/{id}/chat` | kb_reviewer | `{ messages: ChatMessage[] }` |
+| `POST /review-items/{id}/chat` `{ text }` | kb_reviewer | the reviewer's message and the AI's answer; returns `{ messages }` |
+| `POST /review-items/{id}/chat/apply` `{ message_id }` | kb_reviewer | saves the proposal as this item's Correct decision (`corrected_check` + `corrected_params`); returns `{ item, messages }`; 409 `STALE_PROPOSAL` if it is not the latest open proposal |
+
+```
+ChatMessage { id, role: "user" | "assistant", author, text, at,
+              proposal: null | { before: {check, params, plain}, after: {check, params, plain}, note,
+                                 state: "open" | "applied" | "superseded", can_apply, cost_usd } }
+```
+
+The reviewer is the authority: a value the policy text does not contain is applied, not refused. The proposal then has
+`override: true`, and Apply saves the note as "Reviewer decision, not stated in the policy: ...". The AI asks at most one short
+question and never repeats it. A fix that would change any other line is refused. Approval is unchanged: `make_version` applies the saved `corrected_check` / `corrected_params`.
+
 ## Shapes
 
 ```text

@@ -155,3 +155,18 @@ class PaRequest(Base):
     payer: Mapped[str] = mapped_column(String)              # one of the five payer names (extraction.PAYER_NAMES)
     created_by: Mapped[str] = mapped_column(String)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)
+
+
+class ReviewChat(Base):
+    """One message in the chat a KB reviewer has with the AI about ONE review item (the conversational "Correct").
+    role is "user" (the reviewer) or "assistant" (the AI). An assistant message that proposes a fix carries it in `proposal`;
+    `state` is then open | applied | superseded. Saved so the conversation is there when the reviewer comes back."""
+    __tablename__ = "review_chat"
+    id: Mapped[int] = mapped_column(Integer, primary_key=True, autoincrement=True)
+    item_id: Mapped[str] = mapped_column(ForeignKey("review_items.item_id"), index=True)
+    role: Mapped[str] = mapped_column(String)
+    author: Mapped[str] = mapped_column(String)             # username for the reviewer, "AI" for the assistant
+    text: Mapped[str] = mapped_column(Text)
+    proposal: Mapped[dict | None] = mapped_column(JSON, nullable=True)
+    state: Mapped[str | None] = mapped_column(String, nullable=True)
+    created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=utcnow)

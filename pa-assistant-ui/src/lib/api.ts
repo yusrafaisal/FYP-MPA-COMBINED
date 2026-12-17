@@ -5,9 +5,9 @@
 
 import type {
   AdminUser, AuditRow, Evaluation, EvaluationSummary, ImportResult, NeededPolicy, PaOptions, PaRequest, PatientSummary,
-  RequestPatient, ReviewDecision, ReviewItem, Role, RuleRecordDetail, RuleRecordSummary, Run, User,
+  RequestPatient, ReviewChatMessage, ReviewDecision, ReviewItem, Role, RuleRecordDetail, RuleRecordSummary, Run, User,
 } from "./types";
-import { PAYERS, payerChoice } from "./labels";
+import { PAYERS, checkPlain, payerChoice } from "./labels";
 import { activeLatest } from "./records";
 import patientsJson from "@/mock/patients.json";
 import recordsJson from "@/mock/rule_records.json";
@@ -56,7 +56,7 @@ export const DEMO_USERS: (User & { password: string; blurb: string })[] = [
 
 const MOCK_EVALS = [e1, e2, e3, e4, e5, e6] as unknown as Evaluation[];
 const K = {
-  session: "pa_mock_session", done: "pa_mock_evaluated", imported: "pa_mock_imported", decisions: "pa_mock_decisions",
+  session: "pa_mock_session", done: "pa_mock_evaluated", imported: "pa_mock_imported", decisions: "pa_mock_decisions", chat: "pa_mock_review_chat",
   approvals: "pa_mock_approvals", users: "pa_mock_users", audit: "pa_mock_audit", runs: "pa_mock_runs",
   requests: "pa_mock_requests",
 };
@@ -324,6 +324,49 @@ export const api = {
     return api.getReviewItem(id);
   },
 
+  // ---------------------------------------------------------------- conversational Correct (KB reviewer): each message is a real AI call on the backend
+  async getReviewChat(id: string): Promise<ReviewChatMessage[]> {
+    if (!USING_MOCK) return (await call<{ messages: ReviewChatMessage[] }>(`/review-items/${encodeURIComponent(id)}/chat`)).messages;
+    mockAllow("kb_reviewer");
+    return load<Record<string, ReviewChatMessage[]>>(K.chat, {})[id] ?? [];
+  },
+
+  async sendReviewChat(id: string, text: string): Promise<ReviewChatMessage[]> {
+    if (!USING_MOCK) return (await call<{ messages: ReviewChatMessage[] }>(`/review-items/${encodeURIComponent(id)}/chat`, post({ text }))).messages;
+    // sample mode has no AI: the first message gets a question, later ones a pretend proposal, so the screen can be tried
+    const u = mockAllow("kb_reviewer");
+    await wait(700);
+    const item = await api.getReviewItem(id);
+    const all = load<Record<string, ReviewChatMessage[]>>(K.chat, {});
+    const old = (all[id] ?? []).map((m) => (m.proposal?.state === "open" ? { ...m, proposal: { ...m.proposal, state: "superseded" as const, can_apply: false } } : m));
+    const asked = old.some((m) => m.role === "assistant");
+    const base = { author: "AI", at: now() };
+    const mine: ReviewChatMessage = { id: old.length + 1, role: "user", author: u.username, text, at: now(), proposal: null };
+    const plain = checkPlain(item.check);
+    const reply: ReviewChatMessage = asked
+      ? { id: old.length + 2, role: "assistant", ...base, text: "(Sample answer, no AI in sample mode.) Here is the kind of change I would propose.",
+          proposal: { before: { check: item.check, params: item.params, plain }, after: { check: item.check, params: item.params, plain }, state: "open", can_apply: true } }
+      : { id: old.length + 2, role: "assistant", ...base, text: "(Sample answer, no AI in sample mode.) Which PDF page says that?", proposal: null };
+    all[id] = [...old, mine, reply];
+    save(K.chat, all);
+    audit("review_chat.message", id);
+    return all[id];
+  },
+
+  async applyReviewChat(id: string, message_id: number): Promise<ReviewChatMessage[]> {
+    if (!USING_MOCK) return (await call<{ messages: ReviewChatMessage[] }>(`/review-items/${encodeURIComponent(id)}/chat/apply`, post({ message_id }))).messages;
+    const u = mockAllow("kb_reviewer");
+    await wait(300);
+    const item = await api.getReviewItem(id);
+    const all = load<Record<string, ReviewChatMessage[]>>(K.chat, {});
+    all[id] = (all[id] ?? []).map((m) => (m.id === message_id && m.proposal ? { ...m, proposal: { ...m.proposal, state: "applied" as const, can_apply: false } } : m));
+    save(K.chat, all);
+    const decision = { decision: "correct" as const, corrected_check: item.check, note: "Corrected in the chat.", reviewer: u.username, decided_at: now() };
+    save(K.decisions, { ...load(K.decisions, {}), [id]: decision });
+    audit("review_item.correct", `${id} (chat)`);
+    return all[id];
+  },
+
   // ---------------------------------------------------------------- policy upload (KB reviewer): the ONLY call that spends OpenAI credits
   async uploadPolicy(file: File, payer: string, drug: string): Promise<{ run_id: string }> {
     if (!USING_MOCK) {
@@ -479,5 +522,5 @@ export const api = {
 
 /** Clear everything done in sample mode (the "reset demo data" link on the login page). */
 export function resetMockData() {
-  for (const k of [K.done, K.imported, K.decisions, K.approvals, K.users, K.audit, K.runs, K.requests]) localStorage.removeItem(k);
+  for (const k of [K.done, K.imported, K.decisions, K.chat, K.approvals, K.users, K.audit, K.runs, K.requests]) localStorage.removeItem(k);
 }
