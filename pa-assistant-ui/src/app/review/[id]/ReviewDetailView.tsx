@@ -1,11 +1,10 @@
 "use client";
 
-import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useState } from "react";
-import { ArrowLeft, ArrowRight, BookOpen, CircleCheck, CircleX, ExternalLink, PenLine } from "lucide-react";
+import { ArrowRight, BookOpen, CircleCheck, CircleX, ExternalLink, PenLine } from "lucide-react";
 import { api } from "@/lib/api";
-import { CHECK_TYPES, CORRECTABLE, GROUP_PILL, checkPlain, fmtDate } from "@/lib/labels";
+import { CHECK_TYPES, CORRECTABLE, GROUP_PILL, checkPlain, fmtDate, phaseLabel } from "@/lib/labels";
 import type { ReviewDecision, ReviewItem } from "@/lib/types";
 import { useLoad } from "@/lib/useLoad";
 
@@ -28,10 +27,7 @@ export default function ReviewDetailView() {
 
   return (
     <>
-      <div className="rise mb-5 flex flex-wrap items-center justify-between gap-3">
-        <Link href="/review" className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)] hover:bg-ink hover:text-white">
-          <ArrowLeft size={16} /> Review queue
-        </Link>
+      <div className="rise mb-5 flex flex-wrap items-center justify-end gap-3">
         <p className="text-sm text-ink-soft">
           {sameRecordOpen.length} more to review in {item.drug} · {item.payer}
         </p>
@@ -41,7 +37,7 @@ export default function ReviewDetailView() {
         <div className="grid gap-5">
           <section className="card rise p-6">
             <p className="text-xs font-bold uppercase tracking-wider text-ink-soft">{item.drug} · {item.payer} · {item.indication_name}</p>
-            <p className="mt-1 text-xs text-ink-soft">{item.tier ? `${item.tier.replace(/_/g, " ")} · ${item.phase === "initial" ? "first request" : "renewal"}` : "whole condition"}</p>
+            <p className="mt-1 text-xs text-ink-soft">{item.tier ? `${item.tier.replace(/_/g, " ")} · ${phaseLabel(item.phase).toLowerCase()}` : "whole condition"}</p>
             <h1 className="mt-4 text-2xl font-extrabold leading-snug tracking-tight">{item.text}</h1>
             <div className="mt-4 flex flex-wrap gap-2">
               {item.group && <span className={`rounded-full px-3 py-1 text-xs font-bold ${GROUP_PILL[item.group].cls}`}>{GROUP_PILL[item.group].label}</span>}
@@ -51,12 +47,7 @@ export default function ReviewDetailView() {
             </div>
             {item.plain_reasons && (
               <ul className="mt-3 grid gap-2">
-                {item.plain_reasons.map((p, n) => (
-                  <li key={n} className={`rounded-2xl px-3 py-2 text-sm ${GROUP_PILL[p.group].cls}`}>
-                    <b>{p.who}:</b> {p.text}
-                    {p.detail !== p.text && <span className="mt-1 block text-xs opacity-80">Details: {p.detail}</span>}
-                  </li>
-                ))}
+                {item.plain_reasons.map((p, n) => <ReasonRow key={n} p={p} />)}
               </ul>
             )}
           </section>
@@ -64,16 +55,10 @@ export default function ReviewDetailView() {
           <section className="card rise p-6" style={{ animationDelay: "60ms" }}>
             <h2 className="text-lg font-bold">How the script read it</h2>
             <p className="mb-4 text-xs text-ink-soft">The check the matcher will run for this line. Correct it if it&apos;s wrong.</p>
-            <div className="flex items-center gap-3 rounded-2xl bg-lavender p-4">
-              <span className="rounded-full bg-white px-3 py-1 font-mono text-xs font-bold text-lavender-deep">{item.check}</span>
+            <div className="rounded-2xl bg-lavender p-4">
               <span className="text-sm font-semibold">{checkPlain(item.check)}</span>
             </div>
-            <Params params={item.params} />
-            {item.notes.length > 0 && (
-              <ul className="mt-4 space-y-1.5 text-xs text-ink-soft">
-                {item.notes.map((n) => <li key={n} className="rounded-xl bg-canvas px-3 py-2">{n}</li>)}
-              </ul>
-            )}
+            <TechDetails params={item.params} notes={item.notes} />
           </section>
 
           <Decide item={item} onSaved={() => setVersion((v) => v + 1)} next={next} />
@@ -109,9 +94,48 @@ export default function ReviewDetailView() {
   );
 }
 
+type PlainReason = NonNullable<ReviewItem["plain_reasons"]>[number];
+
+/** One AI reason; the longer "Details" text is behind a toggle. */
+function ReasonRow({ p }: { p: PlainReason }) {
+  const [open, setOpen] = useState(false);
+  const more = p.detail && p.detail !== p.text;
+  return (
+    <li className={`rounded-2xl px-3 py-2 text-sm ${GROUP_PILL[p.group].cls}`}>
+      {p.text}
+      {more && (
+        <button onClick={() => setOpen(!open)} className="ml-2 text-xs font-semibold underline">{open ? "Hide details" : "Show details"}</button>
+      )}
+      {more && open && <span className="mt-1 block text-xs opacity-80">{p.detail}</span>}
+    </li>
+  );
+}
+
+/** Raw check settings and extra notes, hidden unless asked for. */
+function TechDetails({ params, notes }: { params: Record<string, unknown> | null; notes: string[] }) {
+  const [open, setOpen] = useState(false);
+  const has = notes.length > 0 || Object.values(params ?? {}).some((v) => v !== null && !(Array.isArray(v) && !v.length));
+  if (!has) return null;
+  return (
+    <div className="mt-3">
+      <button onClick={() => setOpen(!open)} className="text-xs font-semibold text-ink-soft underline">{open ? "Hide technical details" : "Show technical details"}</button>
+      {open && (
+        <>
+          <Params params={params} />
+          {notes.length > 0 && (
+            <ul className="mt-4 space-y-1.5 text-xs text-ink-soft">
+              {notes.map((n) => <li key={n} className="rounded-xl bg-canvas px-3 py-2">{n}</li>)}
+            </ul>
+          )}
+        </>
+      )}
+    </div>
+  );
+}
+
 function Params({ params }: { params: Record<string, unknown> | null }) {
   const entries = Object.entries(params ?? {}).filter(([, v]) => v !== null && !(Array.isArray(v) && !v.length));
-  if (!entries.length) return <p className="mt-4 text-xs text-ink-soft">No details for this check type.</p>;
+  if (!entries.length) return null;
   return (
     <dl className="mt-4 grid grid-cols-[auto_1fr] gap-x-4 gap-y-2 text-xs">
       {entries.map(([k, v]) => (
@@ -126,7 +150,7 @@ function Params({ params }: { params: Record<string, unknown> | null }) {
 
 const OPTIONS: { id: ReviewDecision; label: string; icon: typeof CircleCheck; on: string; help: string }[] = [
   { id: "approve", label: "Approve", icon: CircleCheck, on: "bg-mint-deep text-white", help: "The criterion and its check are right." },
-  { id: "correct", label: "Correct", icon: PenLine, on: "bg-brand text-white", help: "The check is wrong or incomplete. Pick the right type and fill in its details. It is applied when the record is approved (as a new version)." },
+  { id: "correct", label: "Correct", icon: PenLine, on: "bg-brand text-white", help: "The check is wrong. Pick the right type and fill in its details." },
   { id: "reject", label: "Reject", icon: CircleX, on: "bg-peach-deep text-white", help: "This line shouldn't be in the record." },
 ];
 
@@ -187,9 +211,9 @@ function Decide({ item, onSaved, next }: { item: ReviewItem; onSaved: () => void
           Correct check type
           <select value={check} onChange={(e) => setCheck(e.target.value)}
             className="mt-1.5 w-full rounded-2xl bg-canvas px-4 py-3 text-sm outline-none focus:ring-2 focus:ring-brand">
-            {CHECK_TYPES.filter((c) => (CORRECTABLE as readonly string[]).includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.id}: {c.plain}</option>)}
+            {CHECK_TYPES.filter((c) => (CORRECTABLE as readonly string[]).includes(c.id)).map((c) => <option key={c.id} value={c.id}>{c.plain}</option>)}
           </select>
-          <span className="mt-1 block text-xs font-normal text-ink-soft">Other types (lab value, events, procedure, dosing, response, diagnosis, specialist) can&apos;t be corrected here yet: approve them and a person handles them at request time.</span>
+          <span className="mt-1 block text-xs font-normal text-ink-soft">Other types can&apos;t be corrected here yet. Approve them and staff handle them at request time.</span>
         </label>
       )}
       {choice === "correct" && <DetailFields check={check} d={details} set={setDetails} />}

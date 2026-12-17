@@ -28,8 +28,8 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const logout = useCallback(async () => {
-    await api.logout();
-    setUser(null);
+    // Even if the server call fails, forget the user here so the next person can sign in.
+    try { await api.logout(); } catch { /* ignore */ } finally { setUser(null); }
   }, []);
 
   return <AuthContext.Provider value={{ user, ready, login, logout }}>{children}</AuthContext.Provider>;

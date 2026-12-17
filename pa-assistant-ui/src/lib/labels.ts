@@ -1,5 +1,5 @@
 import { CircleCheck, CircleDashed, CircleMinus, CircleQuestionMark, CircleX, type LucideIcon } from "lucide-react";
-import type { ReviewGroupId, SdsResult } from "./types";
+import type { PatientSummary, ReviewGroupId, SdsResult } from "./types";
 
 // The five SDS labels. Each has a colour AND an icon, so it still reads in
 // black-and-white print or for colour-blind viewers.
@@ -81,3 +81,29 @@ export const GROUP_PILL: Record<ReviewGroupId, { label: string; cls: string }> =
 
 /** Check types a KB reviewer can correct to (the backend refuses the rest). The first four need details. */
 export const CORRECTABLE = ["age", "prior_therapy", "current_therapy", "no_concurrent_drug", "attestation", "other"] as const;
+
+/** Label for the part of a policy a set of criteria applies to. Never defaults to "Renewal": a set with no
+ *  phase applies to first requests and renewals alike. */
+export function phaseLabel(phase: string | null | undefined) {
+  if (phase === "initial") return "First request";
+  if (phase === "continuation") return "Renewal";
+  if (phase == null || phase === "") return "First request and renewal";
+  return phase.replace(/_/g, " ");
+}
+
+/** Where a patient stands, used by the dashboard tiles and the Patients filter so both always agree. */
+export type PatientStatus = "waiting" | "ready" | "docs" | "notmet" | "nopolicy";
+export function patientStatus(p: PatientSummary): PatientStatus {
+  const e = p.last_evaluation;
+  if (!e) return p.record_id ? "waiting" : "nopolicy";
+  if (e.decision === "pass") return "ready";
+  if (e.root_result_if_attested === "Not Met") return "notmet";
+  return "docs";
+}
+export const STATUS_LABEL: Record<PatientStatus, string> = {
+  waiting: "Waiting for a check",
+  ready: "Ready to submit",
+  docs: "Need documents or review",
+  notmet: "Don't meet policy",
+  nopolicy: "No policy on file",
+};

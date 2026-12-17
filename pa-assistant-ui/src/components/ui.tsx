@@ -56,53 +56,47 @@ export function CornerLink({ href, label }: { href: string; label: string }) {
   );
 }
 
+/** Number tile. With `href` the whole tile is a link (the dashboard tiles open a filtered Patients list). */
 export function StatTile({
-  label, value, unit, icon: Icon, tint, deep, children, delay = 0,
+  label, value, unit, icon: Icon, tint, deep, href, delay = 0,
 }: {
   label: string; value: string | number; unit?: string; icon: LucideIcon; tint: string; deep: string;
-  children?: React.ReactNode; delay?: number;
+  href?: string; delay?: number;
 }) {
-  return (
-    <div className="card rise flex flex-col justify-between gap-3 p-5" style={{ animationDelay: `${delay}ms` }}>
+  const body = (
+    <>
       <div className="flex items-start justify-between">
         <span className="text-sm font-medium text-ink-soft">{label}</span>
         <span className={`grid h-9 w-9 place-items-center rounded-xl ${tint} ${deep}`}>
           <Icon size={18} />
         </span>
       </div>
-      {children}
       <div className="flex items-baseline gap-1.5">
         <span className="text-3xl font-bold tracking-tight">{value}</span>
         {unit && <span className="text-sm text-ink-soft">{unit}</span>}
       </div>
-    </div>
+    </>
+  );
+  const cls = "card rise flex flex-col justify-between gap-6 p-5";
+  return href ? (
+    <Link href={href} className={`${cls} transition hover:-translate-y-0.5 hover:shadow-[var(--shadow-lift)]`} style={{ animationDelay: `${delay}ms` }}>
+      {body}
+    </Link>
+  ) : (
+    <div className={cls} style={{ animationDelay: `${delay}ms` }}>{body}</div>
   );
 }
 
-/** Small wavy line for stat tiles (decorative). */
-export function Sparkline({ points, color }: { points: number[]; color: string }) {
-  const w = 160, h = 40, max = Math.max(...points), min = Math.min(...points);
-  const xy = points.map((p, i) => [(i / (points.length - 1)) * w, h - ((p - min) / (max - min || 1)) * (h - 6) - 3]);
-  let d = `M ${xy[0][0]} ${xy[0][1]}`;
-  for (let i = 1; i < xy.length; i++) {
-    const [x0, y0] = xy[i - 1], [x1, y1] = xy[i], cx = (x0 + x1) / 2;
-    d += ` C ${cx} ${y0}, ${cx} ${y1}, ${x1} ${y1}`;
-  }
+/** A page that failed to load: says what failed, and offers Try again and a way back. */
+export function LoadError({ message, onRetry, back }: { message: string; onRetry?: () => void; back?: { href: string; label: string } }) {
   return (
-    <svg viewBox={`0 0 ${w} ${h}`} className="h-10 w-full" aria-hidden>
-      <path d={d} fill="none" stroke={color} strokeWidth={2.5} strokeLinecap="round" />
-    </svg>
-  );
-}
-
-/** Row of little bars (decorative). */
-export function MiniBars({ values, color }: { values: number[]; color: string }) {
-  const max = Math.max(...values);
-  return (
-    <div className="flex h-10 items-end gap-1" aria-hidden>
-      {values.map((v, i) => (
-        <span key={i} className="w-full rounded-full" style={{ height: `${(v / max) * 100}%`, background: color, opacity: 0.35 + (0.65 * i) / values.length }} />
-      ))}
+    <div className="card p-6">
+      <p className="font-bold text-peach-deep">Couldn&apos;t load this page</p>
+      <p className="mt-1 text-sm text-ink-soft">{message}</p>
+      <div className="mt-4 flex flex-wrap gap-2">
+        {onRetry && <button onClick={onRetry} className="rounded-full bg-ink px-4 py-2 text-xs font-bold text-white hover:bg-brand-dark">Try again</button>}
+        {back && <Link href={back.href} className="rounded-full bg-canvas px-4 py-2 text-xs font-bold hover:bg-ink hover:text-white">{back.label}</Link>}
+      </div>
     </div>
   );
 }

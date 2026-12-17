@@ -29,7 +29,7 @@ export default function UsersView() {
 
   return (
     <>
-      <Greeting name={me?.display_name ?? ""} line={<><b className="text-ink">{users.data?.filter((u) => u.is_active).length ?? "…"} active accounts</b> across three roles</>} />
+      <Greeting name={me?.display_name ?? ""} line="" />
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_360px]">
         <section className="card rise min-w-0 p-6">
           <h2 className="mb-4 text-lg font-bold">User accounts</h2>

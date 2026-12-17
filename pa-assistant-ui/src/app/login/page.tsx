@@ -1,7 +1,7 @@
 "use client";
 
-import { useRouter } from "next/navigation";
-import { useEffect, useState } from "react";
+import Link from "next/link";
+import { useState } from "react";
 import { ArrowUpRight, Eye, EyeOff, Lock, User as UserIcon } from "lucide-react";
 import { Logo } from "@/components/AppShell";
 import { Avatar } from "@/components/ui";
@@ -17,23 +17,19 @@ const ROLE_TINT = {
 
 export default function LoginPage() {
   const { login, user, ready } = useAuth();
-  const router = useRouter();
   const [username, setUsername] = useState("");
   const [password, setPassword] = useState("");
   const [show, setShow] = useState(false);
   const [error, setError] = useState("");
   const [busy, setBusy] = useState(false);
 
-  useEffect(() => {
-    if (ready && user) router.replace(LANDING[user.role]);
-  }, [ready, user, router]);
-
   async function submit(u = username, p = password) {
     setBusy(true);
     setError("");
     try {
       const me = await login(u, p);
-      router.replace(LANDING[me.role]);
+      // A full page load, so nothing from the previous user (any role) is carried over.
+      window.location.replace(LANDING[me.role]);
     } catch (e) {
       setError(e instanceof Error ? e.message : "Couldn't sign in.");
       setBusy(false);
@@ -73,6 +69,12 @@ export default function LoginPage() {
           <div className="mb-8 lg:hidden"><Logo /></div>
           <h2 className="text-3xl font-extrabold tracking-tight">Welcome back 👋</h2>
           <p className="mt-2 text-ink-soft">Sign in to pick up where your team left off.</p>
+          {ready && user && (
+            <p className="mt-4 rounded-2xl bg-lavender px-4 py-3 text-sm">
+              You&apos;re signed in as <b>{user.display_name}</b> ({ROLE_LABEL[user.role]}). Sign in below to switch user, or{" "}
+              <Link href={LANDING[user.role]} className="font-semibold underline">continue</Link>.
+            </p>
+          )}
 
           <form className="mt-8 space-y-4" onSubmit={(e) => { e.preventDefault(); submit(); }}>
             <label className="block">

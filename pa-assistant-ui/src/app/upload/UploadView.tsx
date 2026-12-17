@@ -56,10 +56,9 @@ export default function UploadView() {
     <>
       <div className="rise mb-6">
         <h1 className="text-4xl font-extrabold tracking-tight">Upload a policy</h1>
-        <p className="mt-1.5 text-lg text-ink-soft">The extractor reads the payer&apos;s PDF and drafts a rule record for you to review.</p>
       </div>
 
-      <div className="grid items-start gap-5 lg:grid-cols-[1fr_400px]">
+      <div className={`grid items-start gap-5 ${run || busy ? "lg:grid-cols-[1fr_400px]" : ""}`}>
         <section className="card rise p-6">
           <button onClick={() => input.current?.click()}
             onDragOver={(e) => e.preventDefault()}
@@ -95,9 +94,9 @@ export default function UploadView() {
           {error && <p className="mt-4 rounded-2xl bg-peach px-4 py-2.5 text-sm text-peach-deep">{error}</p>}
         </section>
 
-        <aside className="card rise p-6" style={{ animationDelay: "60ms" }}>
+        {(run || busy) && <aside className="card rise p-6" style={{ animationDelay: "60ms" }}>
           <h2 className="text-lg font-bold">Progress</h2>
-          {!run && <p className="mt-2 text-sm text-ink-soft">Nothing running. Progress shows here after you upload.</p>}
+          {!run && <p className="mt-2 text-sm text-ink-soft">Starting…</p>}
           {run && (
             <div className="mt-4">
               <div className="flex items-center gap-2 text-sm font-bold">
@@ -120,7 +119,7 @@ export default function UploadView() {
               )}
             </div>
           )}
-        </aside>
+        </aside>}
       </div>
     </>
   );

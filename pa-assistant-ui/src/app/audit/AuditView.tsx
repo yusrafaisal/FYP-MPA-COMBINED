@@ -30,7 +30,6 @@ export default function AuditView() {
     <>
       <div className="rise mb-6">
         <h1 className="text-4xl font-extrabold tracking-tight">Audit log</h1>
-        <p className="mt-1.5 text-lg text-ink-soft">Every login, evaluation, review and approval. Rows can only be added, never changed.</p>
       </div>
 
       <div className="grid items-start gap-5 lg:grid-cols-[1fr_320px]">

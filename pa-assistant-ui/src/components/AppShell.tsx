@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { usePathname, useRouter } from "next/navigation";
 import { useEffect, useMemo } from "react";
-import { Bell, ClipboardCheck, Inbox, LayoutDashboard, LogOut, ScrollText, ShieldCheck, Upload, UserCog, Users } from "lucide-react";
+import { ArrowLeft, ClipboardCheck, Inbox, LayoutDashboard, LogOut, ScrollText, ShieldCheck, Upload, UserCog, Users } from "lucide-react";
 import { LANDING, ROLE_LABEL, ROLE_PAGES, useAuth } from "@/lib/auth";
 import { USING_MOCK } from "@/lib/api";
 import { Avatar } from "./ui";
@@ -32,7 +32,18 @@ export function Logo({ dark = false }: { dark?: boolean }) {
   );
 }
 
-/** Page frame: top bar, login check, role check. */
+/** Goes back to the screen you came from; with nothing to go back to, to the role's home page. */
+function BackButton({ fallback }: { fallback: string }) {
+  const router = useRouter();
+  return (
+    <button onClick={() => (window.history.length > 1 ? router.back() : router.push(fallback))}
+      className="rise mb-5 inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)] hover:bg-ink hover:text-white">
+      <ArrowLeft size={16} /> Back
+    </button>
+  );
+}
+
+/** Page frame: top bar, login check, role check, Back button. */
 export function AppShell({ children }: { children: React.ReactNode }) {
   const { user, ready, logout } = useAuth();
   const router = useRouter();
@@ -72,10 +83,6 @@ export function AppShell({ children }: { children: React.ReactNode }) {
               Sample data
             </span>
           )}
-          <button aria-label="Notifications" className="relative grid h-11 w-11 place-items-center rounded-full bg-white shadow-[var(--shadow-soft)]">
-            <Bell size={18} />
-            <span className="absolute right-3 top-3 h-2 w-2 rounded-full bg-coral" />
-          </button>
           <div className="flex items-center gap-2.5 rounded-full bg-white py-1.5 pl-1.5 pr-4 shadow-[var(--shadow-soft)]">
             <Avatar name={user.display_name} size={34} />
             <span className="leading-tight">
@@ -85,7 +92,8 @@ export function AppShell({ children }: { children: React.ReactNode }) {
           </div>
           <button
             aria-label="Log out" title="Log out"
-            onClick={async () => { await logout(); router.replace("/login"); }}
+            // A full page load makes sure nothing from the last user is left behind, so any role can sign in next.
+            onClick={async () => { await logout(); window.location.replace("/login"); }}
             className="grid h-11 w-11 place-items-center rounded-full bg-white shadow-[var(--shadow-soft)] transition hover:bg-ink hover:text-white"
           >
             <LogOut size={18} />
@@ -93,6 +101,7 @@ export function AppShell({ children }: { children: React.ReactNode }) {
         </div>
       </header>
 
+      {allowed.includes(section) && path !== LANDING[user.role] && <BackButton fallback={LANDING[user.role]} />}
       {allowed.includes(section) ? children : (
         <div className="card mx-auto max-w-md p-10 text-center">
           <p className="text-lg font-bold">This page isn&apos;t part of your role</p>

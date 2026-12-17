@@ -86,7 +86,7 @@ export interface Evaluation extends EvaluationSummary {
   sorted_record_sha256: string;
   indication_id: string;
   tier: string;
-  therapy_phase: string;
+  therapy_phase: string | null;
   as_of: string;
   as_of_source: string;
   counts: Partial<Record<SdsResult, number>>;
@@ -105,7 +105,11 @@ export interface RuleRecordSummary {
   criteria_count: number;
   needs_review_count: number;
   has_patients: boolean;
-  review_summary?: ReviewSummary;
+  review_summary: ReviewSummary;
+  base_id: string; version: number;
+  in_use: boolean; 
+  source: string;
+  approved_into: string | null;
 }
 
 
@@ -205,7 +209,7 @@ export interface RuleRecordDetail {
     indication_name: string;
     disease: string | null;
     icd10_codes: string[];
-    criteria_sets: { tier: string; therapy_phase: string; in_scope: boolean; root: RecordGroup }[];
+    criteria_sets: { tier: string; therapy_phase: string | null; in_scope: boolean; root: RecordGroup }[];
   }[];
 }
 
@@ -226,7 +230,7 @@ export interface ReviewItem {
   in_scope: boolean;
   indication_name: string;
   tier: string;
-  phase: string;
+  phase: string |null ;
   source: PolicySource;
   pdf_url: string | null;
   group?: ReviewGroupId;

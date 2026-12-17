@@ -3,10 +3,10 @@
 import Link from "next/link";
 import { useParams, useRouter } from "next/navigation";
 import { useMemo, useState } from "react";
-import { ArrowLeft, BookOpen, CircleCheck, ExternalLink, Flag, Lock, PenLine, ShieldCheck } from "lucide-react";
+import { BookOpen, CircleCheck, ExternalLink, Flag, Lock, PenLine, ShieldCheck } from "lucide-react";
 import { api } from "@/lib/api";
 import { useAuth } from "@/lib/auth";
-import { GROUP_PILL, checkPlain, fmtDate } from "@/lib/labels";
+import { GROUP_PILL, checkPlain, fmtDate, phaseLabel } from "@/lib/labels";
 import type { RecordCriterion, RecordGroup, ReviewItem, RuleRecordDetail } from "@/lib/types";
 import { useLoad } from "@/lib/useLoad";
 
@@ -25,21 +25,23 @@ export default function RuleRecordView() {
 }
 
 function Record({ r, items, isKb, onChange }: { r: RuleRecordDetail; items: ReviewItem[]; isKb: boolean; onChange: () => void }) {
-  const inds = useMemo(() => [...r.indications].sort((a, b) =>
-    Number(b.criteria_sets.some((c) => c.in_scope)) - Number(a.criteria_sets.some((c) => c.in_scope))), [r]);
+  // Only conditions the backend marks in_scope get a tab. If it marks none, show them all rather than an empty page.
+  const inds = useMemo(() => {
+    const inScope = r.indications.filter((i) => i.criteria_sets.some((c) => c.in_scope));
+    return inScope.length ? inScope : r.indications;
+  }, [r]);
   const [tab, setTab] = useState(inds[0]?.indication_id);
+  const [phaseTab, setPhaseTab] = useState(0);
   const ind = inds.find((i) => i.indication_id === tab) ?? inds[0];
+  const sets = ind?.criteria_sets ?? [];
+  const cs = sets[Math.min(phaseTab, sets.length - 1)];
+  const setLabel = (c: (typeof sets)[number]) => phaseLabel(c.therapy_phase)
+    + (c.tier && c.tier !== "medically_necessary" ? ` · ${c.tier.replace(/_/g, " ")}` : "");
   const itemByKey = new Map(items.map((i) => [i.key + "|" + i.text, i]));
   const pdf = api.policyPdfUrl(r.record_id, r.pdf_url);
 
   return (
     <>
-      <div className="rise mb-5">
-        <Link href={isKb ? "/review" : "/rule-records"} className="inline-flex items-center gap-2 rounded-full bg-white px-4 py-2 text-sm font-semibold shadow-[var(--shadow-soft)] hover:bg-ink hover:text-white">
-          <ArrowLeft size={16} /> {isKb ? "Review queue" : "Rule records"}
-        </Link>
-      </div>
-
       <div className="grid gap-5 lg:grid-cols-[1fr_360px]">
         <section className="rise relative overflow-hidden rounded-[var(--radius-card)] bg-gradient-to-br from-[#e6e0ff] via-[#f3f0ff] to-white p-7 shadow-[var(--shadow-soft)]">
           <div className="flex flex-wrap items-center gap-2">
@@ -47,11 +49,16 @@ function Record({ r, items, isKb, onChange }: { r: RuleRecordDetail; items: Revi
               {r.status === "active" ? "Active" : "Draft"}
             </span>
             {r.version != null && <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold">Version {r.version}</span>}
-            {r.policy.policy_number && r.policy.policy_number.toUpperCase() !== "UNKNOWN" && <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold">Policy {r.policy.policy_number}</span>}
-            {r.policy.effective_date && <span className="rounded-full bg-white/80 px-3 py-1 text-xs font-semibold">Effective {fmtDate(r.policy.effective_date)}</span>}
           </div>
           <h1 className="mt-4 text-4xl font-extrabold tracking-tight">{r.drug}</h1>
-          <p className="mt-1 text-lg text-ink-soft">{r.payer} · {r.plan_type} · {r.indications.length} indications</p>
+          <p className="mt-1 text-lg text-ink-soft">{r.payer} · {r.plan_type}</p>
+          {(() => {
+            const bits = [
+              r.policy.policy_number && r.policy.policy_number.toUpperCase() !== "UNKNOWN" ? `Policy ${r.policy.policy_number}` : "",
+              r.policy.effective_date ? `Effective ${fmtDate(r.policy.effective_date)}` : "",
+            ].filter(Boolean);
+            return bits.length ? <p className="mt-1 text-xs text-ink-soft">{bits.join(" · ")}</p> : null;
+          })()}
           {r.status === "active" && r.approved_by && (
             <p className="mt-3 text-sm font-semibold text-mint-deep">Approved by {r.approved_by} on {fmtDate(r.approved_at)}</p>
           )}
@@ -78,26 +85,28 @@ function Record({ r, items, isKb, onChange }: { r: RuleRecordDetail; items: Revi
 
       <div className="rise my-5 flex gap-2 overflow-x-auto pb-1" style={{ animationDelay: "80ms" }}>
         {inds.map((i) => (
-          <button key={i.indication_id} onClick={() => setTab(i.indication_id)}
+          <button key={i.indication_id} onClick={() => { setTab(i.indication_id); setPhaseTab(0); }}
             className={`whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${i.indication_id === ind?.indication_id ? "bg-ink text-white shadow-md" : "bg-white text-ink-soft shadow-[var(--shadow-soft)] hover:text-ink"}`}>
-            {i.indication_name}{i.criteria_sets.some((c) => c.in_scope) && " ★"}
+            {i.indication_name}
           </button>
         ))}
       </div>
 
-      {ind && (
-        <div className="grid gap-5 xl:grid-cols-2">
-          {ind.criteria_sets.map((cs) => (
-            <section key={cs.tier + cs.therapy_phase} className="card rise min-w-0 p-6" style={{ animationDelay: "120ms" }}>
-              <div className="mb-4 flex flex-wrap items-center gap-2">
-                <h2 className="text-lg font-bold">{cs.therapy_phase === "initial" ? "First request" : "Renewal"}</h2>
-                <span className="rounded-full bg-canvas px-2.5 py-0.5 text-xs font-semibold text-ink-soft">{cs.tier.replace(/_/g, " ")}</span>
-                {cs.in_scope && <span className="rounded-full bg-mint px-2.5 py-0.5 text-xs font-bold text-mint-deep">★ used by demo patients</span>}
-              </div>
-              <Group g={cs.root} itemByKey={itemByKey} pdf={pdf} isKb={isKb} depth={0} />
-            </section>
-          ))}
-        </div>
+      {cs && (
+        <section className="card rise min-w-0 p-6" style={{ animationDelay: "120ms" }}>
+          {sets.length > 1 && (
+            <div className="mb-4 flex gap-2 overflow-x-auto">
+              {sets.map((c, n) => (
+                <button key={`${c.tier}-${c.therapy_phase ?? "both"}`} onClick={() => setPhaseTab(n)}
+                  className={`whitespace-nowrap rounded-full px-4 py-1.5 text-sm font-semibold transition ${c === cs ? "bg-ink text-white" : "bg-canvas text-ink-soft hover:text-ink"}`}>
+                  {setLabel(c)}
+                </button>
+              ))}
+            </div>
+          )}
+          {sets.length === 1 && <h2 className="mb-4 text-lg font-bold">{setLabel(cs)}</h2>}
+          <Group g={cs.root} itemByKey={itemByKey} pdf={pdf} isKb={isKb} depth={0} />
+        </section>
       )}
     </>
   );
@@ -108,7 +117,6 @@ function ApprovePanel({ r, items, onChange }: { r: RuleRecordDetail; items: Revi
   const corrections = items.filter((i) => i.decision?.decision === "correct").length;
   // notes (blocking === false) don't hold up approval; a rejected item blocks it for good
   const open = items.filter((i) => i.status === "open" && i.blocking !== false);
-  const decided = items.filter((i) => i.status === "decided").length;
   const rejected = items.filter((i) => i.decision?.decision === "reject").length;
   const [busy, setBusy] = useState(false);
   const [error, setError] = useState("");
@@ -127,16 +135,7 @@ function ApprovePanel({ r, items, onChange }: { r: RuleRecordDetail; items: Revi
     <aside className="card rise flex flex-col p-6" style={{ animationDelay: "60ms" }}>
       <h2 className="text-lg font-bold">Approve this record</h2>
       <p className="mt-1 text-xs text-ink-soft">Approving makes it Active, so the matcher may use it. Every flagged item needs a decision first.</p>
-      <div className="my-5">
-        <div className="flex items-baseline justify-between text-sm">
-          <span className="font-semibold">Flagged items decided</span>
-          <span className="font-extrabold">{decided}/{items.length}</span>
-        </div>
-        <div className="mt-2 h-3 overflow-hidden rounded-full bg-canvas">
-          <div className="h-full rounded-full bg-gradient-to-r from-brand to-mint-deep transition-all" style={{ width: `${items.length ? (decided / items.length) * 100 : 100}%` }} />
-        </div>
-        {r.review_summary && <p className="mt-2 text-xs font-semibold text-ink-soft">{r.review_summary.summary_text}</p>}
-      </div>
+      <div className="my-3" />
       {error && <p className="mb-3 rounded-2xl bg-peach px-4 py-2.5 text-sm text-peach-deep">{error}</p>}
       {r.approved_into ? (
         <Link href={`/rule-records/${r.approved_into}`} className="mt-auto flex items-center gap-2 rounded-2xl bg-mint p-4 text-sm font-bold text-mint-deep">
@@ -182,25 +181,38 @@ function Group({ g, itemByKey, pdf, isKb, depth }: {
 }
 
 function Crit({ c, item, pdf, isKb }: { c: RecordCriterion; item?: ReviewItem; pdf: string | null; isKb: boolean }) {
+  const [more, setMore] = useState(false);
+  const long = c.text.length > 140;
+  // Long section names end in a bracketed remark; show the part before it, the whole text on hover.
+  const section = c.source.section ? c.source.section.split("(")[0].trim() : "";
+  const sectionText = section ? (c.source.page != null ? `${section} · p. ${c.source.page}` : section) : "";
   return (
-    <div className="rounded-2xl bg-white p-3.5 ring-1 ring-line">
-      <p className="text-sm font-semibold leading-snug">{c.text}</p>
-      <div className="mt-2 flex flex-wrap items-center gap-1.5 text-[11px] font-semibold">
-        <span className="rounded-full bg-lavender px-2 py-0.5 text-lavender-deep">{checkPlain(c.check)}</span>
-        {c.source.section && (
-          pdf && c.source.page != null
-            ? <a href={`${pdf}#page=${c.source.page}`} target="_blank" rel="noreferrer" className="rounded-full bg-sky px-2 py-0.5 text-sky-deep hover:underline">{c.source.section} · p. {c.source.page} ↗</a>
-            : <span className="rounded-full bg-canvas px-2 py-0.5 text-ink-soft">{c.source.section}</span>
+    <div className="flex flex-wrap items-start gap-x-3 gap-y-1 rounded-xl bg-white px-3 py-2 ring-1 ring-line">
+      <div className="min-w-0 flex-1">
+        <p className={`text-sm font-semibold leading-snug ${more ? "" : "line-clamp-2"}`}>{c.text}</p>
+        {long && <button onClick={() => setMore(!more)} className="text-[11px] font-semibold text-ink-soft underline">{more ? "Show less" : "Show more"}</button>}
+        {sectionText && (
+          <p className="mt-0.5 truncate text-[11px] text-ink-soft" title={c.source.section ?? undefined}>
+            {pdf && c.source.page != null
+              ? <a href={`${pdf}#page=${c.source.page}`} target="_blank" rel="noreferrer" className="hover:underline">{sectionText} ↗</a>
+              : sectionText}
+          </p>
         )}
-        {c.needs_review && isKb && item && (
+      </div>
+      <div className="flex shrink-0 flex-wrap items-center gap-1.5 text-[11px] font-semibold">
+        {c.needs_review && isKb && item && item.group !== "note" && (item.status === "open" ? (
           <Link href={`/review/${item.item_id}`}
-            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${item.status === "open" ? GROUP_PILL[c.review_group ?? "needs_decision"].cls : item.decision?.decision === "reject" ? "bg-peach text-peach-deep" : "bg-mint text-mint-deep"}`}>
-            <Flag size={11} /> {item.status === "open" ? GROUP_PILL[c.review_group ?? "needs_decision"].label : item.decision?.decision === "reject" ? "Rejected" : "Reviewed"}
+            className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${GROUP_PILL[c.review_group ?? "needs_decision"].cls}`}>
+            <Flag size={11} /> {GROUP_PILL[c.review_group ?? "needs_decision"].label}
           </Link>
-        )}
+        ) : (
+          <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 ${item.decision?.decision === "reject" ? "bg-peach text-peach-deep" : "bg-mint text-mint-deep"}`}>
+            <Flag size={11} /> {item.decision?.decision === "reject" ? "Rejected" : "Reviewed"}
+          </span>
+        ))}
         {c.corrected && (
           <span title={`${c.corrected.note} (from ${c.corrected.from_record})`} className="inline-flex items-center gap-1 rounded-full bg-brand/15 px-2 py-0.5 text-brand">
-            <PenLine size={11} /> Corrected by {c.corrected.by}: {checkPlain(c.corrected.from_check)} → {checkPlain(c.check)}
+            <PenLine size={11} /> Corrected: {checkPlain(c.corrected.from_check)} → {checkPlain(c.check)}
           </span>
         )}
         {c.needs_review && !isKb && <span className="inline-flex items-center gap-1 rounded-full bg-butter px-2 py-0.5 text-butter-deep"><Flag size={11} /> Flagged</span>}
