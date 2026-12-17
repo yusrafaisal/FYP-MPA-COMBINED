@@ -10,7 +10,7 @@ from concurrent.futures import ThreadPoolExecutor
 from dataclasses import dataclass, field
 from datetime import date
 
-from phase1 import extractor, fixer, llm, prompts, reader, reviewer, verifier
+from phase1 import contract, extractor, fixer, llm, prompts, reader, reviewer, verifier
 from phase1.cutoffs import AUTO_FIX_ROUNDS
 
 ENVELOPE_SYSTEM = """From the first page of an insurance drug-coverage policy, return ONLY this JSON object:
@@ -82,7 +82,7 @@ def build_envelope(doc: reader.Document, drug: str) -> dict:
                                                           "section": "Exclusions NOTE", "policy": None}, "notes": boiler})
     exclusions += reader.not_covered_items(doc)   # the policy's own "conditions not covered" list (free, no model)
     return {
-        "$schema": "rule_record_v2", "record_id": rec_id, "status": "draft",
+        "$schema": "rule_record_v2", "contract": contract.VERSION, "record_id": rec_id, "status": "draft",
         "policy_source": {"policy_number": _first(r"Policy (?:Number|No\.?)[:\s]+([A-Z0-9.\-]+)", full) or "UNKNOWN",
                           "effective_date": _date(_first(r"Effective Date[\s.:]*(\d{1,2}/\d{1,2}/\d{4}|[A-Z][a-z]+ \d{1,2}, \d{4})", full) or _first(r"Effective Date:\s*([A-Za-z0-9 ,/]+?)(?:\n|$)", full) or _first(r"Effective:\s*(\d{1,2}/\d{1,2}/\d{4})", full)),
                           "retrieved_date": date.today().isoformat(), "document_sha256": doc.sha256, "pdf_path": Path(doc.pdf_path).name,

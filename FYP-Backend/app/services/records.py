@@ -267,6 +267,9 @@ SORTER_PLAIN = [
     ("lab threshold not found", "No lab cut-off found."),
     ("select_by is not supported", "A 'depends on the plan' group the sorter can't read yet: its requirements would NOT be checked."),
     ("copied from the record's exclusions", "Added automatically: the policy-wide 'no combination with another biologic' rule."),
+    ("the policy words a dose level", "The policy says 'high-dose' or 'maximum', but the dose can't be checked for these drugs: needs manual review."),
+    ("the policy words something no number can check", "Wording only a person can judge: needs manual review."),
+    ("the record's fields do not follow the typed contract", "This requirement's fields are not in the agreed format: re-extract it or fix it by hand."),
 ]
 
 

@@ -28,6 +28,7 @@ import re
 from dataclasses import dataclass
 from functools import lru_cache
 from pathlib import Path
+from phase1 import contract, typed_sort
 
 DEFAULT_DIR = Path(__file__).resolve().parent.parent / "samples_rr"
 DEFAULT_TOKEN_BUDGET = 9000
@@ -74,6 +75,15 @@ def _first_words(text: str, n: int = 12) -> str:
     return " ".join(str(text).split()[:n])
 
 
+def _typed_parameters(node: dict) -> dict:
+    """The reference record's old-style parameters, shown in the typed contract. When the old keys hold nothing the contract needs (no drug or
+    test named in a field), the example says needs_human instead of showing an invalid criterion, so no example ever teaches a rejected shape."""
+    params = typed_sort.to_typed(node, from_sentence=True)
+    if contract.problems(dict(node, parameters=params)):
+        params["needs_human"] = "the sentence names nothing the code can look up in a field"
+    return params
+
+
 def _convert_node(node: dict) -> dict:
     """One tree node of a finished record -> the shape the extraction prompt asks the model to return."""
     kind = node.get("node_type")
@@ -84,7 +94,7 @@ def _convert_node(node: dict) -> dict:
             "criterion_type": node.get("criterion_type"),
             "description": node.get("description"),
             "criticality": node.get("criticality", "critical"),
-            "parameters": node.get("parameters") or {},
+            "parameters": _typed_parameters(node),   # the reference record has the old key names: show them in the typed contract
             # The finished records do not keep the quote the page was found with; the description is a close copy.
             "source_quote": _first_words(node.get("description", "")),
         }
@@ -227,9 +237,8 @@ EXAMPLES_INTRO = """
 REFERENCE EXAMPLES -- real, human-verified results for OTHER policies. They show the exact JSON shape, how \
 "ONE of the following" lists become ANY groups, which parameter keys each criterion type carries, that every stated requirement is "critical", \
 and that the same dosing / combination-exclusion criterion is repeated in the continuation set. Copy the STRUCTURE and \
-the KEY NAMES (one exception: some examples keep "or" alternatives, such as "or contraindication", inside one \
-criterion; do NOT copy that, write every such "or" as an ANY group with one criterion per alternative, as the logic \
-rules say). The drugs, numbers, ages, durations and wording in them belong to other policies: every criterion you \
+the KEY NAMES (the parameter keys follow the PARAMETER CONTRACT above; an exception such as "or contraindication" stays inside ONE criterion \
+in excused_by, while real alternatives are ANY groups with one criterion per alternative, as the logic rules say). The drugs, numbers, ages, durations and wording in them belong to other policies: every criterion you \
 write must come only from the source text below, never from these examples. Where an example shows "<allowed tier>" \
 or "<initial phase>", use the real values allowed for THIS document (see the payer rules above). Write a criterion \
 for every requirement in the source text, including ones the examples do not have.

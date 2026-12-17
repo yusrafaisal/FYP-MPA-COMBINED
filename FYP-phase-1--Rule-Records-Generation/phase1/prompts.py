@@ -2,7 +2,7 @@
 Only change: build_criteria_prompt takes the payer `template` dict directly."""
 from __future__ import annotations
 
-from phase1 import examples
+from phase1 import contract, examples
 from phase1.schema import CRITERION_TYPES
 
 DISCOVER_SYSTEM = """You read insurance drug-coverage policy text and list every distinct \
@@ -38,20 +38,23 @@ LOGIC RULES (follow exactly -- these decide whether the tree is satisfiable by a
 (usually lettered a/b/c) is an ANY group with one child per option. NEVER put alternatives as separate \
 children of an ALL group. "Meets ONE of the following" is the group label, never a criterion description.
 - An option that reads "X AND both of the following: i. ... ii. ..." is a nested ALL group inside the ANY.
-- Every "or" between ALTERNATIVE requirements is an ANY group, the same as a "ONE of the following" list. When one \
-requirement line offers alternatives joined by "or" (for example "chronic systemic steroids OR two or more \
-exacerbations", or "inadequate response, intolerable side effect, or contraindication to X"), write an ANY group: its \
-label is the whole sentence copied from the source text and it has one criterion child per alternative. Each child's \
-description uses only words of that sentence and reads as one complete requirement (words the alternatives share, such \
-as a drug name, may be repeated in each child). Give every child the same source_quote: the first 3-15 words of the \
-whole sentence (it only locates the page). Never merge alternatives into one criterion, never store them in \
-parameters.options, and never shorten an alternative away ("or contraindication to ...", "or has a medical reason why \
-... cannot be used" and "or intolerable side effect" are alternatives too).
+- Every "or" between ALTERNATIVE requirements (different things, each of which satisfies the line on its own) is an ANY group, the \
+same as a "ONE of the following" list. When one requirement line offers alternatives joined by "or" (for example "chronic \
+systemic steroids OR two or more exacerbations"), write an ANY group: its label is the whole sentence copied from the source \
+text and it has one criterion child per alternative. Each child's description uses only words of that sentence and reads as one \
+complete requirement (words the alternatives share, such as a drug name, may be repeated in each child). Give every child the \
+same source_quote: the first 3-15 words of the whole sentence (it only locates the page). Never merge alternatives into one \
+criterion and never store them in parameters.options.
+- An EXCEPTION is not an alternative. "Inadequate response to X, or intolerance or contraindication to X", "unless contraindicated", \
+"or has a medical reason why X cannot be used" describe ONE requirement (a trial of X) and the reasons that excuse it: keep the \
+WHOLE sentence in ONE criterion and write the excuses in parameters.excused_by. Everything else the sentence states (length of \
+use, dose, count) stays in that same criterion's fields. Never split such a sentence into one criterion per reason: the pieces \
+would lose the length and dose.
 - Names joined by "or" inside ONE requirement are not alternative requirements: a list of drug or class names ("a trial of \
-A, B or C", "e.g., A, B or C") stays in that one criterion's parameters (required_agents_any_of, required_regimens or \
-examples).
+A, B or C", "e.g., A, B or C") stays in that one criterion's parameters (drugs_any_of, regimens or examples).
 - Put drug names or classes the text lists as examples ("e.g., Avsola, Inflectra or Renflexis"; "anti-TNFs, \
-interleukin inhibitors, JAK inhibitors, Otezla") in parameters.examples as a list of strings.
+interleukin inhibitors, JAK inhibitors, Otezla") in parameters.examples as a list of strings (and in the type's own list field when \
+they are what the requirement checks).
 - "Covered Doses" applies to BOTH the initial and the continuation criteria set: put a dosing_per_fda_label \
 criterion in each. When the dose depends on weight or age bands, use ONE dosing criterion with \
 parameters.bands = [{{"weight_kg_min": .., "weight_kg_max": .., "dose": "..", "vials": ..}}] (or age_years_min/max), \
@@ -83,29 +86,16 @@ Return ONLY this JSON object, no prose:
 "root": <a node from above>}}, "... one more entry per additional tier/phase block found ..."]}}"""
 
 
-PARAMETER_RULES = """PARAMETER AND FIELD RULES (use these exact key names so downstream code can read them):
+PARAMETER_RULES = (
+    """PARAMETER AND FIELD RULES (use these exact key names so downstream code can read them):
 - criticality: write "critical" for every requirement the text states. Use "supporting" ONLY when the sentence \
 itself is hedged ("preferably", "consider", "if available"). Code re-checks this field.
-- Minimum / maximum age: parameters.age_years_min / parameters.age_years_max (numbers).
-- Drug names or classes the text gives as examples: parameters.examples (list of strings). Copy each name exactly \
-as written, including a misspelling; do not correct it yourself.
-- prescriber_specialty criteria: parameters.accepted_specialties (list of strings).
-- Required trial length: parameters.required_duration_months (number).
-- A required therapy "X in combination with Y or Z" is ONE step_therapy criterion: parameters.required_regimens = a \
-list of acceptable regimens, each regimen a list of the drugs or classes that must be used TOGETHER, e.g. \
-[["high-dose ICS", "LABA"], ["high-dose ICS", "LTRA"]]. Never list the parts of one regimen as separate alternatives.
-- screening_or_lab criteria: parameters.lab_test (string), parameters.value_min / parameters.value_max (numbers), \
-parameters.unit (string).
-- dosing_per_fda_label criteria: parameters.max_dose_mg (number), or parameters.max_dose_mg_per_kg / \
-parameters.max_dose_mg_per_m2 when the text gives a weight- or body-surface-based maximum; parameters.dose_min_mg only \
-when the text states a minimum; parameters.frequency (string exactly as the text says, e.g. "every 2 or 4 weeks"), \
-parameters.route (one word such as "subcutaneous" or "intravenous"). If the text allows several separate dose/frequency pairs, put them in parameters.options = a list of \
-objects with those same keys. When the dose depends on weight, IgE or age tables the text only refers to, say so in \
-parameters.dose_determination (a string).
 - Alternatives the text joins with "or" (for example "chronic steroids OR two or more exacerbations") are NOT one \
 criterion with parameters.options: write an ANY group with one criterion per alternative (see the logic rules above).
 - Do not output empty values (empty lists, empty strings, null) inside parameters.
 """
+    + contract.prompt_rules()
+)
 
 WORKED_EXAMPLE = """
 
@@ -134,33 +124,24 @@ Output (criterion bodies shortened to the key parts):
   {"node_type": "criterion", "criterion_id": "age", "criterion_type": "age_requirement", \
 "description": "Age 18 years or older", "criticality": "critical", "parameters": {"age_years_min": 18}, \
 "source_quote": "Age 18 years or older"},
-  {"node_type": "group", "operator": "ANY", "label": "Inadequate response, intolerable side effect, or contraindication to methotrexate", "children": [
-    {"node_type": "criterion", "criterion_id": "mtx_inadequate_response", "criterion_type": "step_therapy", \
-"description": "Inadequate response to methotrexate", "criticality": "critical", \
-"parameters": {"required_regimens": [["methotrexate"]]}, \
+  {"node_type": "criterion", "criterion_id": "mtx_trial", "criterion_type": "step_therapy", \
+"description": "Inadequate response, intolerable side effect, or contraindication to methotrexate", "criticality": "critical", \
+"parameters": {"drugs_any_of": ["methotrexate"], "excused_by": ["adverse_effect", "contraindication"]}, \
 "source_quote": "Inadequate response, intolerable side effect, or contraindication"},
-    {"node_type": "criterion", "criterion_id": "mtx_side_effect", "criterion_type": "step_therapy", \
-"description": "Intolerable side effect to methotrexate", "criticality": "critical", \
-"parameters": {"required_regimens": [["methotrexate"]]}, \
-"source_quote": "Inadequate response, intolerable side effect, or contraindication"},
-    {"node_type": "criterion", "criterion_id": "mtx_contraindication", "criterion_type": "step_therapy", \
-"description": "Contraindication to methotrexate", "criticality": "critical", \
-"parameters": {"required_regimens": [["methotrexate"]]}, \
-"source_quote": "Inadequate response, intolerable side effect, or contraindication"}]},
   {"node_type": "group", "operator": "ANY", "label": "ONE of the following", "children": [
     {"node_type": "criterion", "criterion_id": "with_methotrexate", "criterion_type": "required_concomitant_therapy", \
-"description": "Used in combination with methotrexate", "criticality": "critical", "parameters": {}, \
+"description": "Used in combination with methotrexate", "criticality": "critical", "parameters": {"drugs_any_of": ["methotrexate"]}, \
 "source_quote": "Used in combination with methotrexate"},
     {"node_type": "group", "operator": "ALL", "label": "Intolerance and trial", "children": [
       {"node_type": "criterion", "criterion_id": "mtx_intolerance", "criterion_type": "step_therapy", \
-"description": "Intolerance to methotrexate", "criticality": "critical", "parameters": {}, \
+"description": "Intolerance to methotrexate", "criticality": "critical", "parameters": {"drugs_any_of": ["methotrexate"], "excused_by": ["intolerance"]}, \
 "source_quote": "Intolerance to methotrexate"},
       {"node_type": "criterion", "criterion_id": "leflunomide_trial", "criterion_type": "step_therapy", \
 "description": "A trial of leflunomide", "criticality": "critical", \
-"parameters": {"required_regimens": [["leflunomide"]]}, "source_quote": "a trial of leflunomide"}]}]},
+"parameters": {"drugs_any_of": ["leflunomide"]}, "source_quote": "a trial of leflunomide"}]}]},
   {"node_type": "criterion", "criterion_id": "no_other_biologic", "criterion_type": "combination_exclusion", \
 "description": "Not used in combination with another biologic (e.g., Drugone, Drugtwo)", "criticality": "critical", \
-"parameters": {"examples": ["Drugone", "Drugtwo"]}, "source_quote": "Not used in combination with another biologic"},
+"parameters": {"excluded_classes": ["biologic"], "examples": ["Drugone", "Drugtwo"], "list_is_closed": false}, "source_quote": "Not used in combination with another biologic"},
   {"node_type": "criterion", "criterion_id": "dose_limit", "criterion_type": "dosing_per_fda_label", \
 "description": "Dose does not exceed 200 mg every 4 weeks", "criticality": "critical", \
 "parameters": {"max_dose_mg": 200, "frequency": "every 4 weeks"}, "source_quote": "Dose does not exceed 200 mg"}]}},
@@ -171,14 +152,18 @@ plus the dosing criterion again, because the dose limit applies to continuation 
 """
 
 
-OR_SPLIT_EXAMPLE = """
+TYPED_EXAMPLE = """
 
-HOW TO WRITE AN "OR" INSIDE ONE REQUIREMENT (this overrides any reference example above that keeps "or" alternatives inside one criterion; the drug is invented, copy the shape only):
-Source line: "Inadequate response, intolerable side effect, or contraindication to Drugone"
-{"node_type": "group", "operator": "ANY", "label": "Inadequate response, intolerable side effect, or contraindication to Drugone", "children": [
- {"node_type": "criterion", "criterion_id": "drugone_inadequate_response", "criterion_type": "step_therapy", "description": "Inadequate response to Drugone", "criticality": "critical", "parameters": {"required_regimens": [["Drugone"]]}, "source_quote": "Inadequate response, intolerable side effect, or contraindication"},
- {"node_type": "criterion", "criterion_id": "drugone_side_effect", "criterion_type": "step_therapy", "description": "Intolerable side effect to Drugone", "criticality": "critical", "parameters": {"required_regimens": [["Drugone"]]}, "source_quote": "Inadequate response, intolerable side effect, or contraindication"},
- {"node_type": "criterion", "criterion_id": "drugone_contraindication", "criterion_type": "step_therapy", "description": "Contraindication to Drugone", "criticality": "critical", "parameters": {"required_regimens": [["Drugone"]]}, "source_quote": "Inadequate response, intolerable side effect, or contraindication"}]}
+HOW TO WRITE AN EXCEPTION AND ITS NUMBERS (this overrides any reference example above that shows other key names; the drug is invented, copy the shape only):
+Source line: "Inadequate response to Drugone for at least 3 months at the maximum dose, or contraindication or intolerance to Drugone"
+ONE criterion, nothing split off, every number in its field:
+{"node_type": "criterion", "criterion_id": "drugone_trial", "criterion_type": "step_therapy", "description": "Inadequate response to Drugone for at least 3 months at the maximum dose, or contraindication or intolerance to Drugone", "criticality": "critical", "parameters": {"drugs_any_of": ["Drugone"], "min_duration_months": 3, "at_max_dose": true, "excused_by": ["contraindication", "intolerance"]}, "source_quote": "Inadequate response to Drugone for at least 3 months"}
+Source line: "Used a high-dose inhaled corticosteroid" ("high-dose" goes in high_dose, never at_max_dose; the checker has a cited dose table for inhaled steroids and asks a person to confirm it):
+{"node_type": "criterion", "criterion_id": "high_dose_ics", "criterion_type": "step_therapy", "description": "Used a high-dose inhaled corticosteroid", "criticality": "critical", "parameters": {"drugs_any_of": ["inhaled corticosteroid"], "high_dose": true}, "source_quote": "Used a high-dose inhaled corticosteroid"}
+Source line: "Two or more courses of systemic corticosteroids of at least 3 days each in the past 12 months":
+{"node_type": "criterion", "criterion_id": "steroid_courses", "criterion_type": "event_count", "description": "Two or more courses of systemic corticosteroids of at least 3 days each in the past 12 months", "criticality": "critical", "parameters": {"event": "systemic corticosteroid course", "min_count": 2, "lookback_months": 12, "min_duration_days": 3}, "source_quote": "Two or more courses of systemic corticosteroids"}
+Source line: "Response to treatment as determined by the prescriber":
+{"node_type": "criterion", "criterion_id": "response", "criterion_type": "positive_clinical_response", "description": "Response to treatment as determined by the prescriber", "criticality": "critical", "parameters": {"needs_human": "what counts as a response is left to the prescriber"}, "source_quote": "Response to treatment as determined by the prescriber"}
 """
 
 
@@ -252,4 +237,4 @@ def build_criteria_prompt(template: dict, source_text: str | None = None, exclud
         special_logic_rule="\n".join(x for x in (select_by_rule, _special_logic_rules(template)) if x))
     prompt = prompt.replace("Payer rules for THIS document", PARAMETER_RULES + "\nPayer rules for THIS document", 1)
     block = examples.build_examples_block(source_text, exclude_sha256) if source_text else ""
-    return prompt + (block + OR_SPLIT_EXAMPLE if block else WORKED_EXAMPLE)
+    return prompt + (block + TYPED_EXAMPLE if block else WORKED_EXAMPLE + TYPED_EXAMPLE)

@@ -32,6 +32,7 @@ CRITERION_TYPES = [
     "screening_or_lab",
     "procedure_requirement",
     "required_concomitant_therapy",
+    "event_count",  # "2 or more steroid courses / emergency visits in the past 12 months": counted events (typed/v1)
     "other",  # verbatim text + source span, always flagged for human review
 ]
 

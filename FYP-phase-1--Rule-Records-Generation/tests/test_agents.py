@@ -3,11 +3,29 @@ import copy
 import json
 from pathlib import Path
 
-from phase1 import coordinator, fixer, llm, reader, store, verifier
+from phase1 import contract, coordinator, fixer, llm, reader, store, verifier
 
 ROOT = Path(__file__).resolve().parent.parent
 PDF = str(ROOT / "drug-payer_policies" / "Humana" / "orencia_humana.pdf")
 DRAFT = json.loads((ROOT / "tests" / "fixtures" / "psa_draft_real_model_output.json").read_text(encoding="utf-8"))
+
+
+def _to_typed_contract(node):
+    """The saved real model answer was written before the typed contract (old key names). The verifier now rejects old keys, so these
+    tests run on the same answer with its parameters shown in the typed fields (phase1.typed_sort.to_typed). Nothing else is changed."""
+    from phase1 import typed_sort
+    if isinstance(node, dict):
+        if node.get("node_type") == "criterion":
+            typed = typed_sort.to_typed(node, from_sentence=True)
+            node["parameters"] = typed if not contract.problems(dict(node, parameters=typed)) else {**typed, "needs_human": "fixture: no field for this"}
+        for v in node.values():
+            _to_typed_contract(v)
+    elif isinstance(node, list):
+        for v in node:
+            _to_typed_contract(v)
+
+
+_to_typed_contract(DRAFT)
 WAIVER = "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days."
 
 
@@ -326,7 +344,7 @@ def test_requested_drug_inside_its_own_regimen_and_inconsistent_parameter_names_
     raw = d.record["indications"][0]
     ind = d.doc.indications[0]
     c = next(x for x in fixer._criteria(raw).values() if x["criterion_id"] == "psa.step_therapy_infliximab_or_simponi_aria")
-    c["parameters"]["required_regimens"] = [["Orencia", "calcineurin inhibitor"]]
+    c["parameters"]["regimens"] = [["Orencia", "calcineurin inhibitor"]]
     kinds = {f.kind for f in verifier.check_indication(raw, ind, d.doc, coordinator.drug_terms(d))}
     assert "drug_in_own_regimen" in kinds
     # two indications, same sentence, different parameter names -> the odd one is flagged
@@ -473,14 +491,13 @@ def test_envelope_takes_line_of_business_effective_date_and_hcpcs_code_from_the_
     assert rec["service"]["hcpcs_codes"][0]["code"] == "J2356" and rec["service"]["hcpcs_codes"][0]["description"].startswith("Injection")
 
 
-def test_one_required_agent_is_not_an_ambiguous_list():
+def test_an_old_key_name_is_rejected_as_a_contract_error_not_read_as_an_ambiguous_list():
     doc = reader.read(PDF, "humana")
     ind = doc.indications[0]
     raw = {"indication_id": ind.indication_id, "indication_name": ind.name, "criteria_sets": [{"therapy_phase": "initial", "root": {
-        "node_type": "group", "operator": "ALL", "children": [crit("x.one", "Inadequate response to an intranasal glucocorticoid", "intranasal", params={"required_agents": ["intranasal glucocorticoid"]}),
-                                                               crit("x.two", "Trial of two drugs", "two", params={"required_agents": ["a", "b"]})]}}]}
-    flagged = {f.criterion_id for f in verifier.check_indication(raw, ind, doc) if f.kind == "ambiguous_list"}
-    assert flagged == {"x.two"}
+        "node_type": "group", "operator": "ALL", "children": [crit("x.two", "Trial of two drugs", "two", params={"required_agents": ["a", "b"]})]}}]}
+    kinds = {f.kind for f in verifier.check_indication(raw, ind, doc)}
+    assert "contract_unknown_field" in kinds and "ambiguous_list" not in kinds
 
 
 def test_compare_lists_what_changed_between_two_versions_of_a_record():

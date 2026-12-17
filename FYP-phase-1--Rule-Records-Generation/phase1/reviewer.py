@@ -10,6 +10,7 @@ from phase1.extractor import _walk
 from phase1.reader import Indication, norm
 from phase1.verifier import Finding
 from phase1.cutoffs import MAX_FINDINGS
+from phase1 import contract
 
 # MAX_FINDINGS (the reviewer must pick the most important problems, not list everything) now lives in phase1/cutoffs.py
 
@@ -20,7 +21,7 @@ Look for:
 - missing_requirement: a requirement, exclusion, age, duration or exception in the source that no criterion covers
 - wrong_logic: AND/OR is wrong ("one of the following" = any one; "two of the following" = at least two; "all of" = every one)
 - list_type: a closed list ("one of the following", "two of the following", "i.e.") stored as open examples, or an open
-  list ("e.g.", "such as") stored as closed. Closed lists belong in required_agents_any_of / required_regimens, open ones in examples.
+  list ("e.g.", "such as") stored as closed. Closed lists belong in drugs_any_of / regimens (with list_is_closed true), open ones in examples.
 - wrong_parameter: a number, unit, drug name or time frame that differs from the source
 - misplaced: a requirement attached to the wrong benefit (Part B vs Part D, medical vs pharmacy) or the wrong indication
 - duplicated_text: a description that repeats text belonging to another criterion, or does not match what its parameters say
@@ -34,14 +35,16 @@ Rules:
 - Do not report style, wording preferences, missing ICD-10 codes, or things the source does not mention.
 - Do not report a problem that is already correct. If the draft is right, return an empty list.
 - A finding must describe something that IS wrong in the draft right now. No reminders, no "make sure", no "check that".
-- In "suggestion" use only parameter names that already appear in the draft or in this list: required_agents_any_of,
-  required_regimens, examples, excluded_drugs, min_agents_required, qualifying_outcomes, agent_list_is_exhaustive,
-  excluded_classes_are_examples, age_years_min. Never invent new parameter names.
+- In "suggestion" use only the contract's field names (listed after these rules). Never invent new parameter names.
+- A sentence number (length of use, count, dose, age) that is missing from the criterion's fields is a wrong_parameter error.
 - At most 8 findings, most important first. severity "error" = the record would give a wrong coverage decision;
   "warning" = unclear or risky.
 Return ONLY: {"findings": [{"criterion_id": "<id from the draft or null>", "category": "<one of the names above>",
  "severity": "error"|"warning", "problem": "<one or two plain sentences>", "evidence_quote": "<exact source words>",
  "suggestion": "<what to change, concretely>"}]}"""
+
+
+REVIEW_SYSTEM = REVIEW_SYSTEM + "\n\n" + contract.names_only()
 
 
 def _strip_sources(node):

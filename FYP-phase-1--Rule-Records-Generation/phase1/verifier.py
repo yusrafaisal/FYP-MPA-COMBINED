@@ -8,7 +8,7 @@ from dataclasses import dataclass
 from difflib import SequenceMatcher
 
 from phase1.extractor import _walk
-from phase1 import reader
+from phase1 import contract, reader
 from phase1.reader import Document, Indication, norm
 from phase1.cutoffs import (SAME_WORDING, FIX_WORDING, PARAPHRASE, WAIVER_COVERAGE, FRAGMENT, MIN_ITEM_WORDS,
                             ONLY_DIAGNOSIS_MIN_ITEMS, HEADING_MAX_WORDS)
@@ -157,6 +157,28 @@ def _split_pieces(raw: dict, ind: Indication) -> set[int]:
     return pieces
 
 
+def _recombined(desc: str, section_norm: str) -> bool:
+    """True when the description is NOT PDF text but every content word of it sits inside ONE short stretch of the section's own words
+    (one alternative of an "and/or" or a list, written as its own sentence). It is a rewording, not an invention: nothing it says is absent
+    from the PDF. A description with a word the section lacks, or with fewer than 3 content words, is never recombined."""
+    from phase1.extractor import _content_words
+    words = _content_words(desc)
+    toks = section_norm.split()
+    if len(words) < 3 or not words <= _content_words(section_norm):
+        return False
+    size = len(norm(desc).split()) + 6
+    return any(words <= _content_words(" ".join(toks[i:i + size])) for i in range(max(1, len(toks) - size + 1)))
+
+
+SENTENCE_HELP = {
+    "length_not_in_fields": "write the length in months in min_duration_months (for example 3 for 3 months, 1.4 for 6 weeks, 0.1 for 3 days); if the length is not a requirement of THIS criterion, set needs_human with a reason",
+    "length_differs": "set min_duration_months to the length the sentence states",
+    "exception_not_in_fields": "keep the whole sentence in ONE criterion and write the excuses in excused_by (intolerance, contraindication, adverse_effect)",
+    "dose_word_not_in_fields": "set at_max_dose to true when the policy says maximum / maximally dose, or high_dose to true when it says high-dose",
+    "dose_field_mismatch": "the policy says high-dose, which is not the maximum dose: set high_dose to true and remove at_max_dose",
+}
+
+
 def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tuple = ()) -> list[Finding]:
     iid, out = ind.indication_id, []
     ind_norm = " " + norm(ind.text) + " "
@@ -209,6 +231,9 @@ def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tupl
                 out.append(Finding("paraphrased", "info" if same_numbers and not lost else "warning", iid, cid,
                                    f"description is a paraphrase, not PDF text (similarity {r:.2f})" + (f"; it drops: {', '.join(lost)}" if lost else ""),
                                    f"PDF says: {best.text[:160]}"))
+            elif _recombined(desc, ind_norm):   # one alternative of an "and/or" or a list written as its own sentence: reworded, not invented
+                out.append(Finding("paraphrased", "warning", iid, cid, f"description is reworded from one PDF sentence (similarity {r:.2f}); every word of it is in the PDF",
+                                   f"closest PDF text: {best.text[:160]}" if best else ""))
             else:
                 out.append(Finding("no_source_match", "error", iid, cid, f"no PDF text matches this description (best {r:.2f}); invented or merged",
                                    f"closest PDF text: {best.text[:160]}" if best else ""))
@@ -235,9 +260,9 @@ def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tupl
         tails = [m.group(1).lower() for m in re.finditer(r"\bi\.e\.?,?\s*([^)]*)", ie_text, re.I)]
         ex = params.get("examples")
         ex_words = [str(x).lower() for x in (ex if isinstance(ex, list) else [ex] if ex else []) if len(str(x)) >= 3]
-        if tails and ex_words and any(w in t for t in tails for w in ex_words) and not any("exhaustive" in k for k in params):
+        if tails and ex_words and any(w in t for t in tails for w in ex_words) and not any("exhaustive" in k for k in params) and not params.get("list_is_closed"):
             out.append(Finding("closed_list", "error", iid, cid, "the PDF says 'i.e.' (a closed list) but the criterion treats the list as examples",
-                               "keep the list as required agents and mark it exhaustive (agent_list_is_exhaustive: true)"))
+                               "keep the list in drugs_any_of / regimens and set list_is_closed to true"))
 
     # 5. waiver scope (from the payer profile)
     detail = doc.template.get("special_logic_detail", {}).get("part_b_d_branch", {})
@@ -262,9 +287,6 @@ def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tupl
                                            f"remove {agent} from the {bname} branch"))
     for c in crits:
         params = c.get("parameters", {}) or {}
-        if c.get("criterion_type") == "step_therapy" and len(params.get("required_agents") or []) > 1 and not any(k in params for k in ("required_agents_any_of", "required_regimens", "agents_any_of")):
-            out.append(Finding("ambiguous_list", "warning", iid, c.get("criterion_id"), "parameter 'required_agents' does not say whether ONE or ALL agents are needed",
-                               "use required_agents_any_of for 'one of the following', required_regimens for combinations"))
         if params.get("same_indication_scope") is True and "same" not in ind_norm.split():
             out.append(Finding("scope_not_in_pdf", "warning", iid, c.get("criterion_id"), "same_indication_scope=true but the PDF text never says 'same'",
                                "set to false (the PDF states no scope)", {"set_param": {"same_indication_scope": False}}))
@@ -272,7 +294,7 @@ def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tupl
     for c in crits:
         params = c.get("parameters", {}) or {}
         names = []
-        for key in ("required_agents_any_of", "required_agents", "required_regimens", "agents_any_of"):
+        for key in ("drugs_any_of", "regimens", "classes"):
             for x in params.get(key) or []:
                 names += [str(y) for y in x] if isinstance(x, list) else [str(x)]
         hit = next((n for n in names if any(re.search(rf"\b{re.escape(t)}\b", n.lower()) for t in drug_terms if t)), None)
@@ -284,6 +306,13 @@ def check_indication(raw: dict, ind: Indication, doc: Document, drug_terms: tupl
     if len(sets) > len(set(sets)):
         out.append(Finding("duplicate_criteria_set", "warning", iid, None, "two criteria sets contain exactly the same criteria",
                            "keep one set unless the PDF really has different initial and renewal criteria"))
+    # 5d. the typed contract: only the allowed fields, right kinds, and every number / exception / dose word of the sentence written in a field
+    for c in crits:
+        for kind, msg in contract.problems(c):
+            out.append(Finding("contract_" + kind, "error", iid, c.get("criterion_id"), msg,
+                               "use only the field names of the contract for this criterion_type (move or delete the others)"))
+        for kind, msg in contract.sentence_problems(c):
+            out.append(Finding(kind, "error", iid, c.get("criterion_id"), msg, SENTENCE_HELP[kind]))
     # 6. completeness: long PDF items that no criterion covers
     boiler = norm((doc.template.get("exclusion_section") or {}).get("boilerplate_prefix") or "")
     crit_words = [set(norm(c.get("description", "") + " " + str(c.get("parameters", ""))).split()) for c in crits]

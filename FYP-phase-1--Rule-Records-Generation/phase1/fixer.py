@@ -10,6 +10,7 @@ from phase1 import extractor, llm, prompts
 from phase1.reader import Document, Indication, norm
 from phase1.schema import Indication as IndicationModel
 from phase1.cutoffs import MIN_PRESERVED
+from phase1 import contract
 
 # MIN_PRESERVED (share of the old criteria that must survive a fix) now lives in phase1/cutoffs.py
 
@@ -32,7 +33,7 @@ FAST_SYSTEM = """You correct an existing rule-record draft for ONE indication. Y
  "fixer_note": "<one sentence>"}
 Rules:
 - Change ONLY what the feedback asks for. Do not list criteria that stay as they are.
-- "parameters" replaces the old parameters completely, so copy every key you keep. Keep the parameter names already used in the draft.
+- "parameters" replaces the old parameters completely, so copy every key you keep. Use ONLY the field names of the contract (the draft may still show other names: replace them).
 - Never invent a drug, number or requirement that is not in the source text.
 - Descriptions are word-for-word source text; change one only to restore the exact source wording.
 - If the feedback needs a criterion ADDED, MOVED to another branch or group, or the AND/OR layout changed, return
@@ -48,6 +49,10 @@ class Proposal:
     problems: list[str] = field(default_factory=list)
     flags: list[str] = field(default_factory=list)
     note: str = ""
+
+
+FIX_ADDENDUM = FIX_ADDENDUM + "\n- Every parameters object must follow the contract.\n" + contract.names_only().replace("{", "(").replace("}", ")")
+FAST_SYSTEM = FAST_SYSTEM + "\n" + contract.names_only().replace("{", "(").replace("}", ")")
 
 
 def _criteria(raw: dict) -> dict[str, dict]:

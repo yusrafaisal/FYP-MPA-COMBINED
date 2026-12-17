@@ -8,6 +8,7 @@ one record sorted in memory, so sort_record() below is the body of the loop in h
 import importlib.util
 import json
 import os
+import sys
 from functools import lru_cache
 
 from .. import config
@@ -33,8 +34,28 @@ def _fixes() -> dict:
     return json.load(open(p, encoding="utf-8")) if p.is_file() else {}
 
 
+TYPED_MARKER = "typed/v1"   # phase1/contract.py VERSION: records written under the typed contract carry this in record["contract"]
+
+
+@lru_cache(maxsize=1)
+def _typed():
+    """Yusra's phase1/typed_sort.py (the sorter for records written under the typed contract), from her cloned repo."""
+    if str(config.PHASE1_DIR) not in sys.path:
+        sys.path.append(str(config.PHASE1_DIR))   # END of sys.path, so our own 'app' package wins (same as extraction.phase1())
+    from phase1 import typed_sort
+    return typed_sort
+
+
 def sort_record(rec: dict, rid: str, source_file: str = "") -> tuple[dict, list[dict]]:
-    """One rule record (dict) in -> (sorted record, rows) out. Same as one turn of the loop in Sakina's main()."""
+    """One rule record (dict) in -> (sorted record, rows) out.
+    Records marked "contract": "typed/v1" go to Yusra's typed sorter; every other record goes to Sakina's sorter, unchanged (below)."""
+    if rec.get("contract") == TYPED_MARKER:
+        return _typed().sort_record_typed(rec, rid, source_file, _sc(), _vocab(), _fixes())
+    return _sort_record_sakina(rec, rid, source_file)
+
+
+def _sort_record_sakina(rec: dict, rid: str, source_file: str = "") -> tuple[dict, list[dict]]:
+    """Same as one turn of the loop in Sakina's main()."""
     sc, V = _sc(), _vocab()
     svc = rec.get("service", {})
     requested = V.ingredient(svc.get("generic_name", "")) or V.ingredient(svc.get("drug_name", ""))
