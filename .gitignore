@@ -5,7 +5,7 @@
 .env.local
 
 # patient data: never commit
-patients/
+/patients/
 **/Patients-FHIR*/
 
 # local databases, run outputs, scratch folders
