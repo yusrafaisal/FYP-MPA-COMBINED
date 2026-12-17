@@ -1,13 +1,27 @@
+﻿# secrets
 .env
+.env.*
+!.env.example
 .env.local
-.venv/
-node_modules/
-__pycache__/
-*.pyc
+
+# patient data: never commit
 patients/
-normalized*/
-results_*/
-*.csv
+**/Patients-FHIR*/
+
+# local databases, run outputs, scratch folders
 *.db
 *.sqlite
+*.sqlite3
+*.csv
+results_*/
+**/parity/
+test_sorted*/
 .git_off/
+
+# python / node build files
+__pycache__/
+*.pyc
+.venv/
+venv/
+node_modules/
+.next/

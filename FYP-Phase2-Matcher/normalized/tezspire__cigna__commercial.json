@@ -1,0 +1,899 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "tezspire__cigna__commercial",
+ "record_id_inside_file": "tezspire__cigna__commercial",
+ "source_file": "claude-generated/tezspire/tezspire__cigna__commercial.json",
+ "drug": "Tezspire",
+ "requested_ingredient": "tezepelumab",
+ "payer": "Cigna",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "asthma",
+   "indication_name": "Severe Asthma (add-on maintenance treatment)",
+   "disease": "asthma",
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "1A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.init.age_requirement",
+        "criterion_id": "asthma.init.age_requirement",
+        "text": "Patient is >= 12 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 12,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ALL",
+        "label": "Patient has received at least 3 consecutive months of combination therapy with BOTH of the following. Note: use of a single combination inhaler containing both an ICS and an additional controller/maintenance medication fulfills both (a) and (b).",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.ics_trial",
+          "criterion_id": "asthma.init.ics_trial",
+          "text": "An inhaled corticosteroid, for at least 3 consecutive months",
+          "original_type": "step_therapy",
+          "chart_fact_key": "ics_trial_3mo",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "fluticasone",
+            "budesonide",
+            "mometasone",
+            "beclomethasone",
+            "ciclesonide",
+            "fluticasone_salmeterol",
+            "budesonide_formoterol",
+            "fluticasone_vilanterol",
+            "fluticasone_umeclidinium_vilanterol"
+           ],
+           "drug_classes": [
+            "ICS"
+           ],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.additional_controller",
+          "criterion_id": "asthma.init.additional_controller",
+          "text": "At least one additional asthma controller or asthma maintenance medication, for at least 3 consecutive months (e.g., inhaled long-acting beta2-agonists, inhaled long-acting muscarinic antagonists, or monoclonal antibody therapies for asthma such as Tezspire, Cinqair [reslizumab], Fasenra [benralizumab], Nucala [mepolizumab], Dupixent [dupilumab], Xolair [omalizumab])",
+          "original_type": "step_therapy",
+          "chart_fact_key": "additional_controller_trial_3mo",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "benralizumab",
+            "mepolizumab",
+            "omalizumab",
+            "reslizumab",
+            "dupilumab",
+            "tiotropium",
+            "fluticasone_umeclidinium_vilanterol",
+            "depemokimab",
+            "tralokinumab",
+            "lebrikizumab",
+            "nemolizumab",
+            "salmeterol",
+            "formoterol",
+            "olodaterol",
+            "indacaterol",
+            "montelukast",
+            "zafirlukast",
+            "theophylline",
+            "fluticasone_salmeterol",
+            "budesonide_formoterol",
+            "fluticasone_vilanterol"
+           ],
+           "drug_classes": [
+            "LAMA",
+            "monoclonal_antibodies_allergy",
+            "asthma_controllers",
+            "LABA"
+           ],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "removed the requested drug itself from the list"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient has asthma that is uncontrolled or was uncontrolled at baseline (prior to receiving Tezspire or another monoclonal antibody therapy for asthma), as defined by ONE of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.exacerbations_steroids",
+          "criterion_id": "asthma.init.exacerbations_steroids",
+          "text": "Patient experienced two or more asthma exacerbations requiring treatment with systemic corticosteroids in the previous year",
+          "original_type": "diagnosis",
+          "chart_fact_key": "recurrent_systemic_steroid_exacerbations",
+          "check": "event_count",
+          "params": {
+           "events": [
+            {
+             "kind": "medication",
+             "drugs": [
+              "prednisone",
+              "prednisolone",
+              "methylprednisolone",
+              "dexamethasone"
+             ]
+            }
+           ],
+           "min_count": 2,
+           "lookback_days": 365,
+           "min_duration_days": null
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from diagnosis: diagnosis text describes counted events"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.urgent_care",
+          "criterion_id": "asthma.init.urgent_care",
+          "text": "Patient experienced one or more asthma exacerbation(s) requiring a hospitalization, an emergency department visit, or an urgent care visit in the previous year",
+          "original_type": "diagnosis",
+          "chart_fact_key": "asthma_urgent_care_visit_past_year",
+          "check": "event_count",
+          "params": {
+           "events": [
+            {
+             "kind": "encounter",
+             "type": "INPATIENT"
+            },
+            {
+             "kind": "encounter",
+             "type": "ED"
+            },
+            {
+             "kind": "encounter",
+             "type": "URGENT_CARE"
+            }
+           ],
+           "min_count": 1,
+           "lookback_days": 365,
+           "min_duration_days": null
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from diagnosis: diagnosis text describes counted events"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.fev1_pct",
+          "criterion_id": "asthma.init.fev1_pct",
+          "text": "Patient has a forced expiratory volume in 1 second (FEV1) < 80% predicted",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "fev1_pct_predicted",
+          "check": "lab_threshold",
+          "params": {
+           "measure": "FEV1_PCT",
+           "loinc": [
+            "20152-5"
+           ],
+           "op": "lt",
+           "value": 80,
+           "value_max": null,
+           "unit": "%",
+           "timing": "latest_before_as_of"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.fev1_fvc_ratio",
+          "criterion_id": "asthma.init.fev1_fvc_ratio",
+          "text": "Patient has an FEV1/forced vital capacity (FVC) < 0.80",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "fev1_fvc_ratio",
+          "check": "lab_threshold",
+          "params": {
+           "measure": "FEV1_FVC",
+           "loinc": [
+            "19926-5"
+           ],
+           "op": "lt",
+           "value": 80,
+           "value_max": null,
+           "unit": "%",
+           "timing": "latest_before_as_of"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "asthma|medically_necessary|initial|asthma.init.worsens_on_taper",
+          "criterion_id": "asthma.init.worsens_on_taper",
+          "text": "Patient has asthma that worsens upon tapering of oral (systemic) corticosteroid therapy",
+          "original_type": "diagnosis",
+          "chart_fact_key": "asthma_worsens_on_ocs_taper",
+          "check": "other",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from diagnosis: not something the synthetic chart records"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.init.prescriber_specialty",
+        "criterion_id": "asthma.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with an allergist, immunologist, or pulmonologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "allergist",
+          "immunologist",
+          "pulmonologist"
+         ],
+         "nucc": [
+          "207K00000X",
+          "207KA0200X",
+          "207KI0005X",
+          "207RP1001X",
+          "2080P0214X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.init.combination_exclusion",
+        "criterion_id": "asthma.init.combination_exclusion",
+        "text": "Concurrent use of Tezspire with another monoclonal antibody therapy is not medically necessary (efficacy/safety in combination not established). This restriction is stated under the policy's 'Conditions Not Covered' section (applies drug-wide, not listed inline among the numbered Asthma criteria) but was added here since it is a hard gate for any Tezspire authorization request.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_monoclonal_antibody_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tralokinumab",
+          "reslizumab",
+          "dupilumab",
+          "lebrikizumab",
+          "benralizumab",
+          "nemolizumab",
+          "mepolizumab",
+          "omalizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "monoclonal_antibodies_allergy"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "1B) Patient is Currently Receiving Tezspire -- Approve for 1 year if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|continuation|asthma.cont.already_6mo_therapy",
+        "criterion_id": "asthma.cont.already_6mo_therapy",
+        "text": "Patient has already received at least 6 months of therapy with Tezspire. Note: a patient who has received < 6 months of therapy, or who is restarting therapy with Tezspire, should instead be considered under the Initial Therapy criteria.",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "tezspire_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "tezepelumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|continuation|asthma.cont.ics_concomitant",
+        "criterion_id": "asthma.cont.ics_concomitant",
+        "text": "Patient continues to receive therapy with one inhaled corticosteroid or one inhaled corticosteroid-containing combination inhaler",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "concomitant_ics_therapy",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "fluticasone",
+          "budesonide",
+          "mometasone",
+          "beclomethasone",
+          "ciclesonide",
+          "fluticasone_salmeterol",
+          "budesonide_formoterol",
+          "fluticasone_vilanterol",
+          "fluticasone_umeclidinium_vilanterol"
+         ],
+         "drug_classes": [
+          "ICS"
+         ],
+         "min_days": null,
+         "before_request_only": false,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "ICS-containing: only inhaled-steroid products count, not LABA on its own"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|continuation|asthma.cont.positive_response",
+        "criterion_id": "asthma.cont.positive_response",
+        "text": "Patient has responded to therapy as determined by the prescriber (e.g., decreased asthma exacerbations; decreased asthma symptoms; decreased hospitalizations, emergency department, urgent care, or medical clinic visits due to asthma; improved lung function parameters; and/or a decreased requirement for oral corticosteroid therapy)",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "asthma_positive_response_prescriber_determined",
+        "check": "response",
+        "params": {
+         "measures": [
+          "EXACERBATIONS"
+         ],
+         "loinc": {
+          "EXACERBATIONS": []
+         },
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|continuation|asthma.cont.combination_exclusion",
+        "criterion_id": "asthma.cont.combination_exclusion",
+        "text": "Concurrent use of Tezspire with another monoclonal antibody therapy is not medically necessary (efficacy/safety in combination not established). This restriction is stated under the policy's 'Conditions Not Covered' section (applies drug-wide) but was added here since it is a hard gate for any Tezspire authorization request.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_monoclonal_antibody_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tralokinumab",
+          "reslizumab",
+          "dupilumab",
+          "lebrikizumab",
+          "benralizumab",
+          "nemolizumab",
+          "mepolizumab",
+          "omalizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "monoclonal_antibodies_allergy"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "crswnp",
+   "indication_name": "Chronic Rhinosinusitis with Nasal Polyps (add-on maintenance treatment)",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "2A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.age_requirement",
+        "criterion_id": "crswnp.init.age_requirement",
+        "text": "Patient is >= 12 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 12,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.diagnosis",
+        "criterion_id": "crswnp.init.diagnosis",
+        "text": "Patient has chronic rhinosinusitis with nasal polyps as evidenced by direct examination, endoscopy, or sinus computed tomography (CT) scan",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_crswnp",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.diagnosis_duration",
+        "criterion_id": "crswnp.init.diagnosis_duration",
+        "text": "Patient has had the diagnosis of chronic rhinosinusitis with nasal polyps for at least 6 months",
+        "original_type": "diagnosis",
+        "chart_fact_key": "crswnp_diagnosis_duration",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": 180
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.symptoms",
+        "criterion_id": "crswnp.init.symptoms",
+        "text": "Patient has experienced two or more of the following symptoms for at least 8 weeks: nasal congestion, nasal obstruction, nasal discharge, and/or reduction/loss of smell",
+        "original_type": "diagnosis",
+        "chart_fact_key": "crswnp_symptom_count",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": 56
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ALL",
+        "label": "Patient meets BOTH of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crswnp|medically_necessary|initial|crswnp.init.intranasal_cs_trial",
+          "criterion_id": "crswnp.init.intranasal_cs_trial",
+          "text": "Patient has received at least 4 weeks of therapy with an intranasal corticosteroid",
+          "original_type": "step_therapy",
+          "chart_fact_key": "intranasal_corticosteroid_trial_4wk",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": 28,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no drug or drug class recognised"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no drug or drug class recognised"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "crswnp|medically_necessary|initial|crswnp.init.intranasal_cs_concomitant",
+          "criterion_id": "crswnp.init.intranasal_cs_concomitant",
+          "text": "Patient will continue to receive therapy with an intranasal corticosteroid concomitantly with Tezspire",
+          "original_type": "attestation",
+          "chart_fact_key": "concomitant_intranasal_corticosteroid_planned",
+          "check": "attestation",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets ONE of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crswnp|medically_necessary|initial|crswnp.init.systemic_cs_or_contraindication",
+          "criterion_id": "crswnp.init.systemic_cs_or_contraindication",
+          "text": "Patient has received at least one course of treatment with a systemic corticosteroid within the previous year (one course = >= 3 consecutive days of treatment or one long-acting injectable dose), or has a contraindication to systemic corticosteroid therapy",
+          "original_type": "step_therapy",
+          "chart_fact_key": "systemic_corticosteroid_trial_or_contraindication",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "prednisone",
+            "prednisolone",
+            "methylprednisolone",
+            "dexamethasone"
+           ],
+           "drug_classes": [
+            "systemic_corticosteroids"
+           ],
+           "min_count": 1,
+           "min_days": 3,
+           "at_max_dose": false,
+           "lookback_days": 365,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crswnp|medically_necessary|initial|crswnp.init.prior_sinus_surgery",
+          "criterion_id": "crswnp.init.prior_sinus_surgery",
+          "text": "Patient has had prior surgery for nasal polyps",
+          "original_type": "procedure_requirement",
+          "chart_fact_key": "prior_sinus_surgery",
+          "check": "procedure",
+          "params": {
+           "procedure": "Patient has had prior surgery for nasal polyps",
+           "snomed": []
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: procedure has no code in vocab"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "procedure has no code in vocab"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.prescriber_specialty",
+        "criterion_id": "crswnp.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with an allergist, immunologist, or an otolaryngologist (ear, nose, and throat [ENT] physician specialist)",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "allergist",
+          "immunologist",
+          "otolaryngologist"
+         ],
+         "nucc": [
+          "207K00000X",
+          "207KA0200X",
+          "207KI0005X",
+          "207Y00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.combination_exclusion",
+        "criterion_id": "crswnp.init.combination_exclusion",
+        "text": "Concurrent use of Tezspire with another monoclonal antibody therapy is not medically necessary (efficacy/safety in combination not established). This restriction is stated under the policy's 'Conditions Not Covered' section (applies drug-wide, not listed inline among the numbered CRSwNP criteria) but was added here since it is a hard gate for any Tezspire authorization request.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_monoclonal_antibody_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tralokinumab",
+          "reslizumab",
+          "dupilumab",
+          "lebrikizumab",
+          "benralizumab",
+          "nemolizumab",
+          "mepolizumab",
+          "omalizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "monoclonal_antibodies_allergy"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "2B) Patient is Currently Receiving Tezspire -- Approve for 1 year if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.already_6mo_therapy",
+        "criterion_id": "crswnp.cont.already_6mo_therapy",
+        "text": "Patient has already received at least 6 months of therapy with Tezspire. Note: a patient who has received < 6 months of therapy, or who is restarting therapy with Tezspire, should instead be considered under the Initial Therapy criteria.",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "tezspire_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "tezepelumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.intranasal_cs_concomitant",
+        "criterion_id": "crswnp.cont.intranasal_cs_concomitant",
+        "text": "Patient continues to receive therapy with an intranasal corticosteroid",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "concomitant_intranasal_corticosteroid",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [],
+         "drug_classes": [],
+         "min_days": null,
+         "before_request_only": false,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no drug recognised"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no drug recognised"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.positive_response",
+        "criterion_id": "crswnp.cont.positive_response",
+        "text": "Patient has responded to therapy as determined by the prescriber (e.g., reduced nasal polyp size, improved nasal congestion, reduced sinus opacification, decreased sinonasal symptoms, improved sense of smell)",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "crswnp_positive_response_prescriber_determined",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.combination_exclusion",
+        "criterion_id": "crswnp.cont.combination_exclusion",
+        "text": "Concurrent use of Tezspire with another monoclonal antibody therapy is not medically necessary (efficacy/safety in combination not established). This restriction is stated under the policy's 'Conditions Not Covered' section (applies drug-wide) but was added here since it is a hard gate for any Tezspire authorization request.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_monoclonal_antibody_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tralokinumab",
+          "reslizumab",
+          "dupilumab",
+          "lebrikizumab",
+          "benralizumab",
+          "nemolizumab",
+          "mepolizumab",
+          "omalizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "monoclonal_antibodies_allergy"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

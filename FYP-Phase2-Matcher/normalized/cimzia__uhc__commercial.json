@@ -1,0 +1,2243 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "cimzia__uhc__commercial",
+ "record_id_inside_file": "cimzia__uhc__commercial",
+ "source_file": "claude-generated/cimizia/cimzia__uhc__commercial.json",
+ "drug": "Cimzia",
+ "requested_ingredient": "certolizumab",
+ "payer": "UnitedHealthcare",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "crohns_disease",
+   "indication_name": "Crohn's Disease",
+   "disease": null,
+   "icd10_codes": [
+    "K50.00-K50.019",
+    "K50.10-K50.119",
+    "K50.80-K50.819",
+    "K50.90-K50.919",
+    "K31.6",
+    "K60.30-K60.529",
+    "K63.2",
+    "N82.2-N82.4"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.diagnosis",
+        "criterion_id": "crohns_disease.mn.init.diagnosis",
+        "text": "Diagnosis of moderately to severely active Crohn's disease",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_crohns_disease",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "K31",
+          "K50",
+          "K60",
+          "K63",
+          "N82"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a, b or c)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.conventional_therapy_failed",
+          "criterion_id": "crohns_disease.mn.init.conventional_therapy_failed",
+          "text": "History of failure to ONE of the following conventional therapies at up to maximally indicated doses unless contraindicated or clinically significant adverse effects are experienced: corticosteroids (e.g., prednisone, methylprednisolone, budesonide); 6-mercaptopurine (Purinethol); azathioprine (Imuran); methotrexate (Rheumatrex, Trexall)",
+          "original_type": "step_therapy",
+          "chart_fact_key": "crohns_conventional_therapy_failed",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methylprednisolone",
+            "methotrexate",
+            "budesonide",
+            "prednisone"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": true,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.prior_targeted_immunomodulator",
+          "criterion_id": "crohns_disease.mn.init.prior_targeted_immunomodulator",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of Crohn's disease [e.g., adalimumab, Entyvio (vedolizumab), Omvoh (mirikizumab-mrkz), Rinvoq (upadacitinib), Skyrizi (risankizumab), Tremfya (guselkumab), ustekinumab]",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_systemic_targeted_immunomodulator",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "upadacitinib",
+            "risankizumab",
+            "ustekinumab",
+            "mirikizumab",
+            "vedolizumab",
+            "adalimumab",
+            "guselkumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.currently_on_cimzia",
+          "criterion_id": "crohns_disease.mn.init.currently_on_cimzia",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.self_administration_attestation",
+        "criterion_id": "crohns_disease.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.dosing",
+        "criterion_id": "crohns_disease.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for CD",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for CD"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.combination_exclusion",
+        "criterion_id": "crohns_disease.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Entyvio (vedolizumab), Omvoh (mirikizumab-mrkz), Rinvoq (upadacitinib), Skyrizi (risankizumab), Tremfya (guselkumab), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "risankizumab",
+          "ustekinumab",
+          "mirikizumab",
+          "vedolizumab",
+          "adalimumab",
+          "guselkumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.mn.init.prescriber_specialty",
+        "criterion_id": "crohns_disease.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a gastroenterologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "gastroenterologist"
+         ],
+         "nucc": [
+          "207RG0100X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.mn.cont.positive_response",
+        "criterion_id": "crohns_disease.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "crohns_disease_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.mn.cont.self_administration_attestation",
+        "criterion_id": "crohns_disease.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.mn.cont.dosing",
+        "criterion_id": "crohns_disease.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for CD",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for CD"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.mn.cont.combination_exclusion",
+        "criterion_id": "crohns_disease.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Entyvio (vedolizumab), Omvoh (mirikizumab-mrkz), Rinvoq (upadacitinib), Skyrizi (risankizumab), Tremfya (guselkumab), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "risankizumab",
+          "ustekinumab",
+          "mirikizumab",
+          "vedolizumab",
+          "adalimumab",
+          "guselkumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "rheumatoid_arthritis",
+   "indication_name": "Rheumatoid Arthritis",
+   "disease": "ra",
+   "icd10_codes": [
+    "M05.A",
+    "M05.00-M05.69",
+    "M05.70-M05.9",
+    "M06.00-M06.09",
+    "M06.1",
+    "M06.20-M06.39",
+    "M06.4",
+    "M06.80-M06.9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.diagnosis",
+        "criterion_id": "rheumatoid_arthritis.mn.init.diagnosis",
+        "text": "Diagnosis of moderately to severely active rheumatoid arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_rheumatoid_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M05",
+          "M06"
+         ],
+         "snomed": [
+          "69896004"
+         ],
+         "severity_rule": {
+          "type": "lab",
+          "measure": "CDAI",
+          "op": "gt",
+          "value": 10,
+          "why": "CDAI > 10 = moderate/high activity (same rule as summarize_ra_output.py)"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a, b or c)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.dmard_trial",
+          "criterion_id": "rheumatoid_arthritis.mn.init.dmard_trial",
+          "text": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD) (e.g., methotrexate, leflunomide, sulfasalazine, hydroxychloroquine) at maximally indicated doses, unless contraindicated or clinically significant adverse effects are experienced",
+          "original_type": "step_therapy",
+          "chart_fact_key": "csdmard_trial_3mo",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "hydroxychloroquine",
+            "sulfasalazine",
+            "methotrexate",
+            "leflunomide"
+           ],
+           "drug_classes": [
+            "csDMARD"
+           ],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": true,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.prior_targeted_immunomodulator",
+          "criterion_id": "rheumatoid_arthritis.mn.init.prior_targeted_immunomodulator",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of rheumatoid arthritis [e.g., adalimumab, Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Rinvoq (upadacitinib), Simponi (golimumab), Xeljanz/Xeljanz XR (tofacitinib)]",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_systemic_targeted_immunomodulator",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "upadacitinib",
+            "tofacitinib",
+            "baricitinib",
+            "adalimumab",
+            "etanercept",
+            "abatacept",
+            "golimumab",
+            "infliximab",
+            "tocilizumab",
+            "sarilumab",
+            "anakinra",
+            "rituximab",
+            "apremilast",
+            "deucravacitinib",
+            "secukinumab",
+            "ixekizumab",
+            "brodalumab",
+            "bimekizumab",
+            "ustekinumab",
+            "guselkumab",
+            "risankizumab",
+            "tildrakizumab",
+            "mirikizumab",
+            "vedolizumab",
+            "ozanimod",
+            "etrasimod",
+            "abrocitinib",
+            "ritlecitinib",
+            "deuruxolitinib"
+           ],
+           "drug_classes": [
+            "ra_targeted_immunomodulators"
+           ],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "removed the requested drug itself from the list"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.currently_on_cimzia",
+          "criterion_id": "rheumatoid_arthritis.mn.init.currently_on_cimzia",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.self_administration_attestation",
+        "criterion_id": "rheumatoid_arthritis.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.dosing",
+        "criterion_id": "rheumatoid_arthritis.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Rinvoq (upadacitinib), Simponi (golimumab), Xeljanz/Xeljanz XR (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "adalimumab",
+          "etanercept",
+          "abatacept",
+          "golimumab",
+          "infliximab",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.prescriber_specialty",
+        "criterion_id": "rheumatoid_arthritis.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.positive_response",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "rheumatoid_arthritis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [
+          "CDAI"
+         ],
+         "loinc": {
+          "CDAI": [
+           "75847-4"
+          ]
+         },
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "general 'positive response': used the disease's usual score"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.self_administration_attestation",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.dosing",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Rinvoq (upadacitinib), Simponi (golimumab), Xeljanz/Xeljanz XR (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "adalimumab",
+          "etanercept",
+          "abatacept",
+          "golimumab",
+          "infliximab",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "psoriatic_arthritis",
+   "indication_name": "Psoriatic Arthritis",
+   "disease": null,
+   "icd10_codes": [
+    "L40.50-L40.59"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.diagnosis",
+        "criterion_id": "psoriatic_arthritis.mn.init.diagnosis",
+        "text": "Diagnosis of active psoriatic arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_psoriatic_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "L40"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a, b or c)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.methotrexate_trial",
+          "criterion_id": "psoriatic_arthritis.mn.init.methotrexate_trial",
+          "text": "History of failure to a 3 month trial of methotrexate at the maximally indicated dose, unless contraindicated or clinically significant adverse effects are experienced",
+          "original_type": "step_therapy",
+          "chart_fact_key": "methotrexate_failed_or_contraindicated",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": true,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.prior_targeted_immunomodulator",
+          "criterion_id": "psoriatic_arthritis.mn.init.prior_targeted_immunomodulator",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of psoriatic arthritis [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Orencia (abatacept), Otezla (apremilast), Rinvoq (upadacitinib), Simponi (golimumab), Skyrizi (risankizumab), Taltz (ixekizumab), Tremfya (guselkumab), Xeljanz/Xeljanz XR (tofacitinib), ustekinumab]",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_systemic_targeted_immunomodulator",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "upadacitinib",
+            "risankizumab",
+            "tofacitinib",
+            "secukinumab",
+            "bimekizumab",
+            "ustekinumab",
+            "adalimumab",
+            "etanercept",
+            "apremilast",
+            "ixekizumab",
+            "guselkumab",
+            "abatacept",
+            "golimumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.currently_on_cimzia",
+          "criterion_id": "psoriatic_arthritis.mn.init.currently_on_cimzia",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.self_administration_attestation",
+        "criterion_id": "psoriatic_arthritis.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.dosing",
+        "criterion_id": "psoriatic_arthritis.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Orencia (abatacept), Otezla (apremilast), Rinvoq (upadacitinib), Simponi (golimumab), Skyrizi (risankizumab), Taltz (ixekizumab), Tremfya (guselkumab), Xeljanz/Xeljanz XR (tofacitinib), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "risankizumab",
+          "tofacitinib",
+          "secukinumab",
+          "bimekizumab",
+          "ustekinumab",
+          "adalimumab",
+          "etanercept",
+          "apremilast",
+          "ixekizumab",
+          "guselkumab",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.prescriber_specialty",
+        "criterion_id": "psoriatic_arthritis.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with ONE of the following: a rheumatologist or a dermatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist",
+          "dermatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X",
+          "207N00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.positive_response",
+        "criterion_id": "psoriatic_arthritis.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "psoriatic_arthritis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.self_administration_attestation",
+        "criterion_id": "psoriatic_arthritis.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.dosing",
+        "criterion_id": "psoriatic_arthritis.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PsA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Orencia (abatacept), Otezla (apremilast), Rinvoq (upadacitinib), Simponi (golimumab), Skyrizi (risankizumab), Taltz (ixekizumab), Tremfya (guselkumab), Xeljanz/Xeljanz XR (tofacitinib), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "risankizumab",
+          "tofacitinib",
+          "secukinumab",
+          "bimekizumab",
+          "ustekinumab",
+          "adalimumab",
+          "etanercept",
+          "apremilast",
+          "ixekizumab",
+          "guselkumab",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "ankylosing_spondylitis_nr_axspa",
+   "indication_name": "Ankylosing Spondylitis (AS) and Non-Radiographic Axial Spondyloarthritis (nr-axSpA)",
+   "disease": null,
+   "icd10_codes": [
+    "M45.0-M45.9",
+    "M45.A0-M45.AB",
+    "M46.80-M46.89",
+    "M48.8X1-M48.8X9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.diagnosis",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.diagnosis",
+        "text": "Diagnosis of active ankylosing spondylitis or non-radiographic axial spondyloarthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_ankylosing_spondylitis_or_nr_axspa",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M45",
+          "M46",
+          "M48"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a, b or c)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.nsaid_two_trial",
+          "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.nsaid_two_trial",
+          "text": "History of failure to TWO NSAIDs (e.g., ibuprofen, naproxen) at the maximally indicated doses, each used for at least 4 weeks, unless contraindicated or clinically significant adverse effects are experienced",
+          "original_type": "step_therapy",
+          "chart_fact_key": "two_rx_nsaids_failed",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "ibuprofen",
+            "naproxen",
+            "meloxicam",
+            "celecoxib"
+           ],
+           "drug_classes": [
+            "NSAIDs"
+           ],
+           "min_count": 2,
+           "min_days": 28,
+           "at_max_dose": true,
+           "lookback_days": null,
+           "intolerance_counts": true,
+           "wording_flags": [
+            "the policy words a dose level ('high-dose' / 'maximum') but there is no dose rule for these drugs, so the dose cannot be checked: manual review"
+           ]
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: the policy words a dose level ('high-dose' / 'maximum') but there is no dose rule for these drugs, so the dose cannot be checked: manual review"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "the policy words a dose level ('high-dose' / 'maximum') but there is no dose rule for these drugs, so the dose cannot be checked: manual review"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.prior_targeted_immunomodulator",
+          "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.prior_targeted_immunomodulator",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of ankylosing spondylitis or nr-axSpA [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Simponi (golimumab), Rinvoq (upadacitinib), Taltz (ixekizumab), Xeljanz (tofacitinib)]",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_systemic_targeted_immunomodulator",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "upadacitinib",
+            "tofacitinib",
+            "baricitinib",
+            "secukinumab",
+            "bimekizumab",
+            "adalimumab",
+            "etanercept",
+            "ixekizumab",
+            "abatacept",
+            "golimumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.currently_on_cimzia",
+          "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.currently_on_cimzia",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.self_administration_attestation",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.dosing",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.combination_exclusion",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Simponi (golimumab), Rinvoq (upadacitinib), Taltz (ixekizumab), Xeljanz (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "secukinumab",
+          "bimekizumab",
+          "adalimumab",
+          "etanercept",
+          "ixekizumab",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|initial|ankylosing_spondylitis_nr_axspa.mn.init.prescriber_specialty",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|continuation|ankylosing_spondylitis_nr_axspa.mn.cont.positive_response",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "ankylosing_spondylitis_nr_axspa_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|continuation|ankylosing_spondylitis_nr_axspa.mn.cont.self_administration_attestation",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|continuation|ankylosing_spondylitis_nr_axspa.mn.cont.dosing",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for AS or nr-axSpA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis_nr_axspa|medically_necessary|continuation|ankylosing_spondylitis_nr_axspa.mn.cont.combination_exclusion",
+        "criterion_id": "ankylosing_spondylitis_nr_axspa.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Simponi (golimumab), Rinvoq (upadacitinib), Taltz (ixekizumab), Xeljanz (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "secukinumab",
+          "bimekizumab",
+          "adalimumab",
+          "etanercept",
+          "ixekizumab",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "plaque_psoriasis",
+   "indication_name": "Plaque Psoriasis",
+   "disease": null,
+   "icd10_codes": [
+    "L40.0"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.diagnosis",
+        "criterion_id": "plaque_psoriasis.mn.init.diagnosis",
+        "text": "Diagnosis of moderate to severe plaque psoriasis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_plaque_psoriasis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "L40"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a, b or c)",
+        "children": [
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "ALL of the following (a, b and c)",
+          "children": [
+           {
+            "node_type": "group",
+            "operator": "ANY",
+            "label": "Meets ONE of the following (severity / location)",
+            "children": [
+             {
+              "node_type": "criterion",
+              "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.bsa",
+              "criterion_id": "plaque_psoriasis.mn.init.bsa",
+              "text": "Greater than or equal to 3% body surface area involvement",
+              "original_type": "screening_or_lab",
+              "chart_fact_key": "baseline_bsa_percent",
+              "check": "other",
+              "params": {},
+              "applies_when": null,
+              "needs_review": false,
+              "review_reasons": [],
+              "notes": [
+               "lab/test not recognised; treated as not in the chart",
+               "not reviewed, condition outside the matcher's scope: no automatic check: result will be Missing until handled"
+              ],
+              "filled_by": "script",
+              "in_scope": false,
+              "deferred_reasons": [
+               "no automatic check: result will be Missing until handled"
+              ]
+             },
+             {
+              "node_type": "criterion",
+              "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.palmoplantar",
+              "criterion_id": "plaque_psoriasis.mn.init.palmoplantar",
+              "text": "Palmoplantar involvement",
+              "original_type": "diagnosis",
+              "chart_fact_key": "psoriasis_palmoplantar_involved",
+              "check": "diagnosis",
+              "params": {
+               "icd10_prefixes": [
+                "L40"
+               ],
+               "snomed": [],
+               "severity_rule": null,
+               "min_duration_days": null
+              },
+              "applies_when": null,
+              "needs_review": false,
+              "review_reasons": [],
+              "notes": [],
+              "filled_by": "script",
+              "in_scope": false
+             },
+             {
+              "node_type": "criterion",
+              "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.facial",
+              "criterion_id": "plaque_psoriasis.mn.init.facial",
+              "text": "Facial involvement",
+              "original_type": "diagnosis",
+              "chart_fact_key": "psoriasis_facial_involved",
+              "check": "diagnosis",
+              "params": {
+               "icd10_prefixes": [
+                "L40"
+               ],
+               "snomed": [],
+               "severity_rule": null,
+               "min_duration_days": null
+              },
+              "applies_when": null,
+              "needs_review": false,
+              "review_reasons": [],
+              "notes": [],
+              "filled_by": "script",
+              "in_scope": false
+             },
+             {
+              "node_type": "criterion",
+              "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.genital",
+              "criterion_id": "plaque_psoriasis.mn.init.genital",
+              "text": "Genital involvement",
+              "original_type": "diagnosis",
+              "chart_fact_key": "psoriasis_genital_involved",
+              "check": "diagnosis",
+              "params": {
+               "icd10_prefixes": [
+                "L40"
+               ],
+               "snomed": [],
+               "severity_rule": null,
+               "min_duration_days": null
+              },
+              "applies_when": null,
+              "needs_review": false,
+              "review_reasons": [],
+              "notes": [],
+              "filled_by": "script",
+              "in_scope": false
+             },
+             {
+              "node_type": "criterion",
+              "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.severe_scalp",
+              "criterion_id": "plaque_psoriasis.mn.init.severe_scalp",
+              "text": "Severe scalp psoriasis",
+              "original_type": "diagnosis",
+              "chart_fact_key": "psoriasis_severe_scalp",
+              "check": "diagnosis",
+              "params": {
+               "icd10_prefixes": [
+                "L40"
+               ],
+               "snomed": [],
+               "severity_rule": null,
+               "min_duration_days": null
+              },
+              "applies_when": null,
+              "needs_review": false,
+              "review_reasons": [],
+              "notes": [],
+              "filled_by": "script",
+              "in_scope": false
+             }
+            ]
+           },
+           {
+            "node_type": "criterion",
+            "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.topical_failed",
+            "criterion_id": "plaque_psoriasis.mn.init.topical_failed",
+            "text": "History of failure to ONE of the following topical therapies, unless contraindicated or clinically significant adverse effects are experienced: corticosteroids (e.g., betamethasone, clobetasol, desonide); vitamin D analogs (e.g., calcitriol, calcipotriene); tazarotene; calcineurin inhibitors (e.g., tacrolimus, pimecrolimus); anthralin; coal tar",
+            "original_type": "step_therapy",
+            "chart_fact_key": "topical_therapy_failed",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "tacrolimus",
+              "cyclosporine"
+             ],
+             "drug_classes": [
+              "calcineurin_inhibitors"
+             ],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           },
+           {
+            "node_type": "criterion",
+            "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.methotrexate_trial",
+            "criterion_id": "plaque_psoriasis.mn.init.methotrexate_trial",
+            "text": "History of failure to a 3 month trial of methotrexate at the maximally indicated dose, unless contraindicated or clinically significant adverse effects are experienced",
+            "original_type": "step_therapy",
+            "chart_fact_key": "methotrexate_failed_or_contraindicated",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "methotrexate"
+             ],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": 90,
+             "at_max_dose": true,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           }
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.prior_targeted_immunomodulator",
+          "criterion_id": "plaque_psoriasis.mn.init.prior_targeted_immunomodulator",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of plaque psoriasis [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Ilumya (tildrakizumab), Otezla (apremilast), Skyrizi (risankizumab), Siliq (brodalumab), Sotyktu (deucravacitinib), Taltz (ixekizumab), Tremfya (guselkumab), ustekinumab]",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_systemic_targeted_immunomodulator",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "deucravacitinib",
+            "tildrakizumab",
+            "risankizumab",
+            "secukinumab",
+            "bimekizumab",
+            "ustekinumab",
+            "adalimumab",
+            "etanercept",
+            "apremilast",
+            "ixekizumab",
+            "brodalumab",
+            "guselkumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.currently_on_cimzia",
+          "criterion_id": "plaque_psoriasis.mn.init.currently_on_cimzia",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.self_administration_attestation",
+        "criterion_id": "plaque_psoriasis.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.dosing",
+        "criterion_id": "plaque_psoriasis.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.combination_exclusion",
+        "criterion_id": "plaque_psoriasis.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Ilumya (tildrakizumab), Otezla (apremilast), Skyrizi (risankizumab), Siliq (brodalumab), Sotyktu (deucravacitinib), Taltz (ixekizumab), Tremfya (guselkumab), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "deucravacitinib",
+          "tildrakizumab",
+          "risankizumab",
+          "secukinumab",
+          "bimekizumab",
+          "ustekinumab",
+          "adalimumab",
+          "etanercept",
+          "apremilast",
+          "ixekizumab",
+          "brodalumab",
+          "guselkumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.mn.init.prescriber_specialty",
+        "criterion_id": "plaque_psoriasis.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a dermatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "dermatologist"
+         ],
+         "nucc": [
+          "207N00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.mn.cont.positive_response",
+        "criterion_id": "plaque_psoriasis.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "plaque_psoriasis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.mn.cont.self_administration_attestation",
+        "criterion_id": "plaque_psoriasis.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.mn.cont.dosing",
+        "criterion_id": "plaque_psoriasis.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for PS"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.mn.cont.combination_exclusion",
+        "criterion_id": "plaque_psoriasis.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Bimzelx (bimekizumab-bkzx), Cosentyx (secukinumab), Enbrel (etanercept), Ilumya (tildrakizumab), Otezla (apremilast), Skyrizi (risankizumab), Siliq (brodalumab), Sotyktu (deucravacitinib), Taltz (ixekizumab), Tremfya (guselkumab), ustekinumab] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "deucravacitinib",
+          "tildrakizumab",
+          "risankizumab",
+          "secukinumab",
+          "bimekizumab",
+          "ustekinumab",
+          "adalimumab",
+          "etanercept",
+          "apremilast",
+          "ixekizumab",
+          "brodalumab",
+          "guselkumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "polyarticular_jia",
+   "indication_name": "Polyarticular Juvenile Idiopathic Arthritis",
+   "disease": null,
+   "icd10_codes": [
+    "M08.00-M08.0A",
+    "M08.1",
+    "M08.20-M08.2A",
+    "M08.3",
+    "M08.80-M08.89",
+    "M08.90-M08.9A"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- initial therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.diagnosis",
+        "criterion_id": "polyarticular_jia.mn.init.diagnosis",
+        "text": "Diagnosis of active polyarticular juvenile idiopathic arthritis (PJIA)",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_pjia",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M08"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.self_administration_attestation",
+        "criterion_id": "polyarticular_jia.mn.init.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.dosing",
+        "criterion_id": "polyarticular_jia.mn.init.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for polyarticular juvenile idiopathic arthritis",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for polyarticular juvenile idiopathic arthritis"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.combination_exclusion",
+        "criterion_id": "polyarticular_jia.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Rinvoq (upadacitinib), Simponi (golimumab), Xeljanz/Xeljanz XR (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "adalimumab",
+          "etanercept",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.prescriber_specialty",
+        "criterion_id": "polyarticular_jia.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary -- continuation of therapy, ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.previously_received_cimzia",
+        "criterion_id": "polyarticular_jia.mn.cont.previously_received_cimzia",
+        "text": "Patient has previously received Cimzia injection for intravenous infusion",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "previously_received_cimzia",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": null,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.positive_response",
+        "criterion_id": "polyarticular_jia.mn.cont.positive_response",
+        "text": "Documentation of positive clinical response",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "polyarticular_jia_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.self_administration_attestation",
+        "criterion_id": "polyarticular_jia.mn.cont.self_administration_attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or is physically unable to administer Cimzia FDA labeled for self-administration; prescriber must submit explanation",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_to_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.dosing",
+        "criterion_id": "polyarticular_jia.mn.cont.dosing",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for polyarticular juvenile idiopathic arthritis",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for polyarticular juvenile idiopathic arthritis"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.combination_exclusion",
+        "criterion_id": "polyarticular_jia.mn.cont.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator [e.g., adalimumab, Enbrel (etanercept), Olumiant (baricitinib), Orencia (abatacept), Rinvoq (upadacitinib), Simponi (golimumab), Xeljanz/Xeljanz XR (tofacitinib)] for treatment of the same indication",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "upadacitinib",
+          "tofacitinib",
+          "baricitinib",
+          "adalimumab",
+          "etanercept",
+          "abatacept",
+          "golimumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -1,0 +1,599 @@
+{
+ "_about": "Hand fixes applied by sort_criteria.py after its automatic pass. Key = record id, then the criterion key (indication|tier|phase|criterion_id) or just the criterion_id. Written by Claude on 2026-12-09 after reading each RA/asthma criterion that our patients use. Add a fix here instead of editing the output files, so a rerun never loses it.",
+ "simponi_aria__bsca__medicaid": {
+  "ra|medically_necessary|initial|ra.mn.init.step_therapy_infliximab": {
+   "params": {
+    "drugs": [
+     "infliximab"
+    ],
+    "products": [
+     "avsola",
+     "inflectra",
+     "renflexis"
+    ],
+    "drug_classes": [],
+    "min_count": 1,
+    "min_days": null,
+    "at_max_dose": false,
+    "lookback_days": null,
+    "intolerance_counts": true
+   },
+   "why": "policy wants a PREFERRED infliximab (Avsola, Inflectra, Renflexis). Remicade does not count, so match by product name, not just the ingredient"
+  }
+ },
+ "cimzia__humana__medicare": {
+  "ra|proven|continuation|ra.continuation.step_therapy_waiver_365d": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a renewal"
+  },
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.part_b_continuation_exemption": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.part_b_continuation_exemption": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+  }
+ },
+ "orencia__humana__medicare": {
+  "ra|proven|continuation|ra.continuation.step_therapy_waiver_365d": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a renewal"
+  },
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.part_b_continuation_exemption": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.part_b_continuation_exemption": {
+   "check": "other",
+   "applies_when": {
+    "never": true
+   },
+   "why": "this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+  },
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "infliximab",
+     "secukinumab",
+     "sarilumab",
+     "etanercept",
+     "certolizumab",
+     "golimumab",
+     "tocilizumab",
+     "anakinra",
+     "rituximab",
+     "ixekizumab",
+     "brodalumab",
+     "bimekizumab",
+     "ustekinumab",
+     "guselkumab",
+     "risankizumab",
+     "tildrakizumab",
+     "mirikizumab",
+     "vedolizumab"
+    ],
+    "drug_classes": [],
+    "allowed": []
+   },
+   "why": "Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "infliximab",
+     "secukinumab",
+     "sarilumab",
+     "etanercept",
+     "certolizumab",
+     "golimumab",
+     "tocilizumab",
+     "anakinra",
+     "rituximab",
+     "ixekizumab",
+     "brodalumab",
+     "bimekizumab",
+     "ustekinumab",
+     "guselkumab",
+     "risankizumab",
+     "tildrakizumab",
+     "mirikizumab",
+     "vedolizumab"
+    ],
+    "drug_classes": [],
+    "allowed": []
+   },
+   "why": "Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+  }
+ },
+ "xolair__cigna__commercial": {
+  "asthma|medically_necessary|initial|asthma.med.ne.initial.allergen_test": {
+   "split_any": [
+    {
+     "check": "procedure",
+     "text": "Positive skin test for allergen-specific IgE",
+     "params": {
+      "procedure": "SKIN_PRICK_TEST",
+      "snomed": [
+       "37968009"
+      ]
+     }
+    },
+    {
+     "check": "lab_threshold",
+     "text": "Positive in vitro test for allergen-specific IgE",
+     "params": {
+      "measure": "IGE_SPECIFIC",
+      "loinc": [
+       "6095-4",
+       "6833-8"
+      ],
+      "op": "gte",
+      "value": 0.35,
+      "value_max": null,
+      "unit": "kU/L",
+      "timing": "latest_before_as_of"
+     }
+    }
+   ],
+   "why": "the policy says skin test OR in vitro test; split into two checks joined by OR"
+  },
+  "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_between_visits": {
+   "check": "other",
+   "why": "our charts only record FEV1 before and after a bronchodilator; FEV1 change between visits is not recorded, so this is Missing (the bronchodilator line next to it can still pass the OR)"
+  },
+  "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_treatment": {
+   "check": "other",
+   "why": "same as above: FEV1 change after 4 weeks of treatment is not recorded in our charts"
+  },
+  "asthma|medically_necessary|continuation|asthma.med.ne.continuation.response_to_therapy": {
+   "params": {
+    "measures": [
+     "ACT"
+    ],
+    "loinc": {
+     "ACT": [
+      "82668-5"
+     ]
+    },
+    "compare": "baseline_before_start_vs_latest_after_start"
+   },
+   "why": "'as determined by the prescriber' is judged with the Asthma Control Test (latest ACT >= 20), the score our charts record"
+  },
+  "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_bronchodilator": {
+   "params": {
+    "measure": "BD_REVERSIBILITY",
+    "loinc_pre": [
+     "20157-4"
+    ],
+    "loinc_post": [
+     "20155-8"
+    ],
+    "op": "bd_reversibility",
+    "min_pct_increase": 12,
+    "min_ml_increase": 200,
+    "ml_rule_waived_below_age": 12,
+    "timing": "latest_before_as_of"
+   },
+   "why": "PDF note (checked by Sakina 9 Dec): patients aged 6 to 11 only need the 12% increase, not the 200 mL. The record had dropped this note"
+  }
+ },
+ "simponi_aria__humana__medicare": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.concomitant_methotrexate": {
+   "check": "current_therapy",
+   "params": {
+    "drugs": [
+     "methotrexate"
+    ],
+    "drug_classes": [],
+    "min_days": null,
+    "before_request_only": false,
+    "waiver_if_intolerant": true
+   },
+   "why": "policy: must be on methotrexate DURING golimumab therapy, unless contraindicated or intolerant. The sorter read it as 'prior therapy' and listed golimumab (the requested drug) as an option. It is a current-therapy check; methotrexate intolerance on the allergy list waives it. 'Contraindicated' is not recorded in our charts."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.concomitant_methotrexate": {
+   "check": "current_therapy",
+   "params": {
+    "drugs": [
+     "methotrexate"
+    ],
+    "drug_classes": [],
+    "min_days": null,
+    "before_request_only": false,
+    "waiver_if_intolerant": true
+   },
+   "why": "policy: must be on methotrexate DURING golimumab therapy, unless contraindicated or intolerant. The sorter read it as 'prior therapy' and listed golimumab (the requested drug) as an option. It is a current-therapy check; methotrexate intolerance on the allergy list waives it. 'Contraindicated' is not recorded in our charts."
+  },
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "infliximab",
+     "secukinumab",
+     "sarilumab",
+     "etanercept",
+     "certolizumab",
+     "abatacept",
+     "tocilizumab",
+     "anakinra",
+     "rituximab",
+     "ixekizumab",
+     "brodalumab",
+     "bimekizumab",
+     "ustekinumab",
+     "guselkumab",
+     "risankizumab",
+     "tildrakizumab",
+     "mirikizumab",
+     "vedolizumab"
+    ],
+    "drug_classes": [],
+    "allowed": []
+   },
+   "why": "Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "infliximab",
+     "secukinumab",
+     "sarilumab",
+     "etanercept",
+     "certolizumab",
+     "abatacept",
+     "tocilizumab",
+     "anakinra",
+     "rituximab",
+     "ixekizumab",
+     "brodalumab",
+     "bimekizumab",
+     "ustekinumab",
+     "guselkumab",
+     "risankizumab",
+     "tildrakizumab",
+     "mirikizumab",
+     "vedolizumab"
+    ],
+    "drug_classes": [],
+    "allowed": []
+   },
+   "why": "Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+  }
+ },
+ "cimzia__cigna__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "etanercept",
+     "infliximab",
+     "golimumab",
+     "tocilizumab",
+     "sarilumab",
+     "abatacept",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "etanercept",
+     "infliximab",
+     "golimumab",
+     "tocilizumab",
+     "sarilumab",
+     "abatacept",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  }
+ },
+ "orencia__cigna__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "certolizumab",
+     "etanercept",
+     "infliximab",
+     "golimumab",
+     "tocilizumab",
+     "sarilumab",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "certolizumab",
+     "etanercept",
+     "infliximab",
+     "golimumab",
+     "tocilizumab",
+     "sarilumab",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  }
+ },
+ "simponi_aria__cigna__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "certolizumab",
+     "etanercept",
+     "infliximab",
+     "tocilizumab",
+     "sarilumab",
+     "abatacept",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  },
+  "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion": {
+   "params": {
+    "drugs": [
+     "adalimumab",
+     "certolizumab",
+     "etanercept",
+     "infliximab",
+     "tocilizumab",
+     "sarilumab",
+     "abatacept",
+     "rituximab",
+     "anakinra",
+     "mirikizumab",
+     "ustekinumab",
+     "brodalumab",
+     "secukinumab",
+     "ixekizumab",
+     "bimekizumab",
+     "tildrakizumab",
+     "risankizumab",
+     "guselkumab",
+     "vedolizumab",
+     "apremilast",
+     "abrocitinib",
+     "baricitinib",
+     "ritlecitinib",
+     "deuruxolitinib",
+     "upadacitinib",
+     "deucravacitinib",
+     "tofacitinib",
+     "ozanimod",
+     "etrasimod"
+    ],
+    "drug_classes": [
+     "ra_targeted_immunomodulators"
+    ],
+    "allowed": []
+   },
+   "why": "the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+  }
+ },
+ "cimzia__blue_shield_ca__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.preferred_infliximab_step": {
+   "params": {
+    "drugs": [
+     "infliximab"
+    ],
+    "products": [
+     "avsola",
+     "inflectra",
+     "renflexis"
+    ],
+    "drug_classes": [],
+    "min_count": 1,
+    "min_days": null,
+    "at_max_dose": false,
+    "lookback_days": null,
+    "intolerance_counts": true
+   },
+   "why": "policy wants a PREFERRED infliximab (Avsola, Inflectra or Renflexis). Remicade does not count, so match by product name, not just the ingredient"
+  },
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.age_requirement": {
+   "params": {
+    "op": "gte",
+    "value": 18,
+    "unit": "years"
+   },
+   "why": "the policy says only 'consistent with the FDA-approved indication'. The Cimzia label's RA indication is for adults (18 or older), so 18 is read from the FDA label, not guessed. The record gives no number, which left this line Missing for every patient."
+  }
+ },
+ "orencia__blue_shield_ca__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.preferred_infliximab_step": {
+   "params": {
+    "drugs": [
+     "infliximab"
+    ],
+    "products": [
+     "avsola",
+     "inflectra",
+     "renflexis"
+    ],
+    "drug_classes": [],
+    "min_count": 1,
+    "min_days": null,
+    "at_max_dose": false,
+    "lookback_days": null,
+    "intolerance_counts": true
+   },
+   "why": "policy wants a PREFERRED infliximab (Avsola, Inflectra or Renflexis). Remicade does not count, so match by product name, not just the ingredient"
+  }
+ },
+ "simponi_aria__blue_shield_ca__commercial": {
+  "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.preferred_infliximab_step": {
+   "params": {
+    "drugs": [
+     "infliximab"
+    ],
+    "products": [
+     "avsola",
+     "inflectra",
+     "renflexis"
+    ],
+    "drug_classes": [],
+    "min_count": 1,
+    "min_days": null,
+    "at_max_dose": false,
+    "lookback_days": null,
+    "intolerance_counts": true
+   },
+   "why": "policy wants a PREFERRED infliximab (Avsola, Inflectra or Renflexis). Remicade does not count, so match by product name, not just the ingredient"
+  }
+ }
+}

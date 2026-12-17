@@ -1,0 +1,1588 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "xolair__blue_shield_ca__commercial",
+ "record_id_inside_file": "xolair__blue_shield_ca__commercial",
+ "source_file": "claude-generated/xolair/xolair__blue_shield_ca__commercial.json",
+ "drug": "Xolair",
+ "requested_ingredient": "omalizumab",
+ "payer": "Blue Shield of California",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "allergic_asthma",
+   "indication_name": "Allergic Asthma, moderate to severe persistent",
+   "disease": "asthma",
+   "icd10_codes": [
+    "J45.4",
+    "J45.5",
+    "J45.9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.diagnosis",
+        "criterion_id": "allergic_asthma.mn.init.diagnosis",
+        "text": "Patient has moderate to severe persistent allergic asthma",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_allergic_asthma",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "J45"
+         ],
+         "snomed": [
+          "195967001",
+          "427295004",
+          "426656000",
+          "10676391000119108",
+          "10675431000119106"
+         ],
+         "severity_rule": {
+          "type": "icd10",
+          "icd10_prefixes": [
+           "J45.4",
+           "J45.5"
+          ],
+          "why": "J45.4 moderate persistent, J45.5 severe persistent (same rule as summarize_asthma_output.py)"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.age_requirement",
+        "criterion_id": "allergic_asthma.mn.init.age_requirement",
+        "text": "Patient is at least 6 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 6,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.ige_level",
+        "criterion_id": "allergic_asthma.mn.init.ige_level",
+        "text": "Total serum IgE level is at least 30 IU/mL and the pre-treatment IgE level does not exceed manufacturer's dosing recommendations",
+        "original_type": "screening_or_lab",
+        "chart_fact_key": "baseline_ige_level",
+        "check": "lab_threshold",
+        "params": {
+         "measure": "IGE_TOTAL",
+         "loinc": [
+          "19113-0"
+         ],
+         "op": "gte",
+         "value": 30,
+         "value_max": null,
+         "unit": "IU/mL",
+         "timing": "baseline_before_as_of",
+         "upper_limit_unstated": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "policy also says IgE must not exceed the manufacturer's dosing recommendations (no number given); the dosing criterion checks the IgE range of the label table"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.ics_laba_ltra_trial",
+        "criterion_id": "allergic_asthma.mn.init.ics_laba_ltra_trial",
+        "text": "Asthma symptoms remain uncontrolled despite 3 months of treatment with a high-dose inhaled corticosteroid in combination with long-acting beta agonist (LABA) or leukotriene receptor antagonists (LTRA)",
+        "original_type": "step_therapy",
+        "chart_fact_key": "ics_laba_ltra_trial_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "fluticasone",
+          "budesonide",
+          "mometasone",
+          "beclomethasone",
+          "ciclesonide",
+          "fluticasone_salmeterol",
+          "budesonide_formoterol",
+          "fluticasone_vilanterol",
+          "fluticasone_umeclidinium_vilanterol",
+          "salmeterol",
+          "formoterol",
+          "olodaterol",
+          "indacaterol",
+          "montelukast",
+          "zafirlukast"
+         ],
+         "drug_classes": [
+          "ICS",
+          "LABA",
+          "LTRA"
+         ],
+         "min_count": 1,
+         "min_days": 90,
+         "at_max_dose": true,
+         "lookback_days": null,
+         "intolerance_counts": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following within the past year",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.ed_visit",
+          "criterion_id": "allergic_asthma.mn.init.ed_visit",
+          "text": "One or more acute asthma-related ED visit(s)",
+          "original_type": "diagnosis",
+          "chart_fact_key": "asthma_ed_visit_past_year",
+          "check": "event_count",
+          "params": {
+           "events": [
+            {
+             "kind": "encounter",
+             "type": "ED"
+            }
+           ],
+           "min_count": 1,
+           "lookback_days": 365,
+           "min_duration_days": null
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from diagnosis: diagnosis text describes counted events"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.inpatient_visit",
+          "criterion_id": "allergic_asthma.mn.init.inpatient_visit",
+          "text": "One or more acute inpatient visits where asthma was the principal diagnosis",
+          "original_type": "diagnosis",
+          "chart_fact_key": "asthma_inpatient_visit_past_year",
+          "check": "event_count",
+          "params": {
+           "events": [
+            {
+             "kind": "encounter",
+             "type": "INPATIENT"
+            }
+           ],
+           "min_count": 1,
+           "lookback_days": 365,
+           "min_duration_days": null
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from diagnosis: diagnosis text describes counted events"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "group",
+          "operator": "ANY",
+          "label": "Chronic systemic steroid use or recurrent exacerbations",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.chronic_systemic_steroids",
+            "criterion_id": "allergic_asthma.mn.init.chronic_systemic_steroids",
+            "text": "Use of chronic systemic steroids due to severe asthma",
+            "original_type": "currently_on_drug",
+            "chart_fact_key": "chronic_systemic_steroid_use",
+            "check": "other",
+            "params": {},
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "check type changed from currently_on_drug: chronic/dependent oral steroid use is not generated in our charts and the policy gives no length (decided with Sakina 9 Dec)"
+            ],
+            "filled_by": "script",
+            "in_scope": true
+           },
+           {
+            "node_type": "criterion",
+            "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.recurrent_exacerbations",
+            "criterion_id": "allergic_asthma.mn.init.recurrent_exacerbations",
+            "text": "Two or more acute asthma exacerbations requiring oral systemic steroids",
+            "original_type": "diagnosis",
+            "chart_fact_key": "recurrent_asthma_exacerbations",
+            "check": "event_count",
+            "params": {
+             "events": [
+              {
+               "kind": "medication",
+               "drugs": [
+                "prednisone",
+                "prednisolone",
+                "methylprednisolone",
+                "dexamethasone"
+               ]
+              }
+             ],
+             "min_count": 2,
+             "lookback_days": null,
+             "min_duration_days": null
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "check type changed from diagnosis: diagnosis text describes counted events",
+             "no time window in the policy text; matcher uses all history before the request"
+            ],
+            "filled_by": "script",
+            "in_scope": true
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.combination_exclusion",
+        "criterion_id": "allergic_asthma.mn.init.combination_exclusion",
+        "text": "Will not be used in combination with another biologic medication for asthma (e.g., Cinqair, Dupixent, Fasenra, Nucala, Tezspire)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_biologic_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tezepelumab",
+          "dupilumab",
+          "reslizumab",
+          "benralizumab",
+          "mepolizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "asthma_biologics"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|initial|allergic_asthma.mn.init.dosing",
+        "criterion_id": "allergic_asthma.mn.init.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: 75 to 375 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: 75 to 375 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|continuation|allergic_asthma.mn.cont.combination_exclusion",
+        "criterion_id": "allergic_asthma.mn.cont.combination_exclusion",
+        "text": "Not used in combination with another biologic medication indicated for asthma treatment (e.g., Cinqair, Dupixent, Fasenra, Nucala, Tezspire)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_biologic_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tezepelumab",
+          "dupilumab",
+          "reslizumab",
+          "benralizumab",
+          "mepolizumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "asthma_biologics"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|continuation|allergic_asthma.mn.cont.positive_response",
+        "criterion_id": "allergic_asthma.mn.cont.positive_response",
+        "text": "Asthma symptoms have improved and/or controlled while on Xolair",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "asthma_improved_on_xolair",
+        "check": "response",
+        "params": {
+         "measures": [
+          "ACT"
+         ],
+         "loinc": {
+          "ACT": [
+           "82668-5"
+          ]
+         },
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "allergic_asthma|medically_necessary|continuation|allergic_asthma.mn.cont.dosing",
+        "criterion_id": "allergic_asthma.mn.cont.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: 75 to 375 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: 75 to 375 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "crswnp",
+   "indication_name": "Chronic Rhinosinusitis with Nasal Polyps",
+   "disease": null,
+   "icd10_codes": [
+    "J32.9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.prescriber_specialty",
+        "criterion_id": "crswnp.mn.init.prescriber_specialty",
+        "text": "Prescribed or recommended by an allergist, immunologist, or otolaryngologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "allergist",
+          "immunologist",
+          "otolaryngologist"
+         ],
+         "nucc": [
+          "207K00000X",
+          "207KA0200X",
+          "207KI0005X",
+          "207Y00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.age_requirement",
+        "criterion_id": "crswnp.mn.init.age_requirement",
+        "text": "Patient is at least 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.diagnosis",
+        "criterion_id": "crswnp.mn.init.diagnosis",
+        "text": "Patient has nasal polyps",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_nasal_polyps",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "J32"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.intranasal_glucocorticoid_failure",
+        "criterion_id": "crswnp.mn.init.intranasal_glucocorticoid_failure",
+        "text": "Inadequate response, intolerable side effect, or contraindication to intranasal glucocorticoid",
+        "original_type": "step_therapy",
+        "chart_fact_key": "intranasal_glucocorticoid_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [],
+         "drug_classes": [],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no drug or drug class recognised"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no drug or drug class recognised"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.maintenance_use",
+        "criterion_id": "crswnp.mn.init.maintenance_use",
+        "text": "Being used as add-on maintenance therapy",
+        "original_type": "attestation",
+        "chart_fact_key": "used_as_addon_maintenance",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.combination_exclusion",
+        "criterion_id": "crswnp.mn.init.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g., Dupixent, Nucala, Tezspire)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tezepelumab",
+          "dupilumab",
+          "mepolizumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.mn.init.dosing",
+        "criterion_id": "crswnp.mn.init.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": 600,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.mn.cont.positive_response",
+        "criterion_id": "crswnp.mn.cont.positive_response",
+        "text": "Patient's symptoms improved while on Xolair",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "crswnp_symptoms_improved_on_xolair",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.mn.cont.combination_exclusion",
+        "criterion_id": "crswnp.mn.cont.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators for CRSwNP (e.g., Dupixent, Nucala, Tezspire)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tezepelumab",
+          "dupilumab",
+          "mepolizumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.mn.cont.dosing",
+        "criterion_id": "crswnp.mn.cont.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": 600,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 600 mg given as a subcutaneous injection every 2 to 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "csu",
+   "indication_name": "Chronic Spontaneous Urticaria (CSU)",
+   "disease": null,
+   "icd10_codes": [
+    "L50.1"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|initial|csu.mn.init.age_requirement",
+        "criterion_id": "csu.mn.init.age_requirement",
+        "text": "Age is consistent with the FDA-approved indication (12 years of age or older)",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 12,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|initial|csu.mn.init.antihistamine_trial",
+        "criterion_id": "csu.mn.init.antihistamine_trial",
+        "text": "Inadequate response or intolerance after titration up to the maximally tolerated dose of a second-generation antihistamine (2-4 times FDA approved dose), or contraindication to second-generation antihistamines",
+        "original_type": "step_therapy",
+        "chart_fact_key": "antihistamine_trial_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [],
+         "drug_classes": [],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": true,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no drug or drug class recognised"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no drug or drug class recognised"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|initial|csu.mn.init.combination_exclusion",
+        "criterion_id": "csu.mn.init.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators for CSU (e.g., Dupixent, Rhapsido)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "dupilumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|initial|csu.mn.init.dosing",
+        "criterion_id": "csu.mn.init.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "max_dose_and_interval",
+         "max_dose_mg": 300,
+         "min_interval_days": 28,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|continuation|csu.mn.cont.positive_response",
+        "criterion_id": "csu.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "csu_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|continuation|csu.mn.cont.combination_exclusion",
+        "criterion_id": "csu.mn.cont.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators for CSU (e.g., Dupixent, Rhapsido)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "dupilumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "csu|medically_necessary|continuation|csu.mn.cont.dosing",
+        "criterion_id": "csu.mn.cont.dosing",
+        "text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "max_dose_and_interval",
+         "max_dose_mg": 300,
+         "min_interval_days": 28,
+         "policy_text": "Dose does not exceed the FDA-approved maximum. Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "ige_food_allergy",
+   "indication_name": "Immunoglobulin E (IgE)-Mediated Food Allergy",
+   "disease": null,
+   "icd10_codes": [
+    "J30.5",
+    "L27.2",
+    "T78.0",
+    "Z91.01"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Diagnosis of IgE-mediated food allergy as demonstrated by ONE of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.positive_spt",
+          "criterion_id": "ige_food_allergy.mn.init.positive_spt",
+          "text": "Positive skin prick test (SPT) to one or more foods (e.g., peanut, milk, egg, wheat, cashew, hazelnut, walnut)",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "positive_spt_food_allergy",
+          "check": "procedure",
+          "params": {
+           "procedure": "SKIN_PRICK_TEST",
+           "snomed": [
+            "37968009"
+           ]
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.positive_serum_ige",
+          "criterion_id": "ige_food_allergy.mn.init.positive_serum_ige",
+          "text": "Positive serum IgE to one or more foods (e.g., peanut, milk, egg, wheat, cashew, hazelnut, walnut)",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "positive_serum_ige_food_allergy",
+          "check": "lab_threshold",
+          "params": {
+           "measure": "IGE_TOTAL",
+           "loinc": [
+            "19113-0"
+           ],
+           "op": "gte",
+           "value": null,
+           "value_max": null,
+           "unit": "IU/mL",
+           "timing": "baseline_before_as_of"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: lab threshold not found"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "lab threshold not found"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.positive_food_challenge",
+          "criterion_id": "ige_food_allergy.mn.init.positive_food_challenge",
+          "text": "Positive food challenge to one or more foods (e.g., peanut, milk, egg, wheat, cashew, hazelnut, walnut)",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "positive_food_challenge",
+          "check": "other",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "lab/test not recognised; treated as not in the chart",
+           "not reviewed, condition outside the matcher's scope: no automatic check: result will be Missing until handled"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no automatic check: result will be Missing until handled"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.prescriber_specialty",
+        "criterion_id": "ige_food_allergy.mn.init.prescriber_specialty",
+        "text": "Being prescribed by or in consultation with an allergist or immunologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "allergist",
+          "immunologist"
+         ],
+         "nucc": [
+          "207K00000X",
+          "207KA0200X",
+          "207KI0005X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.allergen_avoidance",
+        "criterion_id": "ige_food_allergy.mn.init.allergen_avoidance",
+        "text": "Being used in conjunction with food allergen avoidance",
+        "original_type": "attestation",
+        "chart_fact_key": "used_with_allergen_avoidance",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.ige_level",
+        "criterion_id": "ige_food_allergy.mn.init.ige_level",
+        "text": "Total serum IgE level is >= 30 IU/mL and the pre-treatment IgE level does not exceed manufacturer's dosing recommendations",
+        "original_type": "screening_or_lab",
+        "chart_fact_key": "baseline_ige_level",
+        "check": "lab_threshold",
+        "params": {
+         "measure": "IGE_TOTAL",
+         "loinc": [
+          "19113-0"
+         ],
+         "op": "gte",
+         "value": 30,
+         "value_max": null,
+         "unit": "IU/mL",
+         "timing": "baseline_before_as_of",
+         "upper_limit_unstated": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "policy also says IgE must not exceed the manufacturer's dosing recommendations (no number given); the dosing criterion checks the IgE range of the label table"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|initial|ige_food_allergy.mn.init.dosing",
+        "criterion_id": "ige_food_allergy.mn.init.dosing",
+        "text": "Covered doses: 75 mg to 600 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: 75 mg to 600 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|continuation|ige_food_allergy.mn.cont.positive_response",
+        "criterion_id": "ige_food_allergy.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "food_allergy_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ige_food_allergy|medically_necessary|continuation|ige_food_allergy.mn.cont.dosing",
+        "criterion_id": "ige_food_allergy.mn.cont.dosing",
+        "text": "Covered doses: 75 mg to 600 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: 75 mg to 600 mg given as a subcutaneous injection every 2 or 4 weeks, determined by serum total IgE level and body weight per the prescribing information dosing charts"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "immunotherapy_pruritus",
+   "indication_name": "Immunotherapy-Related Pruritus",
+   "disease": null,
+   "icd10_codes": [
+    "L29.8",
+    "L29.9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|initial|immunotherapy_pruritus.mn.init.prescriber_specialty",
+        "criterion_id": "immunotherapy_pruritus.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a dermatologist, allergist, immunologist, hematologist, or oncologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "dermatologist",
+          "allergist",
+          "immunologist",
+          "hematologist",
+          "oncologist"
+         ],
+         "nucc": [
+          "207N00000X",
+          "207K00000X",
+          "207KA0200X",
+          "207KI0005X",
+          "207RH0000X",
+          "207RH0003X",
+          "207RX0202X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|initial|immunotherapy_pruritus.mn.init.diagnosis",
+        "criterion_id": "immunotherapy_pruritus.mn.init.diagnosis",
+        "text": "Patient has severe pruritus due to immune checkpoint inhibitor therapy (i.e., PD-1/PD-L1 inhibitors, CTLA-4 inhibitor)",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_ici_pruritus",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "L29"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|initial|immunotherapy_pruritus.mn.init.ige_level",
+        "criterion_id": "immunotherapy_pruritus.mn.init.ige_level",
+        "text": "Patient has increased IgE levels",
+        "original_type": "screening_or_lab",
+        "chart_fact_key": "increased_ige_levels",
+        "check": "lab_threshold",
+        "params": {
+         "measure": "IGE_TOTAL",
+         "loinc": [
+          "19113-0"
+         ],
+         "op": "gte",
+         "value": null,
+         "value_max": null,
+         "unit": "IU/mL",
+         "timing": "baseline_before_as_of"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: lab threshold not found"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "lab threshold not found"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|initial|immunotherapy_pruritus.mn.init.refractory_disease",
+        "criterion_id": "immunotherapy_pruritus.mn.init.refractory_disease",
+        "text": "Being used for refractory disease",
+        "original_type": "diagnosis",
+        "chart_fact_key": "refractory_pruritus",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "L29"
+         ],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|initial|immunotherapy_pruritus.mn.init.dosing",
+        "criterion_id": "immunotherapy_pruritus.mn.init.dosing",
+        "text": "Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "max_dose_and_interval",
+         "max_dose_mg": 300,
+         "min_interval_days": 28,
+         "policy_text": "Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|continuation|immunotherapy_pruritus.mn.cont.positive_response",
+        "criterion_id": "immunotherapy_pruritus.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "pruritus_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "immunotherapy_pruritus|medically_necessary|continuation|immunotherapy_pruritus.mn.cont.dosing",
+        "criterion_id": "immunotherapy_pruritus.mn.cont.dosing",
+        "text": "Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "max_dose_and_interval",
+         "max_dose_mg": 300,
+         "min_interval_days": 28,
+         "policy_text": "Covered doses: not to exceed 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "systemic_mastocytosis",
+   "indication_name": "Systemic Mastocytosis",
+   "disease": null,
+   "icd10_codes": [
+    "C94.3",
+    "C96.2",
+    "D47.02"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets ONE of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.anaphylaxis_prevention",
+          "criterion_id": "systemic_mastocytosis.mn.init.anaphylaxis_prevention",
+          "text": "Used for prevention of anaphylaxis",
+          "original_type": "attestation",
+          "chart_fact_key": "used_for_anaphylaxis_prevention",
+          "check": "attestation",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.venom_immunotherapy_tolerance",
+          "criterion_id": "systemic_mastocytosis.mn.init.venom_immunotherapy_tolerance",
+          "text": "Used to improve tolerance while on venom immunotherapy",
+          "original_type": "attestation",
+          "chart_fact_key": "used_for_venom_immunotherapy_tolerance",
+          "check": "attestation",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "Used as prophylactic treatment for chronic mast cell mediator-related symptoms",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.mediator_symptoms",
+            "criterion_id": "systemic_mastocytosis.mn.init.mediator_symptoms",
+            "text": "Used as prophylactic treatment for chronic mast cell mediator-related cardiovascular (e.g., pre-syncope, tachycardia) or pulmonary (e.g., wheezing, throat swelling) symptoms",
+            "original_type": "diagnosis",
+            "chart_fact_key": "mast_cell_mediator_symptoms",
+            "check": "diagnosis",
+            "params": {
+             "icd10_prefixes": [
+              "C94",
+              "C96",
+              "D47"
+             ],
+             "snomed": [],
+             "severity_rule": null,
+             "min_duration_days": null
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           },
+           {
+            "node_type": "criterion",
+            "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.antihistamine_failure",
+            "criterion_id": "systemic_mastocytosis.mn.init.antihistamine_failure",
+            "text": "Inadequate response or intolerable side effect with an antihistamine, or contraindication to all antihistamines",
+            "original_type": "step_therapy",
+            "chart_fact_key": "antihistamine_failed",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "not reviewed, condition outside the matcher's scope: no drug or drug class recognised"
+            ],
+            "filled_by": "script",
+            "in_scope": false,
+            "deferred_reasons": [
+             "no drug or drug class recognised"
+            ]
+           },
+           {
+            "node_type": "criterion",
+            "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.corticosteroid_failure",
+            "criterion_id": "systemic_mastocytosis.mn.init.corticosteroid_failure",
+            "text": "Inadequate response or intolerable side effect with a corticosteroid, or contraindication to all corticosteroids",
+            "original_type": "step_therapy",
+            "chart_fact_key": "corticosteroid_failed",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "not reviewed, condition outside the matcher's scope: no drug or drug class recognised"
+            ],
+            "filled_by": "script",
+            "in_scope": false,
+            "deferred_reasons": [
+             "no drug or drug class recognised"
+            ]
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "systemic_mastocytosis|medically_necessary|initial|systemic_mastocytosis.mn.init.dosing",
+        "criterion_id": "systemic_mastocytosis.mn.init.dosing",
+        "text": "Covered doses: not to exceed 150 mg given as a subcutaneous injection every 2 weeks, or 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: not to exceed 150 mg given as a subcutaneous injection every 2 weeks, or 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "systemic_mastocytosis|medically_necessary|continuation|systemic_mastocytosis.mn.cont.positive_response",
+        "criterion_id": "systemic_mastocytosis.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "mastocytosis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "systemic_mastocytosis|medically_necessary|continuation|systemic_mastocytosis.mn.cont.dosing",
+        "criterion_id": "systemic_mastocytosis.mn.cont.dosing",
+        "text": "Covered doses: not to exceed 150 mg given as a subcutaneous injection every 2 weeks, or 300 mg given as a subcutaneous injection every 4 weeks",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "omalizumab",
+         "rule": "xolair_asthma_table",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: not to exceed 150 mg given as a subcutaneous injection every 2 weeks, or 300 mg given as a subcutaneous injection every 4 weeks"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

@@ -797,6 +797,18 @@
       "fexofenadine",
       "levocetirizine",
       "desloratadine"
+    ],
+    "targeted_small_molecules": [
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "apremilast",
+      "deucravacitinib",
+      "ozanimod",
+      "etrasimod",
+      "abrocitinib",
+      "ritlecitinib",
+      "deuruxolitinib"
     ]
   },
   "class_phrases": {

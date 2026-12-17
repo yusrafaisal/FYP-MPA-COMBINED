@@ -1,0 +1,3491 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "cimzia__cigna__commercial",
+ "record_id_inside_file": "cimzia__cigna__commercial",
+ "source_file": "claude-generated/cimizia/cimzia__cigna__commercial.json",
+ "drug": "Cimzia",
+ "requested_ingredient": "certolizumab",
+ "payer": "Cigna",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "ankylosing_spondylitis",
+   "indication_name": "Ankylosing Spondylitis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "1A) Initial Therapy -- Approve for 6 months if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.age_requirement",
+        "criterion_id": "ankylosing_spondylitis.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.prescriber_specialty",
+        "criterion_id": "ankylosing_spondylitis.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.dose.regimen_a",
+          "criterion_id": "ankylosing_spondylitis.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.dose.regimen_b",
+          "criterion_id": "ankylosing_spondylitis.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.dose.regimen_c",
+          "criterion_id": "ankylosing_spondylitis.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis|medically_necessary|initial|ankylosing_spondylitis.init.combination_exclusion",
+        "criterion_id": "ankylosing_spondylitis.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "1B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.established_on_therapy",
+        "criterion_id": "ankylosing_spondylitis.cont.established_on_therapy",
+        "text": "Patient has been established on therapy for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.response.objective",
+          "criterion_id": "ankylosing_spondylitis.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating the requested drug)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "ankylosing_spondylitis_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.response.symptom",
+          "criterion_id": "ankylosing_spondylitis.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as decreased pain or stiffness, or improvement in function or activities of daily living",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "ankylosing_spondylitis_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.dose.regimen_b",
+          "criterion_id": "ankylosing_spondylitis.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.dose.regimen_c",
+          "criterion_id": "ankylosing_spondylitis.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ankylosing_spondylitis|medically_necessary|continuation|ankylosing_spondylitis.cont.combination_exclusion",
+        "criterion_id": "ankylosing_spondylitis.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "crohns_disease",
+   "indication_name": "Crohn's Disease",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "2A) Initial Therapy -- Approve for 6 months if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.age_requirement",
+        "criterion_id": "crohns_disease.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.prescriber_specialty",
+        "criterion_id": "crohns_disease.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a gastroenterologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "gastroenterologist"
+         ],
+         "nucc": [
+          "207RG0100X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.dose.regimen_a",
+          "criterion_id": "crohns_disease.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.dose.regimen_b",
+          "criterion_id": "crohns_disease.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.dose.regimen_c",
+          "criterion_id": "crohns_disease.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|initial|crohns_disease.init.combination_exclusion",
+        "criterion_id": "crohns_disease.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "2B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.established_on_therapy",
+        "criterion_id": "crohns_disease.cont.established_on_therapy",
+        "text": "Patient has been established on therapy for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.response.objective",
+          "criterion_id": "crohns_disease.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating the requested drug)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "crohns_disease_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.response.symptom",
+          "criterion_id": "crohns_disease.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as decreased pain, fatigue, stool frequency, and/or blood in stool",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "crohns_disease_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.dose.regimen_b",
+          "criterion_id": "crohns_disease.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.dose.regimen_c",
+          "criterion_id": "crohns_disease.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crohns_disease|medically_necessary|continuation|crohns_disease.cont.combination_exclusion",
+        "criterion_id": "crohns_disease.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "jia",
+   "indication_name": "Juvenile Idiopathic Arthritis (JIA)",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "3A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "jia|medically_necessary|initial|jia.init.age_requirement",
+        "criterion_id": "jia.init.age_requirement",
+        "text": "Patient is > 2 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 2,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets ONE of the following conditions (a, b, c, or d)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.tried_other_systemic",
+          "criterion_id": "jia.init.tried_other_systemic",
+          "text": "Patient has tried one other systemic medication for this condition. Note: a previous trial of one biologic other than the requested drug also counts as a trial of one agent for JIA; a biosimilar of the requested biologic does not count.",
+          "original_type": "step_therapy",
+          "chart_fact_key": "jia_one_other_systemic_tried",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate",
+            "sulfasalazine",
+            "leflunomide",
+            "ibuprofen",
+            "naproxen",
+            "meloxicam",
+            "celecoxib"
+           ],
+           "drug_classes": [
+            "NSAIDs"
+           ],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.starting_concurrent_dmard",
+          "criterion_id": "jia.init.starting_concurrent_dmard",
+          "text": "Patient will be starting on therapy concurrently with methotrexate, sulfasalazine, or leflunomide",
+          "original_type": "attestation",
+          "chart_fact_key": "jia_starting_concurrent_dmard",
+          "check": "attestation",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.absolute_contraindication",
+          "criterion_id": "jia.init.absolute_contraindication",
+          "text": "Patient has an absolute contraindication to methotrexate, sulfasalazine, or leflunomide",
+          "original_type": "diagnosis",
+          "chart_fact_key": "jia_absolute_contraindication_dmard",
+          "check": "diagnosis",
+          "params": {
+           "icd10_prefixes": [],
+           "snomed": [],
+           "severity_rule": null,
+           "min_duration_days": null
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no ICD-10 codes for this indication"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.aggressive_disease",
+          "criterion_id": "jia.init.aggressive_disease",
+          "text": "Patient has aggressive disease, as determined by the prescriber",
+          "original_type": "attestation",
+          "chart_fact_key": "jia_aggressive_disease_prescriber",
+          "check": "attestation",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "jia|medically_necessary|initial|jia.init.prescriber_specialty",
+        "criterion_id": "jia.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C), by weight",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.dose.regimen_a",
+          "criterion_id": "jia.init.dose.regimen_a",
+          "text": "Patient weighs 10 kg to < 20 kg: 100 mg initially and at Week 2 and Week 4, then 50 mg once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs 10 kg to < 20 kg: 100 mg initially and at Week 2 and Week 4, then 50 mg once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.dose.regimen_b",
+          "criterion_id": "jia.init.dose.regimen_b",
+          "text": "Patient weighs 20 kg to < 40 kg: 200 mg initially and at Week 2 and Week 4, then 100 mg every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs 20 kg to < 40 kg: 200 mg initially and at Week 2 and Week 4, then 100 mg every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|initial|jia.init.dose.regimen_c",
+          "criterion_id": "jia.init.dose.regimen_c",
+          "text": "Patient weighs >= 40 kg: 400 mg initially and at Week 2 and Week 4, then 200 mg once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs >= 40 kg: 400 mg initially and at Week 2 and Week 4, then 200 mg once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "jia|medically_necessary|initial|jia.init.combination_exclusion",
+        "criterion_id": "jia.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "3B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "jia|medically_necessary|continuation|jia.cont.established_on_therapy",
+        "criterion_id": "jia.cont.established_on_therapy",
+        "text": "Patient has been established on therapy for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|continuation|jia.cont.response.objective",
+          "criterion_id": "jia.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating Cimzia)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "jia_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|continuation|jia.cont.response.symptom",
+          "criterion_id": "jia.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating Cimzia), patient experienced an improvement in at least one symptom, such as improvement in limitation of motion, less joint pain or tenderness, decreased duration of morning stiffness or fatigue, improved function or activities of daily living",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "jia_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C), by weight",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|continuation|jia.cont.dose.regimen_a",
+          "criterion_id": "jia.cont.dose.regimen_a",
+          "text": "Patient weighs 10 kg to < 20 kg: 100 mg initially and at Week 2 and Week 4, then 50 mg once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs 10 kg to < 20 kg: 100 mg initially and at Week 2 and Week 4, then 50 mg once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|continuation|jia.cont.dose.regimen_b",
+          "criterion_id": "jia.cont.dose.regimen_b",
+          "text": "Patient weighs 20 kg to < 40 kg: 200 mg initially and at Week 2 and Week 4, then 100 mg every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs 20 kg to < 40 kg: 200 mg initially and at Week 2 and Week 4, then 100 mg every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "jia|medically_necessary|continuation|jia.cont.dose.regimen_c",
+          "criterion_id": "jia.cont.dose.regimen_c",
+          "text": "Patient weighs >= 40 kg: 400 mg initially and at Week 2 and Week 4, then 200 mg once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "Patient weighs >= 40 kg: 400 mg initially and at Week 2 and Week 4, then 200 mg once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "jia|medically_necessary|continuation|jia.cont.combination_exclusion",
+        "criterion_id": "jia.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "nr_axspa",
+   "indication_name": "Non-Radiographic Axial Spondyloarthritis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "4A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.age_requirement",
+        "criterion_id": "nr_axspa.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient has objective signs of inflammation, defined as at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.crp_elevated",
+          "criterion_id": "nr_axspa.init.crp_elevated",
+          "text": "C-reactive protein (CRP) elevated beyond the upper limit of normal for the reporting laboratory",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "crp_above_upper_limit_normal",
+          "check": "other",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "lab/test not recognised; treated as not in the chart",
+           "not reviewed, condition outside the matcher's scope: no automatic check: result will be Missing until handled"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no automatic check: result will be Missing until handled"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.mri_sacroiliitis",
+          "criterion_id": "nr_axspa.init.mri_sacroiliitis",
+          "text": "Sacroiliitis reported on magnetic resonance imaging (MRI)",
+          "original_type": "screening_or_lab",
+          "chart_fact_key": "mri_sacroiliitis",
+          "check": "other",
+          "params": {},
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "lab/test not recognised; treated as not in the chart",
+           "not reviewed, condition outside the matcher's scope: no automatic check: result will be Missing until handled"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no automatic check: result will be Missing until handled"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.prescriber_specialty",
+        "criterion_id": "nr_axspa.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.dose.regimen_a",
+          "criterion_id": "nr_axspa.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.dose.regimen_b",
+          "criterion_id": "nr_axspa.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.dose.regimen_c",
+          "criterion_id": "nr_axspa.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "nr_axspa|medically_necessary|initial|nr_axspa.init.combination_exclusion",
+        "criterion_id": "nr_axspa.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "4B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.established_on_therapy",
+        "criterion_id": "nr_axspa.cont.established_on_therapy",
+        "text": "Patient has been established on the requested drug for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.response.objective",
+          "criterion_id": "nr_axspa.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating the requested drug)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "nr_axspa_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.response.symptom",
+          "criterion_id": "nr_axspa.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as decreased pain or stiffness, or improvement in function or activities of daily living",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "nr_axspa_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.dose.regimen_b",
+          "criterion_id": "nr_axspa.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.dose.regimen_c",
+          "criterion_id": "nr_axspa.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "nr_axspa|medically_necessary|continuation|nr_axspa.cont.combination_exclusion",
+        "criterion_id": "nr_axspa.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "plaque_psoriasis",
+   "indication_name": "Plaque Psoriasis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "5A) Initial Therapy -- Approve for 3 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.age_requirement",
+        "criterion_id": "plaque_psoriasis.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets ONE of the following conditions (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.traditional_systemic_trial",
+          "criterion_id": "plaque_psoriasis.init.traditional_systemic_trial",
+          "text": "Patient has tried at least one traditional systemic agent for psoriasis for at least 3 months, unless intolerant. Note: a 3-month trial of PUVA also counts; an exception can be made if the patient has already had a 3-month trial or previous intolerance to at least one biologic (other than the requested drug), Otezla/Otezla XR, or Sotyktu (a biosimilar of the requested biologic does not count); such a patient is not required to 'step back' and try a traditional systemic agent.",
+          "original_type": "step_therapy",
+          "chart_fact_key": "traditional_systemic_psoriasis_trial_3mo",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "deucravacitinib",
+            "apremilast",
+            "methotrexate",
+            "cyclosporine",
+            "montelukast",
+            "zafirlukast"
+           ],
+           "drug_classes": [
+            "LTRA"
+           ],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.methotrexate_contraindication",
+          "criterion_id": "plaque_psoriasis.init.methotrexate_contraindication",
+          "text": "According to the prescriber, the patient has a contraindication to methotrexate",
+          "original_type": "attestation",
+          "chart_fact_key": "methotrexate_contraindication_per_prescriber",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from attestation: labelled attestation but names medications the chart has"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.prescriber_specialty",
+        "criterion_id": "plaque_psoriasis.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a dermatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "dermatologist"
+         ],
+         "nucc": [
+          "207N00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following (A or B)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.dose.regimen_a",
+          "criterion_id": "plaque_psoriasis.init.dose.regimen_a",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.dose.regimen_b",
+          "criterion_id": "plaque_psoriasis.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|initial|plaque_psoriasis.init.combination_exclusion",
+        "criterion_id": "plaque_psoriasis.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "5B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.established_on_therapy",
+        "criterion_id": "plaque_psoriasis.cont.established_on_therapy",
+        "text": "Patient has been established on the requested drug for at least 3 months. Note: a patient who has received < 3 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_3mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 90,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient experienced a beneficial clinical response, defined as improvement from baseline (prior to initiating the requested drug) in at least one of the following",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.response.bsa",
+          "criterion_id": "plaque_psoriasis.cont.response.bsa",
+          "text": "Improvement from baseline in estimated body surface area affected by psoriasis",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "pso_bsa_improved_from_baseline",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.response.erythema",
+          "criterion_id": "plaque_psoriasis.cont.response.erythema",
+          "text": "Improvement from baseline in erythema of areas affected by psoriasis",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "pso_erythema_improved_from_baseline",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.response.induration",
+          "criterion_id": "plaque_psoriasis.cont.response.induration",
+          "text": "Improvement from baseline in induration/thickness of areas affected by psoriasis",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "pso_induration_improved_from_baseline",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.response.scale",
+          "criterion_id": "plaque_psoriasis.cont.response.scale",
+          "text": "Improvement from baseline in scale of areas affected by psoriasis",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "pso_scale_improved_from_baseline",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.symptom_improvement",
+        "criterion_id": "plaque_psoriasis.cont.symptom_improvement",
+        "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as decreased pain, itching, and/or burning",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "plaque_psoriasis_symptom_improvement",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following (A or B)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.dose.regimen_a",
+          "criterion_id": "plaque_psoriasis.cont.dose.regimen_a",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.dose.regimen_b",
+          "criterion_id": "plaque_psoriasis.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "plaque_psoriasis|medically_necessary|continuation|plaque_psoriasis.cont.combination_exclusion",
+        "criterion_id": "plaque_psoriasis.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "psoriatic_arthritis",
+   "indication_name": "Psoriatic Arthritis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "6A) Initial Therapy -- Approve for 6 months if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.age_requirement",
+        "criterion_id": "psoriatic_arthritis.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.prescriber_specialty",
+        "criterion_id": "psoriatic_arthritis.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist or a dermatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist",
+          "dermatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X",
+          "207N00000X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.dose.regimen_a",
+          "criterion_id": "psoriatic_arthritis.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.dose.regimen_b",
+          "criterion_id": "psoriatic_arthritis.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.dose.regimen_c",
+          "criterion_id": "psoriatic_arthritis.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "6B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.established_on_therapy",
+        "criterion_id": "psoriatic_arthritis.cont.established_on_therapy",
+        "text": "Patient has been established on the requested drug for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.response.objective",
+          "criterion_id": "psoriatic_arthritis.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating the requested drug)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "psoriatic_arthritis_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.response.symptom",
+          "criterion_id": "psoriatic_arthritis.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as less joint pain, morning stiffness, or fatigue; improved function or activities of daily living; decreased soft tissue swelling in joints or tendon sheaths",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "psoriatic_arthritis_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.dose.regimen_b",
+          "criterion_id": "psoriatic_arthritis.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.dose.regimen_c",
+          "criterion_id": "psoriatic_arthritis.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "rheumatoid_arthritis",
+   "indication_name": "Rheumatoid Arthritis",
+   "disease": "ra",
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "7A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.age_requirement",
+        "criterion_id": "rheumatoid_arthritis.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.csdmard_trial",
+        "criterion_id": "rheumatoid_arthritis.init.csdmard_trial",
+        "text": "Patient has tried ONE conventional synthetic disease-modifying antirheumatic drug (DMARD) for at least 3 months. Note: an exception can be made if the patient has already had a 3-month trial of at least one biologic other than the requested drug (a biosimilar of the requested biologic does not count); a patient who has already tried a biologic for rheumatoid arthritis is not required to 'step back' and try a conventional synthetic DMARD.",
+        "original_type": "step_therapy",
+        "chart_fact_key": "csdmard_trial_3mo",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "methotrexate",
+          "leflunomide",
+          "hydroxychloroquine",
+          "sulfasalazine",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "abatacept",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "csDMARD",
+          "ra_targeted_immunomodulators"
+         ],
+         "min_count": 1,
+         "min_days": 90,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "removed the requested drug itself from the list"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.prescriber_specialty",
+        "criterion_id": "rheumatoid_arthritis.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.dose.regimen_a",
+          "criterion_id": "rheumatoid_arthritis.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.dose.regimen_b",
+          "criterion_id": "rheumatoid_arthritis.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.dose.regimen_c",
+          "criterion_id": "rheumatoid_arthritis.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only",
+         "hand fix: the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+        ],
+        "filled_by": "claude",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "7B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.established_on_therapy",
+        "criterion_id": "rheumatoid_arthritis.cont.established_on_therapy",
+        "text": "Patient has been established on the requested drug for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.response.objective",
+          "criterion_id": "rheumatoid_arthritis.cont.response.objective",
+          "text": "Patient experienced a beneficial clinical response when assessed by at least one objective measure",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "rheumatoid_arthritis_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [
+            "CDAI"
+           ],
+           "loinc": {
+            "CDAI": [
+             "75847-4"
+            ]
+           },
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "general 'positive response': used the disease's usual score"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.response.symptom",
+          "criterion_id": "rheumatoid_arthritis.cont.response.symptom",
+          "text": "Patient experienced an improvement in at least one symptom, such as decreased joint pain, morning stiffness, or fatigue; improved function or activities of daily living; decreased soft tissue swelling in joints or tendon sheaths",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "rheumatoid_arthritis_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [
+            "CDAI"
+           ],
+           "loinc": {
+            "CDAI": [
+             "75847-4"
+            ]
+           },
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.dose.regimen_b",
+          "criterion_id": "rheumatoid_arthritis.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.dose.regimen_c",
+          "criterion_id": "rheumatoid_arthritis.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only",
+         "hand fix: the record says conventional DMARDs (methotrexate, leflunomide, hydroxychloroquine, sulfasalazine) are NOT excluded; only another biologic or a targeted synthetic drug is. The sorter had put the conventional DMARDs in the excluded list."
+        ],
+        "filled_by": "claude",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "spondyloarthritis_other_subtypes",
+   "indication_name": "Spondyloarthritis, Other Subtypes (e.g., undifferentiated arthritis, reactive arthritis [Reiter's disease])",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "8A) Initial Therapy -- Approve for 6 months if the patient meets ALL of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.age_requirement",
+        "criterion_id": "spondyloarthritis_other_subtypes.init.age_requirement",
+        "text": "Patient is >= 18 years of age",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.peripheral_arthritis_sites",
+        "criterion_id": "spondyloarthritis_other_subtypes.init.peripheral_arthritis_sites",
+        "text": "Patient has arthritis primarily in the knees, ankles, elbows, wrists, hands, and/or feet",
+        "original_type": "diagnosis",
+        "chart_fact_key": "peripheral_arthritis_primary_sites",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.csdmard_trial",
+        "criterion_id": "spondyloarthritis_other_subtypes.init.csdmard_trial",
+        "text": "Patient has tried at least ONE conventional synthetic disease-modifying antirheumatic drug (DMARD)",
+        "original_type": "step_therapy",
+        "chart_fact_key": "csdmard_trial",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "methotrexate",
+          "leflunomide",
+          "sulfasalazine",
+          "hydroxychloroquine"
+         ],
+         "drug_classes": [
+          "csDMARD"
+         ],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.prescriber_specialty",
+        "criterion_id": "spondyloarthritis_other_subtypes.init.prescriber_specialty",
+        "text": "The medication is prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (A, B, or C)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.dose.regimen_a",
+          "criterion_id": "spondyloarthritis_other_subtypes.init.dose.regimen_a",
+          "text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial Therapy, approve 400 mg as a subcutaneous injection followed by additional similar doses at 2 and 4 weeks after the first injection, then ONE of: 400 mg subcutaneously not more frequently than once every 4 weeks; OR 200 mg subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.dose.regimen_b",
+          "criterion_id": "spondyloarthritis_other_subtypes.init.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.dose.regimen_c",
+          "criterion_id": "spondyloarthritis_other_subtypes.init.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|initial|spondyloarthritis_other_subtypes.init.combination_exclusion",
+        "criterion_id": "spondyloarthritis_other_subtypes.init.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "8B) Patient is Currently Receiving Cimzia -- Approve for 1 year if the patient meets BOTH of the following",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.established_on_therapy",
+        "criterion_id": "spondyloarthritis_other_subtypes.cont.established_on_therapy",
+        "text": "Patient has been established on the requested drug for at least 6 months. Note: a patient who has received < 6 months of therapy or who is restarting therapy is reviewed under criterion A (Initial Therapy).",
+        "original_type": "currently_on_drug",
+        "chart_fact_key": "cimzia_prior_therapy_6mo",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "certolizumab"
+         ],
+         "drug_classes": [],
+         "min_days": 180,
+         "before_request_only": true,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Patient meets at least ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.response.objective",
+          "criterion_id": "spondyloarthritis_other_subtypes.cont.response.objective",
+          "text": "When assessed by at least one objective measure, patient experienced a beneficial clinical response from baseline (prior to initiating the requested drug)",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "spondyloarthritis_other_subtypes_objective_response",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.response.symptom",
+          "criterion_id": "spondyloarthritis_other_subtypes.cont.response.symptom",
+          "text": "Compared with baseline (prior to initiating the requested drug), patient experienced an improvement in at least one symptom, such as decreased pain or stiffness, or improvement in function or activities of daily living",
+          "original_type": "positive_clinical_response",
+          "chart_fact_key": "spondyloarthritis_other_subtypes_symptom_improvement",
+          "check": "response",
+          "params": {
+           "measures": [],
+           "loinc": {},
+           "compare": "baseline_before_start_vs_latest_after_start"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "not reviewed, condition outside the matcher's scope: no response measure"
+          ],
+          "filled_by": "script",
+          "in_scope": false,
+          "deferred_reasons": [
+           "no response measure"
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Dosing -- approve ONE of the following regimens (B or C; regimen A is for Initial Therapy only)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.dose.regimen_b",
+          "criterion_id": "spondyloarthritis_other_subtypes.cont.dose.regimen_b",
+          "text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 400 mg administered subcutaneously not more frequently than once every 4 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.dose.regimen_c",
+          "criterion_id": "spondyloarthritis_other_subtypes.cont.dose.regimen_c",
+          "text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks",
+          "original_type": "dosing_per_fda_label",
+          "chart_fact_key": "dosing_per_fda_label",
+          "check": "dosing",
+          "params": {
+           "drug": "certolizumab",
+           "rule": "cimzia_label",
+           "max_dose_mg": null,
+           "policy_text": "For Initial or Continuation, approve 200 mg administered subcutaneously not more frequently than once every 2 weeks"
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "spondyloarthritis_other_subtypes|medically_necessary|continuation|spondyloarthritis_other_subtypes.cont.combination_exclusion",
+        "criterion_id": "spondyloarthritis_other_subtypes.cont.combination_exclusion",
+        "text": "Cimzia should not be administered in combination with another biologic or with a targeted synthetic oral small molecule drug used for an inflammatory condition (see Appendix for examples). This restriction is stated under the policy's 'Conditions Not Covered' section (drug-wide, not listed inline among the numbered indication criteria) but was added here since it is a hard gate for any Cimzia authorization request. It does NOT exclude conventional synthetic DMARDs (e.g., methotrexate, leflunomide, hydroxychloroquine, or sulfasalazine) used in combination with Cimzia.",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "abatacept",
+          "rituximab",
+          "anakinra",
+          "mirikizumab",
+          "ustekinumab",
+          "brodalumab",
+          "secukinumab",
+          "ixekizumab",
+          "bimekizumab",
+          "tildrakizumab",
+          "risankizumab",
+          "guselkumab",
+          "vedolizumab",
+          "apremilast",
+          "abrocitinib",
+          "baricitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "upadacitinib",
+          "deucravacitinib",
+          "tofacitinib",
+          "ozanimod",
+          "etrasimod"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "conventional DMARDs removed from the exclusion: the policy names biologics / targeted drugs only"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

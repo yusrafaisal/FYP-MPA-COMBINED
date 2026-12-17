@@ -1,0 +1,1190 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "orencia__humana__medicare",
+ "record_id_inside_file": "orencia__humana__medicare",
+ "source_file": "claude-generated/orencia/orencia__humana__medicare.json",
+ "drug": "Orencia",
+ "requested_ingredient": "abatacept",
+ "payer": "Humana",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "rheumatoid_arthritis",
+   "indication_name": "Rheumatoid Arthritis",
+   "disease": "ra",
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.diagnosis",
+        "criterion_id": "rheumatoid_arthritis.init.diagnosis",
+        "text": "The member must have a diagnosis of moderately to severely active rheumatoid arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_rheumatoid_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M05",
+          "M06"
+         ],
+         "snomed": [
+          "69896004"
+         ],
+         "severity_rule": {
+          "type": "lab",
+          "measure": "CDAI",
+          "op": "gt",
+          "value": 10,
+          "why": "CDAI > 10 = moderate/high activity (same rule as summarize_ra_output.py)"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "record has no ICD-10 list for this indication; used the disease default M05/M06"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.age_requirement",
+        "criterion_id": "rheumatoid_arthritis.init.age_requirement",
+        "text": "The member must be 18 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Criteria #3 -- prior therapy, or Part B continuation exemption",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.prior_therapy",
+          "criterion_id": "rheumatoid_arthritis.init.prior_therapy",
+          "text": "The member has had prior therapy, contraindication, or intolerance with one of the following: Remicade, Inflectra, Infliximab OR Simponi Aria*. *Prior therapy with Simponi Aria applies to medical benefits only",
+          "original_type": "step_therapy",
+          "chart_fact_key": "infliximab_or_simponi_aria_tried",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "infliximab",
+            "golimumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.part_b_continuation_exemption",
+          "criterion_id": "rheumatoid_arthritis.init.part_b_continuation_exemption",
+          "text": "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "orencia_continuation_within_365d",
+          "check": "other",
+          "params": {},
+          "applies_when": {
+           "never": true
+          },
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from currently_on_drug: not something the synthetic chart records",
+           "hand fix: this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+          ],
+          "filled_by": "claude",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.init.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.init.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept",
+          "certolizumab",
+          "golimumab",
+          "tocilizumab",
+          "anakinra",
+          "rituximab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "hand fix: Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+        ],
+        "filled_by": "claude",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.diagnosis",
+        "criterion_id": "rheumatoid_arthritis.cont.diagnosis",
+        "text": "The member must have a diagnosis of moderately to severely active rheumatoid arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_rheumatoid_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M05",
+          "M06"
+         ],
+         "snomed": [
+          "69896004"
+         ],
+         "severity_rule": {
+          "type": "lab",
+          "measure": "CDAI",
+          "op": "gt",
+          "value": 10,
+          "why": "CDAI > 10 = moderate/high activity (same rule as summarize_ra_output.py)"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "record has no ICD-10 list for this indication; used the disease default M05/M06"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.age_requirement",
+        "criterion_id": "rheumatoid_arthritis.cont.age_requirement",
+        "text": "The member must be 18 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Criteria #3 -- prior therapy, or Part B continuation exemption",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.prior_therapy",
+          "criterion_id": "rheumatoid_arthritis.cont.prior_therapy",
+          "text": "The member has had prior therapy, contraindication, or intolerance with one of the following: Remicade, Inflectra, Infliximab OR Simponi Aria*. *Prior therapy with Simponi Aria applies to medical benefits only",
+          "original_type": "step_therapy",
+          "chart_fact_key": "infliximab_or_simponi_aria_tried",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "infliximab",
+            "golimumab"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.part_b_continuation_exemption",
+          "criterion_id": "rheumatoid_arthritis.cont.part_b_continuation_exemption",
+          "text": "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "orencia_continuation_within_365d",
+          "check": "other",
+          "params": {},
+          "applies_when": {
+           "never": true
+          },
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from currently_on_drug: not something the synthetic chart records",
+           "hand fix: this line is a waiver (step therapy is skipped for Part B renewals), not a requirement. It is shown as Not Applicable so it can never block a request"
+          ],
+          "filled_by": "claude",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.cont.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.cont.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept",
+          "certolizumab",
+          "golimumab",
+          "tocilizumab",
+          "anakinra",
+          "rituximab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "hand fix: Humana's exclusion says 'other biologics' (examples Cosentyx, Enbrel, adalimumab, Kevzara, Remicade). Small-molecule pills (JAK inhibitors, apremilast, deucravacitinib, S1P modulators) are not biologics (FDA approves them as NDAs, not BLAs), so they are removed from the list for Humana only. UHC, Cigna and Blue Shield name JAK inhibitors / targeted oral drugs in their own wording and keep them."
+        ],
+        "filled_by": "claude",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "juvenile_idiopathic_arthritis",
+   "indication_name": "Juvenile Idiopathic Arthritis (polyarticular)",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|initial|juvenile_idiopathic_arthritis.init.diagnosis",
+        "criterion_id": "juvenile_idiopathic_arthritis.init.diagnosis",
+        "text": "The member must have a diagnosis of moderately to severely active polyarticular juvenile idiopathic arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_pjia",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|initial|juvenile_idiopathic_arthritis.init.age_requirement",
+        "criterion_id": "juvenile_idiopathic_arthritis.init.age_requirement",
+        "text": "The member must be 6 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 6,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|initial|juvenile_idiopathic_arthritis.init.prior_therapy",
+        "criterion_id": "juvenile_idiopathic_arthritis.init.prior_therapy",
+        "text": "The member has had prior therapy, contraindication, or intolerance with two of the following: preferred adalimumab product [i.e. Humira (adalimumab), adalimumab-adbm, adalimumab-adaz]; Enbrel; Rinvoq. Prior therapy applies to pharmacy benefits only.",
+        "original_type": "step_therapy",
+        "chart_fact_key": "two_of_preferred_agents_tried_failed_part_d",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "upadacitinib"
+         ],
+         "drug_classes": [],
+         "min_count": 2,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|initial|juvenile_idiopathic_arthritis.init.combination_exclusion",
+        "criterion_id": "juvenile_idiopathic_arthritis.init.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|continuation|juvenile_idiopathic_arthritis.cont.diagnosis",
+        "criterion_id": "juvenile_idiopathic_arthritis.cont.diagnosis",
+        "text": "The member must have a diagnosis of moderately to severely active polyarticular juvenile idiopathic arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_pjia",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|continuation|juvenile_idiopathic_arthritis.cont.age_requirement",
+        "criterion_id": "juvenile_idiopathic_arthritis.cont.age_requirement",
+        "text": "The member must be 6 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 6,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|continuation|juvenile_idiopathic_arthritis.cont.prior_therapy",
+        "criterion_id": "juvenile_idiopathic_arthritis.cont.prior_therapy",
+        "text": "The member has had prior therapy, contraindication, or intolerance with two of the following: preferred adalimumab product [i.e. Humira (adalimumab), adalimumab-adbm, adalimumab-adaz]; Enbrel; Rinvoq. Prior therapy applies to pharmacy benefits only.",
+        "original_type": "step_therapy",
+        "chart_fact_key": "two_of_preferred_agents_tried_failed_part_d",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "upadacitinib"
+         ],
+         "drug_classes": [],
+         "min_count": 2,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "juvenile_idiopathic_arthritis|medically_necessary|continuation|juvenile_idiopathic_arthritis.cont.combination_exclusion",
+        "criterion_id": "juvenile_idiopathic_arthritis.cont.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "psoriatic_arthritis",
+   "indication_name": "Psoriatic Arthritis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.diagnosis",
+        "criterion_id": "psoriatic_arthritis.init.diagnosis",
+        "text": "The member has a diagnosis of active psoriatic arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_psoriatic_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.age_requirement",
+        "criterion_id": "psoriatic_arthritis.init.age_requirement",
+        "text": "The member must be 18 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Criteria #3 -- prior therapy, or Part B continuation exemption",
+        "children": [
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "Prior-therapy requirement (BOTH of the following)",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.prior_infliximab_or_simponi_aria",
+            "criterion_id": "psoriatic_arthritis.init.prior_infliximab_or_simponi_aria",
+            "text": "Prior therapy, contraindication, or intolerance with: Remicade, Inflectra, Infliximab OR Simponi Aria*. *Prior therapy with Simponi Aria applies to medical benefits only",
+            "original_type": "step_therapy",
+            "chart_fact_key": "infliximab_or_simponi_aria_tried",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "infliximab",
+              "golimumab"
+             ],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           },
+           {
+            "node_type": "criterion",
+            "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.prior_ustekinumab",
+            "criterion_id": "psoriatic_arthritis.init.prior_ustekinumab",
+            "text": "AND prior therapy, contraindication, or intolerance with: Preferred ustekinumab product (i.e., Stelara, Otulfi, Yesintek)",
+            "original_type": "step_therapy",
+            "chart_fact_key": "preferred_ustekinumab_tried",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "ustekinumab"
+             ],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true,
+             "products": [
+              "stelara",
+              "otulfi",
+              "yesintek"
+             ]
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "'preferred' product(s) named in the policy: only stelara, otulfi, yesintek count (not the other brands of the same drug)"
+            ],
+            "filled_by": "script",
+            "in_scope": false
+           }
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.part_b_continuation_exemption",
+          "criterion_id": "psoriatic_arthritis.init.part_b_continuation_exemption",
+          "text": "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "orencia_continuation_within_365d",
+          "check": "other",
+          "params": {},
+          "applies_when": {
+           "never": true
+          },
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from currently_on_drug: not something the synthetic chart records",
+           "waiver, not a requirement: shown as Not Applicable"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.init.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.init.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.diagnosis",
+        "criterion_id": "psoriatic_arthritis.cont.diagnosis",
+        "text": "The member has a diagnosis of active psoriatic arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_psoriatic_arthritis",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.age_requirement",
+        "criterion_id": "psoriatic_arthritis.cont.age_requirement",
+        "text": "The member must be 18 years of age or older",
+        "original_type": "age_requirement",
+        "chart_fact_key": "age_requirement",
+        "check": "age",
+        "params": {
+         "op": "gte",
+         "value": 18,
+         "unit": "years"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Criteria #3 -- prior therapy, or Part B continuation exemption",
+        "children": [
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "Prior-therapy requirement (BOTH of the following)",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.prior_infliximab_or_simponi_aria",
+            "criterion_id": "psoriatic_arthritis.cont.prior_infliximab_or_simponi_aria",
+            "text": "Prior therapy, contraindication, or intolerance with: Remicade, Inflectra, Infliximab OR Simponi Aria*. *Prior therapy with Simponi Aria applies to medical benefits only",
+            "original_type": "step_therapy",
+            "chart_fact_key": "infliximab_or_simponi_aria_tried",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "infliximab",
+              "golimumab"
+             ],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           },
+           {
+            "node_type": "criterion",
+            "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.prior_ustekinumab",
+            "criterion_id": "psoriatic_arthritis.cont.prior_ustekinumab",
+            "text": "AND prior therapy, contraindication, or intolerance with: Preferred ustekinumab product (i.e., Stelara, Otulfi, Yesintek)",
+            "original_type": "step_therapy",
+            "chart_fact_key": "preferred_ustekinumab_tried",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "ustekinumab"
+             ],
+             "drug_classes": [],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": true,
+             "products": [
+              "stelara",
+              "otulfi",
+              "yesintek"
+             ]
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "'preferred' product(s) named in the policy: only stelara, otulfi, yesintek count (not the other brands of the same drug)"
+            ],
+            "filled_by": "script",
+            "in_scope": false
+           }
+          ]
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.part_b_continuation_exemption",
+          "criterion_id": "psoriatic_arthritis.cont.part_b_continuation_exemption",
+          "text": "For Medicare Part B requests, the step therapy requirements do not apply if the request is continuation of prior therapy within the past 365 days",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "orencia_continuation_within_365d",
+          "check": "other",
+          "params": {},
+          "applies_when": {
+           "never": true
+          },
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from currently_on_drug: not something the synthetic chart records",
+           "waiver, not a requirement: shown as Not Applicable"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.cont.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.cont.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "gvhd_prophylaxis",
+   "indication_name": "Prophylaxis of Graft vs. Host Disease (acute GVHD)",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|initial|gvhd_prophylaxis.init.prophylaxis_use",
+        "criterion_id": "gvhd_prophylaxis.init.prophylaxis_use",
+        "text": "Using Orencia for prophylaxis of acute graft versus host disease",
+        "original_type": "diagnosis",
+        "chart_fact_key": "gvhd_acute_prevention_use",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|initial|gvhd_prophylaxis.init.hsct_donor",
+        "criterion_id": "gvhd_prophylaxis.init.hsct_donor",
+        "text": "Is undergoing hematopoietic stem cell transplantation from a matched or 1 allele-mismatched unrelated donor",
+        "original_type": "procedure_requirement",
+        "chart_fact_key": "hsct_unrelated_donor_matched_or_1_allele_mismatch",
+        "check": "procedure",
+        "params": {
+         "procedure": "Is undergoing hematopoietic stem cell transplantation from a matched or 1 allele",
+         "snomed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: procedure has no code in vocab"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "procedure has no code in vocab"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|initial|gvhd_prophylaxis.init.concomitant_cni_methotrexate",
+        "criterion_id": "gvhd_prophylaxis.init.concomitant_cni_methotrexate",
+        "text": "Is using Orencia in combination with a calcineurin inhibitor (e.g. cyclosporine, tacrolimus) and methotrexate",
+        "original_type": "attestation",
+        "chart_fact_key": "concomitant_calcineurin_inhibitor_and_methotrexate",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "methotrexate",
+          "cyclosporine",
+          "tacrolimus"
+         ],
+         "drug_classes": [
+          "calcineurin_inhibitors"
+         ],
+         "min_days": null,
+         "before_request_only": false,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "check type changed from attestation: labelled attestation but names medications the chart has",
+         "removed the requested drug: the criterion is about a drug taken alongside it"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|initial|gvhd_prophylaxis.init.combination_exclusion",
+        "criterion_id": "gvhd_prophylaxis.init.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|continuation|gvhd_prophylaxis.cont.prophylaxis_use",
+        "criterion_id": "gvhd_prophylaxis.cont.prophylaxis_use",
+        "text": "Using Orencia for prophylaxis of acute graft versus host disease",
+        "original_type": "diagnosis",
+        "chart_fact_key": "gvhd_acute_prevention_use",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|continuation|gvhd_prophylaxis.cont.hsct_donor",
+        "criterion_id": "gvhd_prophylaxis.cont.hsct_donor",
+        "text": "Is undergoing hematopoietic stem cell transplantation from a matched or 1 allele-mismatched unrelated donor",
+        "original_type": "procedure_requirement",
+        "chart_fact_key": "hsct_unrelated_donor_matched_or_1_allele_mismatch",
+        "check": "procedure",
+        "params": {
+         "procedure": "Is undergoing hematopoietic stem cell transplantation from a matched or 1 allele",
+         "snomed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: procedure has no code in vocab"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "procedure has no code in vocab"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|continuation|gvhd_prophylaxis.cont.concomitant_cni_methotrexate",
+        "criterion_id": "gvhd_prophylaxis.cont.concomitant_cni_methotrexate",
+        "text": "Is using Orencia in combination with a calcineurin inhibitor (e.g. cyclosporine, tacrolimus) and methotrexate",
+        "original_type": "attestation",
+        "chart_fact_key": "concomitant_calcineurin_inhibitor_and_methotrexate",
+        "check": "current_therapy",
+        "params": {
+         "drugs": [
+          "methotrexate",
+          "cyclosporine",
+          "tacrolimus"
+         ],
+         "drug_classes": [
+          "calcineurin_inhibitors"
+         ],
+         "min_days": null,
+         "before_request_only": false,
+         "waiver_if_intolerant": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "check type changed from attestation: labelled attestation but names medications the chart has",
+         "removed the requested drug: the criterion is about a drug taken alongside it"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "gvhd_prophylaxis|medically_necessary|continuation|gvhd_prophylaxis.cont.combination_exclusion",
+        "criterion_id": "gvhd_prophylaxis.cont.combination_exclusion",
+        "text": "Exclusion #1: Combination therapy with other biologics (e.g. Cosentyx, Enbrel, adalimumab product, Kevzara, Remicade). If yes, approval may not be appropriate",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "infliximab",
+          "secukinumab",
+          "sarilumab",
+          "etanercept"
+         ],
+         "drug_classes": [],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

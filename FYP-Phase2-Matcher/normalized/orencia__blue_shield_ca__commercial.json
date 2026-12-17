@@ -1,0 +1,1202 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "orencia__blue_shield_ca__commercial",
+ "record_id_inside_file": "orencia__blue_shield_ca__commercial",
+ "source_file": "claude-generated/orencia/orencia__blue_shield_ca__commercial.json",
+ "drug": "Orencia",
+ "requested_ingredient": "abatacept",
+ "payer": "Blue Shield of California",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "graft_versus_host_disease",
+   "indication_name": "Graft Versus Host Disease (GVHD)",
+   "disease": null,
+   "icd10_codes": [
+    "D89.12",
+    "D89.810",
+    "D89.813",
+    "T86.09"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met",
+      "children": [
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Meets ONE of the following (a or b)",
+        "children": [
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "a. Prophylaxis of acute GVHD, and meets BOTH of the following",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "graft_versus_host_disease|medically_necessary|initial|graft_versus_host_disease.mn.init.prophylaxis_hsct_donor",
+            "criterion_id": "graft_versus_host_disease.mn.init.prophylaxis_hsct_donor",
+            "text": "Patient is undergoing hematopoietic stem cell transplantation (HSCT) from a matched or 1 allele-mismatched unrelated donor (prophylaxis of acute GVHD)",
+            "original_type": "procedure_requirement",
+            "chart_fact_key": "hsct_unrelated_donor_matched_or_1_allele_mismatch",
+            "check": "procedure",
+            "params": {
+             "procedure": "Patient is undergoing hematopoietic stem cell transplantation (HSCT) from a matc",
+             "snomed": []
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "not reviewed, condition outside the matcher's scope: procedure has no code in vocab"
+            ],
+            "filled_by": "script",
+            "in_scope": false,
+            "deferred_reasons": [
+             "procedure has no code in vocab"
+            ]
+           },
+           {
+            "node_type": "criterion",
+            "key": "graft_versus_host_disease|medically_necessary|initial|graft_versus_host_disease.mn.init.prophylaxis_combination",
+            "criterion_id": "graft_versus_host_disease.mn.init.prophylaxis_combination",
+            "text": "Being used in combination with a calcineurin inhibitor and methotrexate",
+            "original_type": "attestation",
+            "chart_fact_key": "concomitant_calcineurin_inhibitor_and_methotrexate",
+            "check": "current_therapy",
+            "params": {
+             "drugs": [
+              "methotrexate",
+              "cyclosporine",
+              "tacrolimus"
+             ],
+             "drug_classes": [
+              "calcineurin_inhibitors"
+             ],
+             "min_days": null,
+             "before_request_only": false,
+             "waiver_if_intolerant": false
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [
+             "check type changed from attestation: labelled attestation but names medications the chart has"
+            ],
+            "filled_by": "script",
+            "in_scope": false
+           }
+          ]
+         },
+         {
+          "node_type": "group",
+          "operator": "ALL",
+          "label": "b. Treatment of GVHD with inadequate response to prior GVHD drug",
+          "children": [
+           {
+            "node_type": "criterion",
+            "key": "graft_versus_host_disease|medically_necessary|initial|graft_versus_host_disease.mn.init.treatment_dx",
+            "criterion_id": "graft_versus_host_disease.mn.init.treatment_dx",
+            "text": "Treatment of graft versus host disease (GVHD)",
+            "original_type": "diagnosis",
+            "chart_fact_key": "diagnosis_gvhd",
+            "check": "diagnosis",
+            "params": {
+             "icd10_prefixes": [
+              "D89",
+              "T86"
+             ],
+             "snomed": [],
+             "severity_rule": null,
+             "min_duration_days": null
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           },
+           {
+            "node_type": "criterion",
+            "key": "graft_versus_host_disease|medically_necessary|initial|graft_versus_host_disease.mn.init.prior_gvhd_drug",
+            "criterion_id": "graft_versus_host_disease.mn.init.prior_gvhd_drug",
+            "text": "Inadequate response to at least one prior drug for GVHD (i.e., systemic corticosteroids, immunosuppressants)",
+            "original_type": "step_therapy",
+            "chart_fact_key": "prior_gvhd_drug_inadequate_response",
+            "check": "prior_therapy",
+            "params": {
+             "drugs": [
+              "prednisone",
+              "prednisolone",
+              "methylprednisolone",
+              "dexamethasone"
+             ],
+             "drug_classes": [
+              "systemic_corticosteroids"
+             ],
+             "min_count": 1,
+             "min_days": null,
+             "at_max_dose": false,
+             "lookback_days": null,
+             "intolerance_counts": false
+            },
+            "applies_when": null,
+            "needs_review": false,
+            "review_reasons": [],
+            "notes": [],
+            "filled_by": "script",
+            "in_scope": false
+           }
+          ]
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "graft_versus_host_disease|medically_necessary|initial|graft_versus_host_disease.mn.init.dosing",
+        "criterion_id": "graft_versus_host_disease.mn.init.dosing",
+        "text": "Covered doses -- prophylaxis of acute GVHD: age 2 to <6 years: up to 15 mg/kg IV the day before transplantation, then 12 mg/kg on Days 5, 14 and 28 after transplant; age 6 years and older: up to 1000 mg IV the day before transplantation, then 1000 mg on Days 5, 14 and 28. Treatment of GVHD: up to 10 mg/kg IV for up to 8 doses over a year",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses -- prophylaxis of acute GVHD: age 2 to <6 years: up to 15 mg/kg IV the day before transplantation, then 12 mg/kg on Days 5, 14 and 28 after transplant; age 6 years and older: up to 1000 mg IV the day before transplantation, then 1000 mg on Days 5, 14 and 28. Treatment of GVHD: up to 10 mg/kg IV for up to 8 doses over a year"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "polyarticular_jia",
+   "indication_name": "Polyarticular Juvenile Idiopathic Arthritis",
+   "disease": null,
+   "icd10_codes": [
+    "M08.00-M08.40"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.prescriber_specialty",
+        "criterion_id": "polyarticular_jia.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "DMARD step (one of the following)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.dmard_step",
+          "criterion_id": "polyarticular_jia.mn.init.dmard_step",
+          "text": "Inadequate response or intolerable side effect with one disease modifying antirheumatic drug (DMARD)",
+          "original_type": "step_therapy",
+          "chart_fact_key": "one_dmard_failed",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate",
+            "leflunomide",
+            "hydroxychloroquine",
+            "sulfasalazine"
+           ],
+           "drug_classes": [
+            "csDMARD"
+           ],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.methotrexate_justification",
+          "criterion_id": "polyarticular_jia.mn.init.methotrexate_justification",
+          "text": "Has a medical justification why methotrexate cannot be used",
+          "original_type": "attestation",
+          "chart_fact_key": "unable_to_take_methotrexate",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from attestation: labelled attestation but names medications the chart has"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.antitnf_jak_step",
+        "criterion_id": "polyarticular_jia.mn.init.antitnf_jak_step",
+        "text": "Inadequate response, intolerable side effect or contraindication with at least two of the following: anti-TNFs or JAK inhibitor",
+        "original_type": "step_therapy",
+        "chart_fact_key": "two_antitnf_or_jak_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab"
+         ],
+         "drug_classes": [
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "min_count": 2,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.combination_exclusion",
+        "criterion_id": "polyarticular_jia.mn.init.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab"
+         ],
+         "drug_classes": [
+          "IL_inhibitors",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|initial|polyarticular_jia.mn.init.dosing",
+        "criterion_id": "polyarticular_jia.mn.init.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <75 kg 10 mg/kg; >=75 kg use adult dosing up to a maximum of 1000 mg",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <75 kg 10 mg/kg; >=75 kg use adult dosing up to a maximum of 1000 mg"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.positive_response",
+        "criterion_id": "polyarticular_jia.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "polyarticular_jia_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.combination_exclusion",
+        "criterion_id": "polyarticular_jia.mn.cont.combination_exclusion",
+        "text": "Effective 4/1 or after: Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab"
+         ],
+         "drug_classes": [
+          "IL_inhibitors",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.dose_max",
+        "criterion_id": "polyarticular_jia.mn.cont.dose_max",
+        "text": "Dose does not exceed the FDA-approved maximum",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Dose does not exceed the FDA-approved maximum"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "polyarticular_jia|medically_necessary|continuation|polyarticular_jia.mn.cont.dosing",
+        "criterion_id": "polyarticular_jia.mn.cont.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <75 kg 10 mg/kg; >=75 kg use adult dosing up to a maximum of 1000 mg",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <75 kg 10 mg/kg; >=75 kg use adult dosing up to a maximum of 1000 mg"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "psoriatic_arthritis",
+   "indication_name": "Psoriatic Arthritis",
+   "disease": null,
+   "icd10_codes": [
+    "L40.50-L40.59"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.prescriber_specialty",
+        "criterion_id": "psoriatic_arthritis.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "DMARD step (one of the following)",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.dmard_step",
+          "criterion_id": "psoriatic_arthritis.mn.init.dmard_step",
+          "text": "Inadequate response or intolerable side effect with one disease modifying antirheumatic drug (DMARD)",
+          "original_type": "step_therapy",
+          "chart_fact_key": "one_dmard_failed",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate",
+            "leflunomide",
+            "hydroxychloroquine",
+            "sulfasalazine"
+           ],
+           "drug_classes": [
+            "csDMARD"
+           ],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": false
+         },
+         {
+          "node_type": "criterion",
+          "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.dmard_medical_reason",
+          "criterion_id": "psoriatic_arthritis.mn.init.dmard_medical_reason",
+          "text": "Has a medical reason why methotrexate, sulfasalazine, and leflunomide cannot be used",
+          "original_type": "attestation",
+          "chart_fact_key": "medical_reason_no_mtx_ssz_lef",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "sulfasalazine",
+            "methotrexate",
+            "leflunomide"
+           ],
+           "drug_classes": [],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "check type changed from attestation: labelled attestation but names medications the chart has"
+          ],
+          "filled_by": "script",
+          "in_scope": false
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.mn.init.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors, Otezla)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "apremilast",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab"
+         ],
+         "drug_classes": [
+          "IL_inhibitors",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.preferred_infliximab_step",
+        "criterion_id": "psoriatic_arthritis.mn.init.preferred_infliximab_step",
+        "text": "Inadequate response or intolerable side effect with preferred infliximab (e.g., Avsola, Inflectra or Renflexis), or contraindication to all infliximab products",
+        "original_type": "step_therapy",
+        "chart_fact_key": "preferred_infliximab_failed_or_contraindicated",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "infliximab"
+         ],
+         "drug_classes": [],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true,
+         "products": [
+          "avsola",
+          "inflectra",
+          "renflexis"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "'preferred' product(s) named in the policy: only avsola, inflectra, renflexis count (not the other brands of the same drug)"
+        ],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|initial|psoriatic_arthritis.mn.init.dosing",
+        "criterion_id": "psoriatic_arthritis.mn.init.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.positive_response",
+        "criterion_id": "psoriatic_arthritis.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "psoriatic_arthritis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [],
+         "loinc": {},
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no response measure"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no response measure"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.combination_exclusion",
+        "criterion_id": "psoriatic_arthritis.mn.cont.combination_exclusion",
+        "text": "Effective 4/1 or after: Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, interleukin inhibitors, JAK inhibitors, Otezla)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "apremilast",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib",
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab"
+         ],
+         "drug_classes": [
+          "IL_inhibitors",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.dose_max",
+        "criterion_id": "psoriatic_arthritis.mn.cont.dose_max",
+        "text": "Dose does not exceed the FDA-approved maximum",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Dose does not exceed the FDA-approved maximum"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "psoriatic_arthritis|medically_necessary|continuation|psoriatic_arthritis.mn.cont.dosing",
+        "criterion_id": "psoriatic_arthritis.mn.cont.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "rheumatoid_arthritis",
+   "indication_name": "Rheumatoid Arthritis",
+   "disease": "ra",
+   "icd10_codes": [
+    "M05.XXX",
+    "M06.0XX",
+    "M06.2XX",
+    "M06.3XX",
+    "M06.8XX",
+    "M06.9"
+   ],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Initial)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.prescriber_specialty",
+        "criterion_id": "rheumatoid_arthritis.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.mn.init.combination_exclusion",
+        "text": "Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, IL-6 inhibitors, JAK inhibitors)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.methotrexate_step",
+        "criterion_id": "rheumatoid_arthritis.mn.init.methotrexate_step",
+        "text": "Inadequate response, intolerable side effect, or contraindication to methotrexate",
+        "original_type": "step_therapy",
+        "chart_fact_key": "methotrexate_failed_or_contraindicated",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "methotrexate"
+         ],
+         "drug_classes": [],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.preferred_infliximab_step",
+        "criterion_id": "rheumatoid_arthritis.mn.init.preferred_infliximab_step",
+        "text": "Inadequate response or intolerable side effect with preferred infliximab (e.g., Avsola, Inflectra or Renflexis), or contraindication to all infliximab products",
+        "original_type": "step_therapy",
+        "chart_fact_key": "preferred_infliximab_failed_or_contraindicated",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "infliximab"
+         ],
+         "products": [
+          "avsola",
+          "inflectra",
+          "renflexis"
+         ],
+         "drug_classes": [],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "'preferred' product(s) named in the policy: only avsola, inflectra, renflexis count (not the other brands of the same drug)",
+         "hand fix: policy wants a PREFERRED infliximab (Avsola, Inflectra or Renflexis). Remicade does not count, so match by product name, not just the ingredient"
+        ],
+        "filled_by": "claude",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|initial|rheumatoid_arthritis.mn.init.dosing",
+        "criterion_id": "rheumatoid_arthritis.mn.init.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Meets medical necessity if all the following are met (Reauthorization)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.positive_response",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.positive_response",
+        "text": "Patient is responding to therapy",
+        "original_type": "positive_clinical_response",
+        "chart_fact_key": "rheumatoid_arthritis_responding_to_therapy",
+        "check": "response",
+        "params": {
+         "measures": [
+          "CDAI"
+         ],
+         "loinc": {
+          "CDAI": [
+           "75847-4"
+          ]
+         },
+         "compare": "baseline_before_start_vs_latest_after_start"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "general 'positive response': used the disease's usual score"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.combination_exclusion",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.combination_exclusion",
+        "text": "Effective 4/1 or after: Not being used in combination with other targeted immunomodulators (e.g., anti-TNFs, IL-6 inhibitors, JAK inhibitors)",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulator_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "infliximab",
+          "certolizumab",
+          "golimumab",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "tofacitinib",
+          "baricitinib",
+          "upadacitinib",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators",
+          "JAK_inhibitors",
+          "TNF_inhibitors"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.dose_max",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.dose_max",
+        "text": "Dose does not exceed the FDA-approved maximum",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_within_fda_max",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Dose does not exceed the FDA-approved maximum"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "rheumatoid_arthritis|medically_necessary|continuation|rheumatoid_arthritis.mn.cont.dosing",
+        "criterion_id": "rheumatoid_arthritis.mn.cont.dosing",
+        "text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "abatacept",
+         "rule": "orencia_iv_label",
+         "max_dose_mg": null,
+         "policy_text": "Covered doses: a dose given intravenously at weeks 0, 2 and 4, then every 4 weeks thereafter by body weight: <60 kg 500 mg (2 vials); 60 to 100 kg 750 mg (3 vials); >100 kg 1000 mg (4 vials)"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

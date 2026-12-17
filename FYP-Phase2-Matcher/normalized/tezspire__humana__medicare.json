@@ -1,0 +1,504 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "tezspire__humana__medicare",
+ "record_id_inside_file": "tezspire__humana__medicare",
+ "source_file": "claude-generated/tezspire/tezspire__humana__medicare.json",
+ "drug": "Tezspire",
+ "requested_ingredient": "tezepelumab",
+ "payer": "Humana",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "severe_asthma",
+   "indication_name": "Severe Asthma",
+   "disease": "asthma",
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|initial|severe_asthma.init.diagnosis",
+        "criterion_id": "severe_asthma.init.diagnosis",
+        "text": "Diagnosis of Severe Asthma",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_severe_asthma",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "J45"
+         ],
+         "snomed": [
+          "195967001",
+          "427295004",
+          "426656000",
+          "10676391000119108",
+          "10675431000119106"
+         ],
+         "severity_rule": {
+          "type": "icd10",
+          "icd10_prefixes": [
+           "J45.5"
+          ],
+          "why": "J45.5 severe persistent"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "record has no ICD-10 list for this indication; used the disease default J45"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|initial|severe_asthma.init.exacerbation_history",
+        "criterion_id": "severe_asthma.init.exacerbation_history",
+        "text": "Documented history of two or more asthma exacerbations within the past 12 months requiring treatment with systemic corticosteroids or hospitalization",
+        "original_type": "diagnosis",
+        "chart_fact_key": "recurrent_asthma_exacerbations_past_year",
+        "check": "event_count",
+        "params": {
+         "events": [
+          {
+           "kind": "medication",
+           "drugs": [
+            "prednisone",
+            "prednisolone",
+            "methylprednisolone",
+            "dexamethasone"
+           ]
+          },
+          {
+           "kind": "encounter",
+           "type": "INPATIENT"
+          }
+         ],
+         "min_count": 2,
+         "lookback_days": 365,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "check type changed from diagnosis: diagnosis text describes counted events"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|initial|severe_asthma.init.ics_laba_trial",
+        "criterion_id": "severe_asthma.init.ics_laba_trial",
+        "text": "Unable to achieve adequate control of asthma while on maximum tolerated inhaled corticosteroid therapy (e.g., mometasone >400mcg daily, fluticasone >440mcg daily) in combination with a long-acting beta2-agonist",
+        "original_type": "step_therapy",
+        "chart_fact_key": "max_dose_ics_laba_trial_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "fluticasone",
+          "mometasone",
+          "budesonide",
+          "beclomethasone",
+          "ciclesonide",
+          "fluticasone_salmeterol",
+          "budesonide_formoterol",
+          "fluticasone_vilanterol",
+          "fluticasone_umeclidinium_vilanterol",
+          "salmeterol",
+          "formoterol",
+          "olodaterol",
+          "indacaterol"
+         ],
+         "drug_classes": [
+          "ICS",
+          "LABA"
+         ],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": true,
+         "lookback_days": null,
+         "intolerance_counts": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|initial|severe_asthma.init.combination_exclusion",
+        "criterion_id": "severe_asthma.init.combination_exclusion",
+        "text": "Tezspire (tezepelumab-ekko) will not be used in combination with an anti-IgE, anti-IL4, or anti-IL5 agent (e.g., Xolair [omalizumab], Dupixent [dupilumab], Nucala [mepolizumab], Fasenra [benralizumab], Cinqair [reslizumab])",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_biologic_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "benralizumab",
+          "mepolizumab",
+          "omalizumab",
+          "reslizumab",
+          "dupilumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "asthma_biologics"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|continuation|severe_asthma.cont.diagnosis",
+        "criterion_id": "severe_asthma.cont.diagnosis",
+        "text": "Diagnosis of Severe Asthma",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_severe_asthma",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "J45"
+         ],
+         "snomed": [
+          "195967001",
+          "427295004",
+          "426656000",
+          "10676391000119108",
+          "10675431000119106"
+         ],
+         "severity_rule": {
+          "type": "icd10",
+          "icd10_prefixes": [
+           "J45.5"
+          ],
+          "why": "J45.5 severe persistent"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "record has no ICD-10 list for this indication; used the disease default J45"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|continuation|severe_asthma.cont.exacerbation_history",
+        "criterion_id": "severe_asthma.cont.exacerbation_history",
+        "text": "Documented history of two or more asthma exacerbations within the past 12 months requiring treatment with systemic corticosteroids or hospitalization",
+        "original_type": "diagnosis",
+        "chart_fact_key": "recurrent_asthma_exacerbations_past_year",
+        "check": "event_count",
+        "params": {
+         "events": [
+          {
+           "kind": "medication",
+           "drugs": [
+            "prednisone",
+            "prednisolone",
+            "methylprednisolone",
+            "dexamethasone"
+           ]
+          },
+          {
+           "kind": "encounter",
+           "type": "INPATIENT"
+          }
+         ],
+         "min_count": 2,
+         "lookback_days": 365,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "check type changed from diagnosis: diagnosis text describes counted events"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|continuation|severe_asthma.cont.ics_laba_trial",
+        "criterion_id": "severe_asthma.cont.ics_laba_trial",
+        "text": "Unable to achieve adequate control of asthma while on maximum tolerated inhaled corticosteroid therapy (e.g., mometasone >400mcg daily, fluticasone >440mcg daily) in combination with a long-acting beta2-agonist",
+        "original_type": "step_therapy",
+        "chart_fact_key": "max_dose_ics_laba_trial_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "fluticasone",
+          "mometasone",
+          "budesonide",
+          "beclomethasone",
+          "ciclesonide",
+          "fluticasone_salmeterol",
+          "budesonide_formoterol",
+          "fluticasone_vilanterol",
+          "fluticasone_umeclidinium_vilanterol",
+          "salmeterol",
+          "formoterol",
+          "olodaterol",
+          "indacaterol"
+         ],
+         "drug_classes": [
+          "ICS",
+          "LABA"
+         ],
+         "min_count": 1,
+         "min_days": null,
+         "at_max_dose": true,
+         "lookback_days": null,
+         "intolerance_counts": false
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "severe_asthma|medically_necessary|continuation|severe_asthma.cont.combination_exclusion",
+        "criterion_id": "severe_asthma.cont.combination_exclusion",
+        "text": "Tezspire (tezepelumab-ekko) will not be used in combination with an anti-IgE, anti-IL4, or anti-IL5 agent (e.g., Xolair [omalizumab], Dupixent [dupilumab], Nucala [mepolizumab], Fasenra [benralizumab], Cinqair [reslizumab])",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_biologic_exclusion",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "benralizumab",
+          "mepolizumab",
+          "omalizumab",
+          "reslizumab",
+          "dupilumab",
+          "depemokimab"
+         ],
+         "drug_classes": [
+          "asthma_biologics"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  },
+  {
+   "indication_id": "crswnp",
+   "indication_name": "Chronic Rhinosinusitis with Nasal Polyposis",
+   "disease": null,
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria?",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.diagnosis",
+        "criterion_id": "crswnp.init.diagnosis",
+        "text": "Diagnosis of Chronic Rhinosinusitis with Nasal Polyposis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_crswnp",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.intranasal_cs_concomitant",
+        "criterion_id": "crswnp.init.intranasal_cs_concomitant",
+        "text": "Tezspire (tezepelumab-ekko) will be used in combination with a daily intranasal corticosteroid spray",
+        "original_type": "attestation",
+        "chart_fact_key": "concomitant_intranasal_corticosteroid_planned",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|initial|crswnp.init.two_biologic_trial",
+        "criterion_id": "crswnp.init.two_biologic_trial",
+        "text": "Has had previous treatment, contraindication, or intolerance with two of the following: Dupixent, Xolair or Nucala",
+        "original_type": "step_therapy",
+        "chart_fact_key": "two_of_three_biologics_tried_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "dupilumab",
+          "omalizumab",
+          "mepolizumab"
+         ],
+         "drug_classes": [],
+         "min_count": 2,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    },
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "continuation",
+     "in_scope": false,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Does the member meet all of the following criteria? (Renewal)",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.diagnosis",
+        "criterion_id": "crswnp.cont.diagnosis",
+        "text": "Diagnosis of Chronic Rhinosinusitis with Nasal Polyposis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_crswnp",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [],
+         "snomed": [],
+         "severity_rule": null,
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "not reviewed, condition outside the matcher's scope: no ICD-10 codes for this indication"
+        ],
+        "filled_by": "script",
+        "in_scope": false,
+        "deferred_reasons": [
+         "no ICD-10 codes for this indication"
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.intranasal_cs_concomitant",
+        "criterion_id": "crswnp.cont.intranasal_cs_concomitant",
+        "text": "Tezspire (tezepelumab-ekko) will be used in combination with a daily intranasal corticosteroid spray",
+        "original_type": "attestation",
+        "chart_fact_key": "concomitant_intranasal_corticosteroid_planned",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       },
+       {
+        "node_type": "criterion",
+        "key": "crswnp|medically_necessary|continuation|crswnp.cont.two_biologic_trial",
+        "criterion_id": "crswnp.cont.two_biologic_trial",
+        "text": "Has had previous treatment, contraindication, or intolerance with two of the following: Dupixent, Xolair or Nucala",
+        "original_type": "step_therapy",
+        "chart_fact_key": "two_of_three_biologics_tried_failed",
+        "check": "prior_therapy",
+        "params": {
+         "drugs": [
+          "dupilumab",
+          "omalizumab",
+          "mepolizumab"
+         ],
+         "drug_classes": [],
+         "min_count": 2,
+         "min_days": null,
+         "at_max_dose": false,
+         "lookback_days": null,
+         "intolerance_counts": true
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": false
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}
