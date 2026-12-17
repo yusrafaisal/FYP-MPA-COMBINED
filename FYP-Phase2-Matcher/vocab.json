@@ -1,0 +1,1150 @@
+{
+  "_about": "Lookup lists used by sort_criteria.py and the matcher. Written by Claude on 2026-12-09 from the rule records, the Synthea answer-key scripts and the Synthea change notes. RxNorm/LOINC/NUCC codes are only the ones seen in our Synthea output; drugs are also matched by name, so a missing code does not break matching. Edit this file, rerun sort_criteria.py, no code change needed.",
+  "diseases": {
+    "ra": {
+      "indication_name_keywords": [
+        "rheumatoid arthritis"
+      ],
+      "exclude_keywords": [
+        "juvenile"
+      ],
+      "icd10_prefixes": [
+        "M05",
+        "M06"
+      ],
+      "snomed": [
+        "69896004"
+      ],
+      "default_response_measures": [
+        "CDAI"
+      ],
+      "biologic_class": "ra_targeted_immunomodulators"
+    },
+    "asthma": {
+      "indication_name_keywords": [
+        "asthma"
+      ],
+      "exclude_keywords": [],
+      "icd10_prefixes": [
+        "J45"
+      ],
+      "snomed": [
+        "195967001",
+        "427295004",
+        "426656000",
+        "10676391000119108",
+        "10675431000119106"
+      ],
+      "default_response_measures": [
+        "ACT"
+      ],
+      "biologic_class": "asthma_biologics"
+    }
+  },
+  "severity_rules": {
+    "ra|moderately to severely active": {
+      "type": "lab",
+      "measure": "CDAI",
+      "op": "gt",
+      "value": 10,
+      "why": "CDAI > 10 = moderate/high activity (same rule as summarize_ra_output.py)"
+    },
+    "asthma|moderate to severe": {
+      "type": "icd10",
+      "icd10_prefixes": [
+        "J45.4",
+        "J45.5"
+      ],
+      "why": "J45.4 moderate persistent, J45.5 severe persistent (same rule as summarize_asthma_output.py)"
+    },
+    "asthma|severe": {
+      "type": "icd10",
+      "icd10_prefixes": [
+        "J45.5"
+      ],
+      "why": "J45.5 severe persistent"
+    }
+  },
+  "drugs": {
+    "methotrexate": {
+      "names": [
+        "methotrexate",
+        "trexall",
+        "otrexup",
+        "rasuvo"
+      ],
+      "rxnorm": [
+        "105585",
+        "6851"
+      ],
+      "max_dose_mg_week": 20
+    },
+    "leflunomide": {
+      "names": [
+        "leflunomide",
+        "arava"
+      ],
+      "rxnorm": []
+    },
+    "hydroxychloroquine": {
+      "names": [
+        "hydroxychloroquine",
+        "plaquenil"
+      ],
+      "rxnorm": []
+    },
+    "sulfasalazine": {
+      "names": [
+        "sulfasalazine",
+        "azulfidine"
+      ],
+      "rxnorm": []
+    },
+    "cyclosporine": {
+      "names": [
+        "cyclosporine",
+        "neoral",
+        "sandimmune"
+      ],
+      "rxnorm": []
+    },
+    "tacrolimus": {
+      "names": [
+        "tacrolimus",
+        "prograf"
+      ],
+      "rxnorm": []
+    },
+    "certolizumab": {
+      "names": [
+        "certolizumab",
+        "cimzia"
+      ],
+      "rxnorm": [
+        "795081"
+      ]
+    },
+    "abatacept": {
+      "names": [
+        "abatacept",
+        "orencia"
+      ],
+      "rxnorm": [
+        "616015"
+      ]
+    },
+    "golimumab": {
+      "names": [
+        "golimumab",
+        "simponi"
+      ],
+      "rxnorm": [
+        "1431647"
+      ]
+    },
+    "infliximab": {
+      "names": [
+        "infliximab",
+        "remicade",
+        "inflectra",
+        "avsola",
+        "renflexis",
+        "zymfentra"
+      ],
+      "rxnorm": [
+        "1790546",
+        "213361"
+      ]
+    },
+    "adalimumab": {
+      "names": [
+        "adalimumab",
+        "humira"
+      ],
+      "rxnorm": []
+    },
+    "etanercept": {
+      "names": [
+        "etanercept",
+        "enbrel"
+      ],
+      "rxnorm": []
+    },
+    "tocilizumab": {
+      "names": [
+        "tocilizumab",
+        "actemra"
+      ],
+      "rxnorm": []
+    },
+    "sarilumab": {
+      "names": [
+        "sarilumab",
+        "kevzara"
+      ],
+      "rxnorm": []
+    },
+    "anakinra": {
+      "names": [
+        "anakinra",
+        "kineret"
+      ],
+      "rxnorm": []
+    },
+    "rituximab": {
+      "names": [
+        "rituximab",
+        "rituxan"
+      ],
+      "rxnorm": []
+    },
+    "tofacitinib": {
+      "names": [
+        "tofacitinib",
+        "xeljanz"
+      ],
+      "rxnorm": []
+    },
+    "baricitinib": {
+      "names": [
+        "baricitinib",
+        "olumiant"
+      ],
+      "rxnorm": []
+    },
+    "upadacitinib": {
+      "names": [
+        "upadacitinib",
+        "rinvoq"
+      ],
+      "rxnorm": []
+    },
+    "abrocitinib": {
+      "names": [
+        "abrocitinib",
+        "cibinqo"
+      ],
+      "rxnorm": []
+    },
+    "ritlecitinib": {
+      "names": [
+        "ritlecitinib",
+        "litfulo"
+      ],
+      "rxnorm": []
+    },
+    "deuruxolitinib": {
+      "names": [
+        "deuruxolitinib",
+        "leqselvi"
+      ],
+      "rxnorm": []
+    },
+    "apremilast": {
+      "names": [
+        "apremilast",
+        "otezla"
+      ],
+      "rxnorm": []
+    },
+    "deucravacitinib": {
+      "names": [
+        "deucravacitinib",
+        "sotyktu"
+      ],
+      "rxnorm": []
+    },
+    "secukinumab": {
+      "names": [
+        "secukinumab",
+        "cosentyx"
+      ],
+      "rxnorm": []
+    },
+    "ixekizumab": {
+      "names": [
+        "ixekizumab",
+        "taltz"
+      ],
+      "rxnorm": []
+    },
+    "brodalumab": {
+      "names": [
+        "brodalumab",
+        "siliq"
+      ],
+      "rxnorm": []
+    },
+    "bimekizumab": {
+      "names": [
+        "bimekizumab",
+        "bimzelx"
+      ],
+      "rxnorm": []
+    },
+    "ustekinumab": {
+      "names": [
+        "ustekinumab",
+        "stelara",
+        "otulfi",
+        "yesintek"
+      ],
+      "rxnorm": []
+    },
+    "guselkumab": {
+      "names": [
+        "guselkumab",
+        "tremfya"
+      ],
+      "rxnorm": []
+    },
+    "risankizumab": {
+      "names": [
+        "risankizumab",
+        "skyrizi"
+      ],
+      "rxnorm": []
+    },
+    "tildrakizumab": {
+      "names": [
+        "tildrakizumab",
+        "ilumya"
+      ],
+      "rxnorm": []
+    },
+    "mirikizumab": {
+      "names": [
+        "mirikizumab",
+        "omvoh"
+      ],
+      "rxnorm": []
+    },
+    "vedolizumab": {
+      "names": [
+        "vedolizumab",
+        "entyvio"
+      ],
+      "rxnorm": []
+    },
+    "ozanimod": {
+      "names": [
+        "ozanimod",
+        "zeposia"
+      ],
+      "rxnorm": []
+    },
+    "etrasimod": {
+      "names": [
+        "etrasimod",
+        "velsipity"
+      ],
+      "rxnorm": []
+    },
+    "omalizumab": {
+      "names": [
+        "omalizumab",
+        "xolair",
+        "omlyclo"
+      ],
+      "rxnorm": [
+        "1657212",
+        "2058946"
+      ]
+    },
+    "tezepelumab": {
+      "names": [
+        "tezepelumab",
+        "tezspire"
+      ],
+      "rxnorm": [
+        "2587800",
+        "2587806",
+        "2628923"
+      ]
+    },
+    "mepolizumab": {
+      "names": [
+        "mepolizumab",
+        "nucala"
+      ],
+      "rxnorm": [
+        "1720606"
+      ]
+    },
+    "reslizumab": {
+      "names": [
+        "reslizumab",
+        "cinqair"
+      ],
+      "rxnorm": []
+    },
+    "benralizumab": {
+      "names": [
+        "benralizumab",
+        "fasenra"
+      ],
+      "rxnorm": []
+    },
+    "dupilumab": {
+      "names": [
+        "dupilumab",
+        "dupixent"
+      ],
+      "rxnorm": []
+    },
+    "depemokimab": {
+      "names": [
+        "depemokimab",
+        "exdensur"
+      ],
+      "rxnorm": []
+    },
+    "tralokinumab": {
+      "names": [
+        "tralokinumab",
+        "adbry"
+      ],
+      "rxnorm": []
+    },
+    "lebrikizumab": {
+      "names": [
+        "lebrikizumab",
+        "ebglyss"
+      ],
+      "rxnorm": []
+    },
+    "nemolizumab": {
+      "names": [
+        "nemolizumab",
+        "nemluvio"
+      ],
+      "rxnorm": []
+    },
+    "fluticasone": {
+      "names": [
+        "fluticasone",
+        "flovent",
+        "arnuity"
+      ],
+      "rxnorm": []
+    },
+    "budesonide": {
+      "names": [
+        "budesonide",
+        "pulmicort"
+      ],
+      "rxnorm": []
+    },
+    "mometasone": {
+      "names": [
+        "mometasone",
+        "asmanex"
+      ],
+      "rxnorm": []
+    },
+    "beclomethasone": {
+      "names": [
+        "beclomethasone",
+        "qvar"
+      ],
+      "rxnorm": []
+    },
+    "ciclesonide": {
+      "names": [
+        "ciclesonide",
+        "alvesco"
+      ],
+      "rxnorm": []
+    },
+    "fluticasone_salmeterol": {
+      "names": [
+        "advair",
+        "airduo",
+        "wixela",
+        "fluticasone propionate / salmeterol",
+        "fluticasone / salmeterol"
+      ],
+      "rxnorm": [
+        "896229",
+        "896209"
+      ]
+    },
+    "budesonide_formoterol": {
+      "names": [
+        "symbicort",
+        "breyna",
+        "budesonide / formoterol"
+      ],
+      "rxnorm": []
+    },
+    "fluticasone_vilanterol": {
+      "names": [
+        "breo",
+        "fluticasone furoate / vilanterol"
+      ],
+      "rxnorm": []
+    },
+    "fluticasone_umeclidinium_vilanterol": {
+      "names": [
+        "trelegy"
+      ],
+      "rxnorm": []
+    },
+    "salmeterol": {
+      "names": [
+        "salmeterol",
+        "serevent"
+      ],
+      "rxnorm": []
+    },
+    "formoterol": {
+      "names": [
+        "formoterol"
+      ],
+      "rxnorm": []
+    },
+    "olodaterol": {
+      "names": [
+        "olodaterol",
+        "striverdi"
+      ],
+      "rxnorm": []
+    },
+    "indacaterol": {
+      "names": [
+        "indacaterol",
+        "arcapta"
+      ],
+      "rxnorm": []
+    },
+    "tiotropium": {
+      "names": [
+        "tiotropium",
+        "spiriva"
+      ],
+      "rxnorm": []
+    },
+    "montelukast": {
+      "names": [
+        "montelukast",
+        "singulair"
+      ],
+      "rxnorm": [
+        "200224"
+      ]
+    },
+    "zafirlukast": {
+      "names": [
+        "zafirlukast",
+        "accolate"
+      ],
+      "rxnorm": []
+    },
+    "theophylline": {
+      "names": [
+        "theophylline"
+      ],
+      "rxnorm": []
+    },
+    "prednisone": {
+      "names": [
+        "prednisone"
+      ],
+      "rxnorm": [
+        "312615"
+      ]
+    },
+    "prednisolone": {
+      "names": [
+        "prednisolone"
+      ],
+      "rxnorm": []
+    },
+    "methylprednisolone": {
+      "names": [
+        "methylprednisolone",
+        "medrol"
+      ],
+      "rxnorm": []
+    },
+    "dexamethasone": {
+      "names": [
+        "dexamethasone"
+      ],
+      "rxnorm": []
+    },
+    "ibuprofen": {
+      "names": [
+        "ibuprofen"
+      ],
+      "rxnorm": []
+    },
+    "naproxen": {
+      "names": [
+        "naproxen"
+      ],
+      "rxnorm": []
+    },
+    "meloxicam": {
+      "names": [
+        "meloxicam"
+      ],
+      "rxnorm": []
+    },
+    "celecoxib": {
+      "names": [
+        "celecoxib"
+      ],
+      "rxnorm": []
+    },
+    "cetirizine": {
+      "names": [
+        "cetirizine"
+      ],
+      "rxnorm": []
+    },
+    "loratadine": {
+      "names": [
+        "loratadine"
+      ],
+      "rxnorm": []
+    },
+    "fexofenadine": {
+      "names": [
+        "fexofenadine"
+      ],
+      "rxnorm": []
+    },
+    "levocetirizine": {
+      "names": [
+        "levocetirizine"
+      ],
+      "rxnorm": []
+    },
+    "desloratadine": {
+      "names": [
+        "desloratadine"
+      ],
+      "rxnorm": []
+    },
+    "epinephrine": {
+      "names": [
+        "epinephrine",
+        "epipen",
+        "auvi-q",
+        "neffy"
+      ],
+      "rxnorm": []
+    }
+  },
+  "classes": {
+    "csDMARD": [
+      "methotrexate",
+      "leflunomide",
+      "hydroxychloroquine",
+      "sulfasalazine"
+    ],
+    "TNF_inhibitors": [
+      "adalimumab",
+      "etanercept",
+      "infliximab",
+      "certolizumab",
+      "golimumab"
+    ],
+    "JAK_inhibitors": [
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "abrocitinib",
+      "ritlecitinib",
+      "deuruxolitinib"
+    ],
+    "IL_inhibitors": [
+      "tocilizumab",
+      "sarilumab",
+      "anakinra",
+      "secukinumab",
+      "ixekizumab",
+      "brodalumab",
+      "bimekizumab",
+      "ustekinumab",
+      "guselkumab",
+      "risankizumab",
+      "tildrakizumab",
+      "mirikizumab"
+    ],
+    "ra_targeted_immunomodulators": [
+      "adalimumab",
+      "etanercept",
+      "infliximab",
+      "certolizumab",
+      "golimumab",
+      "abatacept",
+      "tocilizumab",
+      "sarilumab",
+      "anakinra",
+      "rituximab",
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "apremilast",
+      "deucravacitinib",
+      "secukinumab",
+      "ixekizumab",
+      "brodalumab",
+      "bimekizumab",
+      "ustekinumab",
+      "guselkumab",
+      "risankizumab",
+      "tildrakizumab",
+      "mirikizumab",
+      "vedolizumab",
+      "ozanimod",
+      "etrasimod",
+      "abrocitinib",
+      "ritlecitinib",
+      "deuruxolitinib"
+    ],
+    "asthma_biologics": [
+      "omalizumab",
+      "tezepelumab",
+      "mepolizumab",
+      "reslizumab",
+      "benralizumab",
+      "dupilumab",
+      "depemokimab"
+    ],
+    "monoclonal_antibodies_allergy": [
+      "omalizumab",
+      "tezepelumab",
+      "mepolizumab",
+      "reslizumab",
+      "benralizumab",
+      "dupilumab",
+      "depemokimab",
+      "tralokinumab",
+      "lebrikizumab",
+      "nemolizumab"
+    ],
+    "ICS": [
+      "fluticasone",
+      "budesonide",
+      "mometasone",
+      "beclomethasone",
+      "ciclesonide",
+      "fluticasone_salmeterol",
+      "budesonide_formoterol",
+      "fluticasone_vilanterol",
+      "fluticasone_umeclidinium_vilanterol"
+    ],
+    "ICS_LABA": [
+      "fluticasone_salmeterol",
+      "budesonide_formoterol",
+      "fluticasone_vilanterol",
+      "fluticasone_umeclidinium_vilanterol"
+    ],
+    "LABA": [
+      "salmeterol",
+      "formoterol",
+      "olodaterol",
+      "indacaterol",
+      "fluticasone_salmeterol",
+      "budesonide_formoterol",
+      "fluticasone_vilanterol",
+      "fluticasone_umeclidinium_vilanterol"
+    ],
+    "LAMA": [
+      "tiotropium",
+      "fluticasone_umeclidinium_vilanterol"
+    ],
+    "LTRA": [
+      "montelukast",
+      "zafirlukast"
+    ],
+    "asthma_controllers": [
+      "salmeterol",
+      "formoterol",
+      "olodaterol",
+      "indacaterol",
+      "tiotropium",
+      "montelukast",
+      "zafirlukast",
+      "theophylline",
+      "fluticasone_salmeterol",
+      "budesonide_formoterol",
+      "fluticasone_vilanterol",
+      "fluticasone_umeclidinium_vilanterol"
+    ],
+    "systemic_corticosteroids": [
+      "prednisone",
+      "prednisolone",
+      "methylprednisolone",
+      "dexamethasone"
+    ],
+    "NSAIDs": [
+      "ibuprofen",
+      "naproxen",
+      "meloxicam",
+      "celecoxib"
+    ],
+    "calcineurin_inhibitors": [
+      "cyclosporine",
+      "tacrolimus"
+    ],
+    "H1_antihistamines": [
+      "cetirizine",
+      "loratadine",
+      "fexofenadine",
+      "levocetirizine",
+      "desloratadine"
+    ],
+    "targeted_small_molecules": [
+      "tofacitinib",
+      "baricitinib",
+      "upadacitinib",
+      "apremilast",
+      "deucravacitinib",
+      "ozanimod",
+      "etrasimod",
+      "abrocitinib",
+      "ritlecitinib",
+      "deuruxolitinib"
+    ]
+  },
+  "class_phrases": {
+    "_about": "Phrase found in criterion text or parameters -> class. 'BIOLOGIC' means: use the biologic_class of the indication's disease.",
+    "non-biologic disease modifying": "csDMARD",
+    "non-biologic dmard": "csDMARD",
+    "conventional synthetic dmard": "csDMARD",
+    "conventional synthetic disease": "csDMARD",
+    "single dmard": "csDMARD",
+    "one dmard": "csDMARD",
+    "dmard": "csDMARD",
+    "anti-tnf": "TNF_inhibitors",
+    "tnf inhibitor": "TNF_inhibitors",
+    "jak inhibitor": "JAK_inhibitors",
+    "interleukin inhibitor": "IL_inhibitors",
+    "targeted immunomodulator": "BIOLOGIC",
+    "targeted synthetic": "BIOLOGIC",
+    "other biologic": "BIOLOGIC",
+    "another biologic": "BIOLOGIC",
+    "a biologic": "BIOLOGIC",
+    "monoclonal antibody": "monoclonal_antibodies_allergy",
+    "anti-ige": "asthma_biologics",
+    "anti-il": "asthma_biologics",
+    "anti-interleukin": "asthma_biologics",
+    "ics-containing": "ICS",
+    "inhaled corticosteroid": "ICS",
+    "long-acting beta": "LABA",
+    "laba": "LABA",
+    "long-acting muscarinic": "LAMA",
+    "leukotriene": "LTRA",
+    "ltra": "LTRA",
+    "asthma controller": "asthma_controllers",
+    "controller medication": "asthma_controllers",
+    "systemic corticosteroid": "systemic_corticosteroids",
+    "systemic steroid": "systemic_corticosteroids",
+    "oral corticosteroid": "systemic_corticosteroids",
+    "oral (systemic) corticosteroid": "systemic_corticosteroids",
+    "corticosteroids for at least 3 days": "systemic_corticosteroids",
+    "nsaid": "NSAIDs",
+    "calcineurin inhibitor": "calcineurin_inhibitors",
+    "h1 antihistamine": "H1_antihistamines",
+    "one biologic": "BIOLOGIC",
+    "biologic other than": "BIOLOGIC",
+    "high-dose corticosteroid": "ICS"
+  },
+  "specialties": {
+    "_about": "NUCC taxonomy codes, as used in Synthea PractitionerRole.specialty",
+    "rheumatologist": [
+      "207RR0500X",
+      "2080P0216X"
+    ],
+    "allergist": [
+      "207K00000X",
+      "207KA0200X"
+    ],
+    "immunologist": [
+      "207K00000X",
+      "207KI0005X"
+    ],
+    "pulmonologist": [
+      "207RP1001X",
+      "2080P0214X"
+    ],
+    "dermatologist": [
+      "207N00000X"
+    ],
+    "gastroenterologist": [
+      "207RG0100X"
+    ],
+    "otolaryngologist": [
+      "207Y00000X"
+    ],
+    "hematologist": [
+      "207RH0000X",
+      "207RH0003X"
+    ],
+    "oncologist": [
+      "207RX0202X",
+      "207RH0003X"
+    ],
+    "transplant center physician": []
+  },
+  "measures": {
+    "_about": "LOINC codes for labs and scores. better = which direction is improvement.",
+    "CDAI": {
+      "loinc": [
+        "75847-4"
+      ],
+      "better": "lower",
+      "response_rule": {
+        "needs": "latest after start lower than baseline AND latest <= 22",
+        "why": "same as summarize_ra_output.py (CDAI <= 22 = not high activity)"
+      }
+    },
+    "ACT": {
+      "loinc": [
+        "82668-5"
+      ],
+      "better": "higher",
+      "response_rule": {
+        "needs": "latest after start >= 20 (well controlled) OR up by 3 or more points from before the start (minimal important difference). Policies that only say 'reduction in symptoms' use the improvement part only.",
+        "why": "ACT 20+ = well controlled, 19 or less = not well controlled; 3 points = smallest change that counts as real improvement (Schatz 2009, J Allergy Clin Immunol; ATS/ERS and GINA-aligned usage)"
+      },
+      "improvement_points": 3
+    },
+    "ACT_RESCUE": {
+      "loinc": [
+        "82672-7"
+      ],
+      "better": "higher",
+      "note": "ACT item: 1 = rescue 3+ times a day ... 5 = never"
+    },
+    "FEV1_PCT": {
+      "loinc": [
+        "20152-5"
+      ],
+      "better": "higher",
+      "unit": "%"
+    },
+    "FEV1_FVC": {
+      "loinc": [
+        "19926-5"
+      ],
+      "better": "higher",
+      "unit": "%",
+      "note": "Synthea stores 75 for 0.75"
+    },
+    "FEV1_PRE_BD": {
+      "loinc": [
+        "20157-4"
+      ],
+      "unit": "L"
+    },
+    "FEV1_POST_BD": {
+      "loinc": [
+        "20155-8"
+      ],
+      "unit": "L"
+    },
+    "IGE_TOTAL": {
+      "loinc": [
+        "19113-0"
+      ],
+      "unit": "IU/mL"
+    },
+    "IGE_SPECIFIC": {
+      "loinc": [
+        "6095-4",
+        "6833-8"
+      ],
+      "unit": "kU/L",
+      "positive_at_or_above": 0.35
+    },
+    "WEIGHT": {
+      "loinc": [
+        "29463-7"
+      ],
+      "unit": "kg"
+    },
+    "CRP": {
+      "loinc": [
+        "1988-5"
+      ],
+      "better": "lower"
+    },
+    "ESR": {
+      "loinc": [
+        "4537-7",
+        "30341-2"
+      ],
+      "better": "lower"
+    },
+    "DAS28-ESR": {
+      "loinc": [],
+      "better": "lower"
+    },
+    "DAS28-CRP": {
+      "loinc": [],
+      "better": "lower"
+    },
+    "SDAI": {
+      "loinc": [],
+      "better": "lower"
+    },
+    "RAPID-3": {
+      "loinc": [],
+      "better": "lower"
+    },
+    "PAS-II": {
+      "loinc": [],
+      "better": "lower"
+    }
+  },
+  "procedures": {
+    "SKIN_PRICK_TEST": {
+      "snomed": [
+        "37968009"
+      ]
+    },
+    "NASAL_POLYP_SURGERY": {
+      "snomed": []
+    }
+  },
+  "encounters": {
+    "ED": {
+      "class": [
+        "EMER"
+      ],
+      "snomed": [
+        "183478001"
+      ]
+    },
+    "INPATIENT": {
+      "class": [
+        "IMP"
+      ],
+      "snomed": [
+        "32485007"
+      ]
+    },
+    "URGENT_CARE": {
+      "class": [],
+      "type_snomed": [
+        "702927004"
+      ]
+    }
+  },
+  "dosing_rules": {
+    "_about": "Dosing is per drug label, so the matcher has one small rule per DRUG (not per record). Rule logic mirrors the answer-key scripts.",
+    "certolizumab": "cimzia_label",
+    "abatacept": "orencia_iv_label",
+    "golimumab": "simponi_aria_label",
+    "omalizumab": "xolair_asthma_table",
+    "tezepelumab": "tezspire_label"
+  },
+  "payers": {
+    "_about": "payer name on the chart's insurance -> payer part of the rule record id. Medi-Cal is checked first.",
+    "bsca": [
+      "medi-cal"
+    ],
+    "uhc": [
+      "unitedhealthcare",
+      "united healthcare"
+    ],
+    "cigna": [
+      "cigna"
+    ],
+    "humana": [
+      "humana"
+    ],
+    "blue_shield_ca": [
+      "blue shield"
+    ]
+  },
+  "ics_dose": {
+    "_about": "How strong each inhaled-steroid product is, in micrograms of fluticasone per day. Used only where a policy says 'high-dose', 'maximally dosed' or 'medium- or high-dose'. A product that is not in this table is NOT guessed: the matcher returns Unclear (manual review).",
+    "high_above_mcg_per_day": 500,
+    "medium_above_mcg_per_day": 250,
+    "products": {
+      "fluticasone_salmeterol": {
+        "896229": {
+          "label": "Advair 500/50, 1 puff twice a day (top labelled strength)",
+          "fluticasone_mcg_per_day": 1000
+        },
+        "896209": {
+          "label": "Advair 250/50, 1 puff twice a day",
+          "fluticasone_mcg_per_day": 500
+        }
+      }
+    }
+  },
+  "fev1_fvc_bands": {
+    "_about": "UHC says FEV1/FVC 'less than the lower limit of normal', which needs age/sex/height equations our charts do not have. GINA says the ratio is normally above 0.75-0.80 in adults, so below 0.75 is clearly reduced, 0.80 or more is clearly normal, and 75-79 is left for manual review. Values are stored as percent (75 = 0.75).",
+    "clearly_reduced_below": 75,
+    "clearly_normal_from": 80
+  },
+  "skin_test_result_recorded": {
+    "_about": "Does a skin-prick-test Procedure in our charts mean the test was POSITIVE? Our charts only record that the test was done, not the wheal size. Leave false unless Hamayel confirms the generator writes the procedure only for positive tests; then set true (the result becomes Met with a note instead of manual review).",
+    "value": false
+  },
+  "source_notes": {
+    "ICS_HIGH": "High-dose inhaled steroid read as fluticasone above 500 mcg/day. Source: GINA dose table and NAEPP EPR-3 (not stated in the policy). GINA calls these cut-offs arbitrary. Advair 500/50 twice a day = 1000 mcg/day (high); Advair 250/50 twice a day = 500 mcg/day (medium).",
+    "ICS_MEDIUM": "Medium-or-high dose read as fluticasone above 250 mcg/day. Source: GINA dose table (not stated in the policy).",
+    "ICS_POLICY_NUMBER": "The policy itself gives an example number (fluticasone above 440 mcg daily); that number was used. 'Maximum tolerated' cannot be read from a chart, so the reviewer should confirm the patient is at their maximum tolerated dose.",
+    "ICS_MAX_STRENGTH": "'Maximally dosed' read as the top labelled strength. Source: Advair label (100/50, 250/50, 500/50 twice a day; 500/50 is the top). Same as fluticasone above 500 mcg/day.",
+    "CONTROL_NOT_TESTED": "The policy does not say how to measure 'uncontrolled / inadequately controlled'. The matcher checked the drug history only. ACT of 19 or less means not well controlled (ACT guidance); the latest ACT is shown for the reviewer.",
+    "MONTH_DAYS": "Months were counted as 30 days (3 months = 90 days) and 'past year' as 365 days. This is a counting convention, not a policy rule.",
+    "ACT_CONTROL": "ACT 20 or more = well controlled; 19 or less = not well controlled. Source: Asthma Control Test guidance (Nathan 2004), as used in GINA-aligned practice. The policy names no score.",
+    "ACT_MID": "A rise of 3 or more ACT points is the minimal important difference (Schatz 2009).",
+    "IGE_CUTOFF": "Positive allergen-specific IgE read as 0.35 kU/L or more. Source: standard laboratory cut-off (allergy practice parameters). Not stated in the policy.",
+    "EXAC_DEF": "An exacerbation was counted as a systemic steroid course or an ED / inpatient visit. Source: ATS/ERS statement (Reddel 2009). Perennial vs seasonal allergen is not checked.",
+    "ICD_SEVERITY": "'Moderate' and 'severe' persistent asthma were read from ICD-10-CM codes J45.4x and J45.5x. Source: ICD-10-CM code set.",
+    "FEV1FVC_LLN": "The policy says FEV1/FVC below the lower limit of normal. The chart has no age/sex/height equations, so GINA's usual normal range (above 0.75-0.80) was used: below 0.75 = reduced, 0.80 or more = normal, 0.75-0.79 = manual review.",
+    "XOLAIR_TABLE": "Dose checked against the Xolair US label asthma dosing table (age 12+), as copied in a published trial protocol. Please confirm once against the current FDA label.",
+    "CONSULT": "The policy also accepts 'in consultation with' a specialist. The chart records the prescriber only, so a consultation cannot be seen.",
+    "PRESCRIBER_RESPONSE": "The policy leaves 'responded' to the prescriber. The evidence found in the chart is shown; the decision is the reviewer's.",
+    "SKIN_TEST": "A skin test is recorded, but the chart has no wheal size, so 'positive' (3 mm or more above the negative control, standard cut-off) cannot be read.",
+    "BURST_DAYS": "UHC asks for steroid bursts of at least 3 days. The steroid orders in the chart do not say how many days, so these cannot be confirmed automatically.",
+    "RENEWAL_SEVERITY": "The Humana RA policy lists one set of criteria and gives no separate renewal criteria. It does not say when 'moderately to severely active' is measured at a renewal. Using the latest CDAI would fail patients who responded to treatment, so a person decides. Source: Humana Orencia / Simponi Aria / Cimzia policy PDFs (no renewal wording)."
+  },
+  "record_product_limits": {
+    "_about": "Some Phase 1 records cover only certain product forms (from the record's benefit_routing.routing_notes). If the chart's order for the drug has an RxNorm code that is NOT in covered_rxnorm, the matcher returns NO RULE RECORD instead of judging the patient against a policy that does not apply to that form. Codes are RxNorm; the name of each code is from RxNav (National Library of Medicine).",
+    "xolair__uhc__commercial": {
+      "covered_rxnorm": [
+        "2058943",
+        "2058946",
+        "2673760",
+        "2673761",
+        "2673762",
+        "2673763",
+        "2663920",
+        "2663923",
+        "2058950",
+        "2058949",
+        "2663918",
+        "2663917"
+      ],
+      "covered_names": {
+        "2058943": "1 ML omalizumab 150 MG/ML Prefilled Syringe",
+        "2058946": "Xolair 150 MG in 1 ML Prefilled Syringe",
+        "2673760": "1 ML omalizumab 150 MG/ML Auto-Injector",
+        "2673761": "Xolair 150 MG in 1 ML Auto-Injector",
+        "2673762": "0.5 ML omalizumab 150 MG/ML Auto-Injector (75 mg)",
+        "2673763": "Xolair 75 MG in 0.5 ML Auto-Injector",
+        "2663920": "2 ML omalizumab 150 MG/ML Auto-Injector (300 mg)",
+        "2663923": "Xolair 300 MG in 2 ML Auto-Injector",
+        "2058950": "Xolair 75 MG in 0.5 ML Prefilled Syringe",
+        "2058949": "0.5 ML omalizumab 150 MG/ML Prefilled Syringe (75 mg)",
+        "2663918": "Xolair 300 MG in 2 ML Prefilled Syringe",
+        "2663917": "2 ML omalizumab 150 MG/ML Prefilled Syringe (300 mg)"
+      },
+      "not_covered_names": {
+        "1657212": "Xolair vial given in the clinic (lyophilized powder, provider-administered)"
+      },
+      "source": "Yusra's record xolair__uhc__commercial.json, benefit_routing.routing_notes: the program (2026 P 2238-12) applies ONLY to the prefilled syringe and prefilled autoinjector for self-administered subcutaneous use under the pharmacy benefit, not the vial given by a provider. Code names are as shown on RxNav (National Library of Medicine), copied by Sakina on 2026-12-15.",
+      "open_item": "Omlyclo (omalizumab-igec) products are NOT listed: the policy text we have does not say whether Omlyclo is covered, so they return NO RULE RECORD (go to a person) until checked against the PDF."
+    }
+  }
+}

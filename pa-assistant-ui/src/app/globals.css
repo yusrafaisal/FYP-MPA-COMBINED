@@ -1,0 +1,75 @@
+@import "tailwindcss";
+@import "@fontsource-variable/plus-jakarta-sans";
+
+/* Colour palette: deep indigo ink on a soft lilac canvas, with pastel accents.
+   Change a value here and every screen follows. */
+@theme {
+  --font-sans: "Plus Jakarta Sans Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --color-ink: #1d1a3a;
+  --color-ink-soft: #5b5878;
+  --color-canvas: #f4f2fb;
+  --color-line: #e7e3f5;
+
+  --color-brand: #5b4bdb;
+  --color-brand-dark: #3e31b0;
+  --color-coral: #ff7a59;
+
+  --color-mint: #cdf3e1;
+  --color-mint-deep: #1f9d6b;
+  --color-peach: #ffe0d1;
+  --color-peach-deep: #e2552f;
+  --color-lavender: #e6e0ff;
+  --color-lavender-deep: #5b4bdb;
+  --color-sky: #d7ecff;
+  --color-sky-deep: #2b78c5;
+  --color-butter: #fff1bf;
+  --color-butter-deep: #b7860b;
+
+  --radius-card: 1.75rem;
+  --shadow-soft: 0 1px 2px rgb(29 26 58 / 0.04), 0 8px 24px -8px rgb(29 26 58 / 0.10);
+  --shadow-lift: 0 2px 4px rgb(29 26 58 / 0.06), 0 18px 40px -12px rgb(91 75 219 / 0.30);
+}
+
+html,
+body {
+  background: var(--color-canvas);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Soft colour blobs behind every page */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  background:
+    radial-gradient(40rem 28rem at 8% -5%, #e9e3ff 0%, transparent 60%),
+    radial-gradient(34rem 26rem at 100% 0%, #ffe6da 0%, transparent 55%),
+    radial-gradient(40rem 30rem at 70% 110%, #d9f5e8 0%, transparent 60%);
+}
+
+.card {
+  background: white;
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-soft);
+}
+
+.dotted {
+  background-image: radial-gradient(rgb(29 26 58 / 0.12) 1px, transparent 1px);
+  background-size: 14px 14px;
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(10px); }
+  to { opacity: 1; transform: none; }
+}
+.rise { animation: rise 0.45s cubic-bezier(.2,.7,.3,1) both; }
+
+@keyframes grow { from { stroke-dashoffset: var(--len); } }
+.ring-seg { animation: grow 0.9s cubic-bezier(.2,.7,.3,1) both; }
+
+@media (prefers-reduced-motion: reduce) {
+  .rise, .ring-seg { animation: none; }
+}

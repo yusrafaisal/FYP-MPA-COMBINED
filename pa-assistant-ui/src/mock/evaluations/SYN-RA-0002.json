@@ -1,0 +1,207 @@
+{
+ "format": "evaluation/v1",
+ "evaluation_id": "8f1c2b9e-0000-4000-8000-000000000002",
+ "created_at": "2026-12-09T08:00:00Z",
+ "matcher_version": "0.1.0",
+ "patient_id": "SYN-RA-0002",
+ "patient_file": "SYN-RA-0002.json",
+ "record_id": "cimzia__uhc__commercial",
+ "record_status": "draft",
+ "sorted_record_sha256": "fb58dbbe137b75908d6751ebcf01d8192ba00f677be44370ae0922d3efd61201",
+ "indication_id": "ra",
+ "tier": "medically_necessary",
+ "therapy_phase": "initial",
+ "as_of": "2020-07-15",
+ "as_of_source": "MedicationRequest.authoredOn of the Cimzia request",
+ "root_result": "Not Met",
+ "root_result_if_attested": "Not Met",
+ "decision": "fail",
+ "counts": {
+  "Met": 4,
+  "Not Met": 3,
+  "Missing": 1
+ },
+ "tree": {
+  "node_type": "group",
+  "operator": "ALL",
+  "label": "Medically necessary initial therapy for RA",
+  "children": [
+   {
+    "node_type": "criterion",
+    "key": "ra|medically_necessary|initial|ra.mn.init.diagnosis",
+    "criterion_id": "ra.mn.init.diagnosis",
+    "text": "Diagnosis of moderately to severely active rheumatoid arthritis",
+    "check": "diagnosis",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "RA on the problem list and latest CDAI before the request is 28 (> 10)",
+    "evidence": [
+     {
+      "resource_type": "Condition",
+      "resource_id": "cond-ra-01",
+      "path": "code.coding[0]",
+      "date": "2016-02-10",
+      "display": "Rheumatoid arthritis (M06.9)",
+      "value": null,
+      "unit": null
+     },
+     {
+      "resource_type": "Observation",
+      "resource_id": "obs-cdai-07",
+      "path": "valueQuantity",
+      "date": "2019-02-20",
+      "display": "CDAI",
+      "value": 28,
+      "unit": "{score}"
+     }
+    ]
+   },
+   {
+    "node_type": "group",
+    "operator": "ANY",
+    "label": "Step therapy requirements",
+    "children": [
+     {
+      "node_type": "criterion",
+      "key": "ra|medically_necessary|initial|ra.mn.init.step_dmard",
+      "criterion_id": "ra.mn.init.step_dmard",
+      "text": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD)",
+      "check": "prior_therapy",
+      "result": "Not Met",
+      "reason_code": "VALUE_FAILS",
+      "reason_text": "Methotrexate taken for 41 days; the policy needs at least 90",
+      "evidence": [
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-mtx-11",
+        "path": "dosageInstruction[0]",
+        "date": "2020-05-05",
+        "display": "methotrexate 2.5 MG Oral Tablet",
+        "value": 15,
+        "unit": "mg/week"
+       }
+      ]
+     },
+     {
+      "node_type": "criterion",
+      "key": "ra|medically_necessary|initial|ra.mn.init.step_prior_biologic",
+      "criterion_id": "ra.mn.init.step_prior_biologic",
+      "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of rheumatoid arthritis",
+      "check": "prior_therapy",
+      "result": "Not Met",
+      "reason_code": "VALUE_FAILS",
+      "reason_text": "No targeted immunomodulator found before the request",
+      "evidence": []
+     },
+     {
+      "node_type": "criterion",
+      "key": "ra|medically_necessary|initial|ra.mn.init.currently_on_drug",
+      "criterion_id": "ra.mn.init.currently_on_drug",
+      "text": "Patient is currently on Cimzia",
+      "check": "current_therapy",
+      "result": "Not Met",
+      "reason_code": "VALUE_FAILS",
+      "reason_text": "No Cimzia dose or order dated before this request",
+      "evidence": []
+     }
+    ],
+    "result": "Not Met"
+   },
+   {
+    "node_type": "criterion",
+    "key": "ra|medically_necessary|initial|ra.mn.init.attestation",
+    "criterion_id": "ra.mn.init.attestation",
+    "text": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration",
+    "check": "attestation",
+    "result": "Missing",
+    "reason_code": "ATTESTATION_REQUIRED",
+    "reason_text": "Needs a signed statement from the prescriber; this is never in a chart",
+    "evidence": []
+   },
+   {
+    "node_type": "criterion",
+    "key": "ra|medically_necessary|initial|ra.mn.init.dosing_per_fda",
+    "criterion_id": "ra.mn.init.dosing_per_fda",
+    "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
+    "check": "dosing",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "400 mg at weeks 0, 2 and 4, then 200 mg every 2 weeks, as on the FDA label",
+    "evidence": [
+     {
+      "resource_type": "MedicationRequest",
+      "resource_id": "mr-cimzia-01",
+      "path": "dosageInstruction[0]",
+      "date": "2019-03-04",
+      "display": "certolizumab pegol 200 MG/ML Prefilled Syringe",
+      "value": 400,
+      "unit": "mg"
+     }
+    ]
+   },
+   {
+    "node_type": "criterion",
+    "key": "ra|medically_necessary|initial|ra.mn.init.combination_exclusion",
+    "criterion_id": "ra.mn.init.combination_exclusion",
+    "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator",
+    "check": "no_concurrent_drug",
+    "result": "Met",
+    "reason_code": "ABSENT_CONFIRMED",
+    "reason_text": "3 active medicines on the list and none is a targeted immunomodulator",
+    "evidence": []
+   },
+   {
+    "node_type": "criterion",
+    "key": "ra|medically_necessary|initial|ra.mn.init.prescriber_specialty",
+    "criterion_id": "ra.mn.init.prescriber_specialty",
+    "text": "Prescribed by or in consultation with a rheumatologist",
+    "check": "prescriber_specialty",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "Ordered by a rheumatologist (NUCC 207RR0500X)",
+    "evidence": [
+     {
+      "resource_type": "Practitioner",
+      "resource_id": "prac-rheum-02",
+      "path": "qualification[0].code",
+      "date": "2019-03-04",
+      "display": "Rheumatology",
+      "value": null,
+      "unit": null
+     }
+    ]
+   }
+  ],
+  "result": "Not Met"
+ },
+ "outstanding": [
+  {
+   "key": "ra|medically_necessary|initial|ra.mn.init.step_dmard",
+   "text": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD)",
+   "result": "Not Met",
+   "reason_code": "VALUE_FAILS",
+   "what_is_needed": "A DMARD trial of at least 3 months, or a documented intolerance"
+  },
+  {
+   "key": "ra|medically_necessary|initial|ra.mn.init.step_prior_biologic",
+   "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of rheumatoid arthritis",
+   "result": "Not Met",
+   "reason_code": "VALUE_FAILS",
+   "what_is_needed": "A prior biologic or JAK inhibitor, as another way through the step-therapy rule"
+  },
+  {
+   "key": "ra|medically_necessary|initial|ra.mn.init.currently_on_drug",
+   "text": "Patient is currently on Cimzia",
+   "result": "Not Met",
+   "reason_code": "VALUE_FAILS",
+   "what_is_needed": "Proof the patient is already on Cimzia (mainly for renewals)"
+  },
+  {
+   "key": "ra|medically_necessary|initial|ra.mn.init.attestation",
+   "text": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration",
+   "result": "Missing",
+   "reason_code": "ATTESTATION_REQUIRED",
+   "what_is_needed": "Prescriber signs the self-injection attestation on the request form"
+  }
+ ]
+}

@@ -1,0 +1,10 @@
+fastapi
+uvicorn[standard]
+sqlalchemy>=2.0
+python-multipart
+argon2-cffi
+pydantic>=2
+python-dotenv
+# needed by Yusra's Phase 1 code (policy upload)
+pymupdf
+openai

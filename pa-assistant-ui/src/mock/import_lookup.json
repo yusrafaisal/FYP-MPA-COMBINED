@@ -1,0 +1,199 @@
+{
+ "records": [
+  {
+   "record_id": "cimzia__cigna__commercial",
+   "drug": "Cimzia",
+   "ingredient": "certolizumab",
+   "payer_slug": "cigna",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "cimzia__humana__medicare",
+   "drug": "Cimzia",
+   "ingredient": "certolizumab",
+   "payer_slug": "humana",
+   "plan": "medicare"
+  },
+  {
+   "record_id": "cimzia__uhc__commercial",
+   "drug": "Cimzia",
+   "ingredient": "certolizumab",
+   "payer_slug": "uhc",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "orencia__cigna__commercial",
+   "drug": "Orencia (intravenous)",
+   "ingredient": "abatacept",
+   "payer_slug": "cigna",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "orencia__humana__medicare",
+   "drug": "Orencia",
+   "ingredient": "abatacept",
+   "payer_slug": "humana",
+   "plan": "medicare"
+  },
+  {
+   "record_id": "orencia__uhc__commercial",
+   "drug": "Orencia",
+   "ingredient": "abatacept",
+   "payer_slug": "uhc",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "simponi_aria__bsca__medicaid",
+   "drug": "Simponi Aria",
+   "ingredient": "golimumab",
+   "payer_slug": "bsca",
+   "plan": "medicaid"
+  },
+  {
+   "record_id": "simponi_aria__cigna__commercial",
+   "drug": "Simponi Aria",
+   "ingredient": "golimumab",
+   "payer_slug": "cigna",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "simponi_aria__humana__medicare",
+   "drug": "Simponi Aria",
+   "ingredient": "golimumab",
+   "payer_slug": "humana",
+   "plan": "medicare"
+  },
+  {
+   "record_id": "simponi_aria__uhc__commercial",
+   "drug": "Simponi Aria",
+   "ingredient": "golimumab",
+   "payer_slug": "uhc",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "tezspire__blue_shield_ca__commercial",
+   "drug": "Tezspire",
+   "ingredient": "tezepelumab",
+   "payer_slug": "blue_shield_ca",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "tezspire__cigna__commercial",
+   "drug": "Tezspire",
+   "ingredient": "tezepelumab",
+   "payer_slug": "cigna",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "tezspire__humana__medicare",
+   "drug": "Tezspire",
+   "ingredient": "tezepelumab",
+   "payer_slug": "humana",
+   "plan": "medicare"
+  },
+  {
+   "record_id": "tezspire__uhc__commercial",
+   "drug": "Tezspire",
+   "ingredient": "tezepelumab",
+   "payer_slug": "uhc",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "xolair__blue_shield_ca__commercial",
+   "drug": "Xolair",
+   "ingredient": "omalizumab",
+   "payer_slug": "blue_shield_ca",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "xolair__cigna__commercial",
+   "drug": "Xolair",
+   "ingredient": "omalizumab",
+   "payer_slug": "cigna",
+   "plan": "commercial"
+  },
+  {
+   "record_id": "xolair__humana__medicare",
+   "drug": "Xolair / Omlyclo",
+   "ingredient": "omalizumab",
+   "payer_slug": "humana",
+   "plan": "medicare"
+  },
+  {
+   "record_id": "xolair__uhc__commercial",
+   "drug": "Xolair",
+   "ingredient": "omalizumab",
+   "payer_slug": "uhc",
+   "plan": "commercial"
+  }
+ ],
+ "drug_names": {
+  "omalizumab": [
+   "omalizumab",
+   "xolair",
+   "omlyclo"
+  ],
+  "tralokinumab": [
+   "tralokinumab",
+   "adbry"
+  ],
+  "abrocitinib": [
+   "abrocitinib",
+   "cibinqo"
+  ],
+  "certolizumab": [
+   "certolizumab",
+   "cimzia"
+  ],
+  "golimumab": [
+   "golimumab",
+   "simponi"
+  ],
+  "lebrikizumab": [
+   "lebrikizumab",
+   "ebglyss"
+  ],
+  "abatacept": [
+   "abatacept",
+   "orencia"
+  ],
+  "tezepelumab": [
+   "tezepelumab",
+   "tezspire"
+  ],
+  "dupilumab": [
+   "dupilumab",
+   "dupixent"
+  ]
+ },
+ "payers": {
+  "bsca": [
+   "medi-cal"
+  ],
+  "uhc": [
+   "unitedhealthcare",
+   "united healthcare"
+  ],
+  "cigna": [
+   "cigna"
+  ],
+  "humana": [
+   "humana"
+  ],
+  "blue_shield_ca": [
+   "blue shield"
+  ]
+ },
+ "diseases": {
+  "ra": [
+   "M05",
+   "M06"
+  ],
+  "asthma": [
+   "J45"
+  ],
+  "ad": [
+   "L20"
+  ]
+ }
+}

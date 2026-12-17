@@ -1,0 +1,8 @@
+﻿__pycache__/
+*.pyc
+matcher_results*.csv
+coverage_*.csv
+results_*/
+extra_batch*/
+checks_backup.py
+*.zip

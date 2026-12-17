@@ -1,0 +1,301 @@
+{
+ "format": "sorted_rule_record/v1",
+ "record_id": "cimzia__uhc__commercial",
+ "record_id_inside_file": "cimzia__uhc__commercial",
+ "source_file": "rule_records/cimzia__uhc__commercial.json",
+ "drug": "Cimzia",
+ "requested_ingredient": "certolizumab",
+ "payer": "UnitedHealthcare",
+ "status": "draft",
+ "indications": [
+  {
+   "indication_id": "ra",
+   "indication_name": "Rheumatoid Arthritis",
+   "disease": "ra",
+   "icd10_codes": [],
+   "criteria_sets": [
+    {
+     "tier": "medically_necessary",
+     "therapy_phase": "initial",
+     "in_scope": true,
+     "root": {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Medically necessary initial therapy for RA",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "ra|medically_necessary|initial|ra.mn.init.diagnosis",
+        "criterion_id": "ra.mn.init.diagnosis",
+        "text": "Diagnosis of moderately to severely active rheumatoid arthritis",
+        "original_type": "diagnosis",
+        "chart_fact_key": "diagnosis_ra_active",
+        "check": "diagnosis",
+        "params": {
+         "icd10_prefixes": [
+          "M05",
+          "M06"
+         ],
+         "snomed": [
+          "69896004"
+         ],
+         "severity_rule": {
+          "type": "lab",
+          "measure": "CDAI",
+          "op": "gt",
+          "value": 10,
+          "why": "CDAI > 10 = moderate/high activity (same rule as summarize_ra_output.py)"
+         },
+         "min_duration_days": null
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [
+         "record has no ICD-10 list for this indication; used the disease default M05/M06"
+        ],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "group",
+        "operator": "ANY",
+        "label": "Step therapy requirements",
+        "children": [
+         {
+          "node_type": "criterion",
+          "key": "ra|medically_necessary|initial|ra.mn.init.step_dmard",
+          "criterion_id": "ra.mn.init.step_dmard",
+          "text": "History of failure intolerance to a 3 month trial of one non-biologic disease modifying anti-rheumatic drug (DMARD)",
+          "original_type": "step_therapy",
+          "chart_fact_key": "prior_dmard_trial",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "methotrexate",
+            "leflunomide",
+            "hydroxychloroquine",
+            "sulfasalazine"
+           ],
+           "drug_classes": [
+            "csDMARD"
+           ],
+           "min_count": 1,
+           "min_days": 90,
+           "at_max_dose": true,
+           "lookback_days": null,
+           "intolerance_counts": true
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "ra|medically_necessary|initial|ra.mn.init.step_prior_biologic",
+          "criterion_id": "ra.mn.init.step_prior_biologic",
+          "text": "Patient has been previously treated with a systemic targeted immunomodulator FDA-approved for the treatment of rheumatoid arthritis",
+          "original_type": "prior_biologic_exposure",
+          "chart_fact_key": "prior_biologic_ra",
+          "check": "prior_therapy",
+          "params": {
+           "drugs": [
+            "adalimumab",
+            "etanercept",
+            "infliximab",
+            "golimumab",
+            "abatacept",
+            "tocilizumab",
+            "sarilumab",
+            "anakinra",
+            "rituximab",
+            "tofacitinib",
+            "baricitinib",
+            "upadacitinib",
+            "apremilast",
+            "deucravacitinib",
+            "secukinumab",
+            "ixekizumab",
+            "brodalumab",
+            "bimekizumab",
+            "ustekinumab",
+            "guselkumab",
+            "risankizumab",
+            "tildrakizumab",
+            "mirikizumab",
+            "vedolizumab",
+            "ozanimod",
+            "etrasimod",
+            "abrocitinib",
+            "ritlecitinib",
+            "deuruxolitinib"
+           ],
+           "drug_classes": [
+            "ra_targeted_immunomodulators"
+           ],
+           "min_count": 1,
+           "min_days": null,
+           "at_max_dose": false,
+           "lookback_days": null,
+           "intolerance_counts": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "removed the requested drug itself from the list"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         },
+         {
+          "node_type": "criterion",
+          "key": "ra|medically_necessary|initial|ra.mn.init.currently_on_drug",
+          "criterion_id": "ra.mn.init.currently_on_drug",
+          "text": "Patient is currently on Cimzia",
+          "original_type": "currently_on_drug",
+          "chart_fact_key": "currently_on_cimzia",
+          "check": "current_therapy",
+          "params": {
+           "drugs": [
+            "certolizumab"
+           ],
+           "drug_classes": [],
+           "min_days": null,
+           "before_request_only": true,
+           "waiver_if_intolerant": false
+          },
+          "applies_when": null,
+          "needs_review": false,
+          "review_reasons": [],
+          "notes": [
+           "requested drug: only doses/orders dated BEFORE the request count (the request itself never proves this)"
+          ],
+          "filled_by": "script",
+          "in_scope": true
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "ra|medically_necessary|initial|ra.mn.init.attestation",
+        "criterion_id": "ra.mn.init.attestation",
+        "text": "Prescriber attestation that the patient or caregiver is not able to be trained or are physically unable to administer Cimzia FDA labeled for self-administration",
+        "original_type": "attestation",
+        "chart_fact_key": "prescriber_attestation_unable_self_administer",
+        "check": "attestation",
+        "params": {},
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "ra|medically_necessary|initial|ra.mn.init.dosing_per_fda",
+        "criterion_id": "ra.mn.init.dosing_per_fda",
+        "text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA",
+        "original_type": "dosing_per_fda_label",
+        "chart_fact_key": "dosing_per_fda_label",
+        "check": "dosing",
+        "params": {
+         "drug": "certolizumab",
+         "rule": "cimzia_label",
+         "max_dose_mg": null,
+         "policy_text": "Cimzia is initiated and titrated according to US FDA labeled dosing for RA"
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "ra|medically_necessary|initial|ra.mn.init.combination_exclusion",
+        "criterion_id": "ra.mn.init.combination_exclusion",
+        "text": "Patient is not receiving Cimzia in combination with a systemic targeted immunomodulator",
+        "original_type": "combination_exclusion",
+        "chart_fact_key": "concurrent_immunomodulators",
+        "check": "no_concurrent_drug",
+        "params": {
+         "drugs": [
+          "adalimumab",
+          "etanercept",
+          "baricitinib",
+          "abatacept",
+          "upadacitinib",
+          "golimumab",
+          "tofacitinib",
+          "infliximab",
+          "tocilizumab",
+          "sarilumab",
+          "anakinra",
+          "rituximab",
+          "apremilast",
+          "deucravacitinib",
+          "secukinumab",
+          "ixekizumab",
+          "brodalumab",
+          "bimekizumab",
+          "ustekinumab",
+          "guselkumab",
+          "risankizumab",
+          "tildrakizumab",
+          "mirikizumab",
+          "vedolizumab",
+          "ozanimod",
+          "etrasimod",
+          "abrocitinib",
+          "ritlecitinib",
+          "deuruxolitinib"
+         ],
+         "drug_classes": [
+          "ra_targeted_immunomodulators"
+         ],
+         "allowed": []
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       },
+       {
+        "node_type": "criterion",
+        "key": "ra|medically_necessary|initial|ra.mn.init.prescriber_specialty",
+        "criterion_id": "ra.mn.init.prescriber_specialty",
+        "text": "Prescribed by or in consultation with a rheumatologist",
+        "original_type": "prescriber_specialty",
+        "chart_fact_key": "prescriber_specialty",
+        "check": "prescriber_specialty",
+        "params": {
+         "specialties": [
+          "rheumatologist"
+         ],
+         "nucc": [
+          "207RR0500X",
+          "2080P0216X"
+         ]
+        },
+        "applies_when": null,
+        "needs_review": false,
+        "review_reasons": [],
+        "notes": [],
+        "filled_by": "script",
+        "in_scope": true
+       }
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

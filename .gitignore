@@ -1,0 +1,13 @@
+.env
+.env.local
+.venv/
+node_modules/
+__pycache__/
+*.pyc
+patients/
+normalized*/
+results_*/
+*.csv
+*.db
+*.sqlite
+.git_off/

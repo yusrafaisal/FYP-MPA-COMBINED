@@ -1,0 +1,454 @@
+{
+ "format": "evaluation/v1",
+ "evaluation_id": "8f1c2b9e-0000-4000-8000-000000000004",
+ "created_at": "2026-12-09T08:00:00Z",
+ "matcher_version": "0.1.0",
+ "patient_id": "SYN-AS-0001",
+ "patient_file": "SYN-AS-0001.json",
+ "record_id": "xolair__cigna__commercial",
+ "record_status": "draft",
+ "sorted_record_sha256": "f3be432d8ea2b106dbe8bdb2443619660ecf21fc78779db2f398dd3212e70582",
+ "indication_id": "asthma",
+ "tier": "medically_necessary",
+ "therapy_phase": "initial",
+ "as_of": "2021-06-14",
+ "as_of_source": "MedicationRequest.authoredOn of the Xolair request",
+ "root_result": "Met",
+ "root_result_if_attested": "Met",
+ "decision": "pass",
+ "counts": {
+  "Met": 10,
+  "Missing": 7,
+  "Not Met": 1
+ },
+ "tree": {
+  "node_type": "group",
+  "operator": "ALL",
+  "label": "Patient meets ALL initial criteria",
+  "children": [
+   {
+    "node_type": "criterion",
+    "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.age_requirement",
+    "criterion_id": "asthma.med.ne.initial.age_requirement",
+    "text": "Patient is ≥ 6 years of age",
+    "check": "age",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "29 years old on the request date (needs 6 or older)",
+    "evidence": [
+     {
+      "resource_type": "Patient",
+      "resource_id": "pat-as-01",
+      "path": "birthDate",
+      "date": "1992-02-11",
+      "display": "Date of birth",
+      "value": null,
+      "unit": null
+     }
+    ]
+   },
+   {
+    "node_type": "group",
+    "operator": "ANY",
+    "label": "Patient has a history of ONE of the following",
+    "children": [
+     {
+      "node_type": "group",
+      "operator": "ALL",
+      "label": "Patient meets BOTH lung function criteria",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1",
+        "criterion_id": "asthma.med.ne.initial.fev1",
+        "text": "Patient has a forced expiratory volume in 1 second (FEV1) < 80% predicted",
+        "check": "lab_threshold",
+        "result": "Met",
+        "reason_code": "VALUE_OK",
+        "reason_text": "FEV1 68% of predicted on 20 May 2021 (needs < 80%)",
+        "evidence": [
+         {
+          "resource_type": "Observation",
+          "resource_id": "obs-fev1-04",
+          "path": "valueQuantity",
+          "date": "2021-05-20",
+          "display": "FEV1 % predicted",
+          "value": 68,
+          "unit": "%"
+         }
+        ]
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_fvc",
+        "criterion_id": "asthma.med.ne.initial.fev1_fvc",
+        "text": "Patient has an FEV1/forced vital capacity (FVC) < 0.80",
+        "check": "lab_threshold",
+        "result": "Met",
+        "reason_code": "VALUE_OK",
+        "reason_text": "FEV1/FVC 0.71 on 20 May 2021 (needs < 0.80)",
+        "evidence": [
+         {
+          "resource_type": "Observation",
+          "resource_id": "obs-fev1fvc-04",
+          "path": "valueQuantity",
+          "date": "2021-05-20",
+          "display": "FEV1/FVC",
+          "value": 0.71,
+          "unit": "{ratio}"
+         }
+        ]
+       }
+      ],
+      "result": "Met"
+     },
+     {
+      "node_type": "group",
+      "operator": "ANY",
+      "label": "Patient meets ONE response criterion",
+      "children": [
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_bronchodilator",
+        "criterion_id": "asthma.med.ne.initial.fev1_improvement_bronchodilator",
+        "text": "Increase of ≥12% and ≥200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
+        "check": "lab_threshold",
+        "result": "Missing",
+        "reason_code": "NO_DATA",
+        "reason_text": "No before-and-after bronchodilator spirometry in the chart",
+        "evidence": []
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_between_visits",
+        "criterion_id": "asthma.med.ne.initial.fev1_improvement_between_visits",
+        "text": "Increase of ≥12% and ≥200ml in FEV1 between prescriber visits",
+        "check": "other",
+        "result": "Missing",
+        "reason_code": "NOT_IN_STRUCTURED_DATA",
+        "reason_text": "Our charts don't record FEV1 change between visits",
+        "evidence": []
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_treatment",
+        "criterion_id": "asthma.med.ne.initial.fev1_improvement_treatment",
+        "text": "Increase of ≥12% and ≥200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
+        "check": "other",
+        "result": "Missing",
+        "reason_code": "NOT_IN_STRUCTURED_DATA",
+        "reason_text": "Our charts don't record FEV1 change after treatment",
+        "evidence": []
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.exercise_challenge_testing",
+        "criterion_id": "asthma.med.ne.initial.exercise_challenge_testing",
+        "text": "Positive exercise challenge testing",
+        "check": "other",
+        "result": "Missing",
+        "reason_code": "NOT_IN_STRUCTURED_DATA",
+        "reason_text": "Exercise challenge tests are not recorded in our charts",
+        "evidence": []
+       },
+       {
+        "node_type": "criterion",
+        "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.bronchial_challenge_testing",
+        "criterion_id": "asthma.med.ne.initial.bronchial_challenge_testing",
+        "text": "Positive bronchial challenge testing",
+        "check": "other",
+        "result": "Missing",
+        "reason_code": "NOT_IN_STRUCTURED_DATA",
+        "reason_text": "Bronchial challenge tests are not recorded in our charts",
+        "evidence": []
+       }
+      ],
+      "result": "Missing"
+     }
+    ],
+    "result": "Met"
+   },
+   {
+    "node_type": "criterion",
+    "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.ige_level",
+    "criterion_id": "asthma.med.ne.initial.ige_level",
+    "text": "Patient has a baseline immunoglobulin E (IgE) level ≥ 30 IU/mL",
+    "check": "lab_threshold",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "Total IgE 245 IU/mL on 3 Nov 2020 (needs 30 or more)",
+    "evidence": [
+     {
+      "resource_type": "Observation",
+      "resource_id": "obs-ige-02",
+      "path": "valueQuantity",
+      "date": "2020-11-03",
+      "display": "IgE total",
+      "value": 245,
+      "unit": "[IU]/mL"
+     }
+    ]
+   },
+   {
+    "node_type": "group",
+    "operator": "ANY",
+    "label": "split by hand: Patient has a baseline positive skin test or in vitro test f",
+    "children": [
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.allergen_test.a",
+      "criterion_id": "asthma.med.ne.initial.allergen_test",
+      "text": "Positive skin test for allergen-specific IgE",
+      "check": "procedure",
+      "result": "Missing",
+      "reason_code": "NO_DATA",
+      "reason_text": "No allergen skin test in the chart",
+      "evidence": []
+     },
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.allergen_test.b",
+      "criterion_id": "asthma.med.ne.initial.allergen_test",
+      "text": "Positive in vitro test for allergen-specific IgE",
+      "check": "lab_threshold",
+      "result": "Met",
+      "reason_code": "VALUE_OK",
+      "reason_text": "House dust mite specific IgE 3.2 kU/L, positive",
+      "evidence": [
+       {
+        "resource_type": "Observation",
+        "resource_id": "obs-sige-01",
+        "path": "valueQuantity",
+        "date": "2020-11-03",
+        "display": "Dermatophagoides pteronyssinus IgE",
+        "value": 3.2,
+        "unit": "k[IU]/L"
+       }
+      ]
+     }
+    ],
+    "result": "Met"
+   },
+   {
+    "node_type": "group",
+    "operator": "ALL",
+    "label": "Patient has received combo therapy",
+    "children": [
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.corticosteroid_therapy",
+      "criterion_id": "asthma.med.ne.initial.corticosteroid_therapy",
+      "text": "Patient has received at least 3 consecutive months of combination therapy with an inhaled medium- or high-dose corticosteroid",
+      "check": "prior_therapy",
+      "result": "Met",
+      "reason_code": "VALUE_OK",
+      "reason_text": "Fluticasone/salmeterol 500/50 twice a day for 14 months before the request",
+      "evidence": [
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-ics-02",
+        "path": "dosageInstruction[0]",
+        "date": "2020-04-02",
+        "display": "fluticasone propionate 0.5 MG / salmeterol 0.05 MG Dry Powder Inhaler",
+        "value": 1000,
+        "unit": "ug/d"
+       }
+      ]
+     },
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.additional_medication",
+      "criterion_id": "asthma.med.ne.initial.additional_medication",
+      "text": "At least one additional asthma controller or asthma maintenance medication",
+      "check": "prior_therapy",
+      "result": "Met",
+      "reason_code": "VALUE_OK",
+      "reason_text": "Montelukast 10 mg daily alongside the inhaler",
+      "evidence": [
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-mont-01",
+        "path": "dosageInstruction[0]",
+        "date": "2020-06-15",
+        "display": "montelukast 10 MG Oral Tablet",
+        "value": 10,
+        "unit": "mg/d"
+       }
+      ]
+     }
+    ],
+    "result": "Met"
+   },
+   {
+    "node_type": "group",
+    "operator": "ANY",
+    "label": "Patient has uncontrolled asthma",
+    "children": [
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.asthma_exacerbations",
+      "criterion_id": "asthma.med.ne.initial.asthma_exacerbations",
+      "text": "Patient experienced two or more asthma exacerbations requiring systemic corticosteroids in the previous year",
+      "check": "event_count",
+      "result": "Met",
+      "reason_code": "VALUE_OK",
+      "reason_text": "3 oral prednisone bursts in the 12 months before the request (needs 2)",
+      "evidence": [
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-pred-07",
+        "path": "authoredOn",
+        "date": "2020-09-10",
+        "display": "prednisone 20 MG Oral Tablet",
+        "value": null,
+        "unit": null
+       },
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-pred-08",
+        "path": "authoredOn",
+        "date": "2021-01-22",
+        "display": "prednisone 20 MG Oral Tablet",
+        "value": null,
+        "unit": null
+       },
+       {
+        "resource_type": "MedicationRequest",
+        "resource_id": "mr-pred-09",
+        "path": "authoredOn",
+        "date": "2021-04-30",
+        "display": "prednisone 20 MG Oral Tablet",
+        "value": null,
+        "unit": null
+       }
+      ]
+     },
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.hospitalization_exacerbation",
+      "criterion_id": "asthma.med.ne.initial.hospitalization_exacerbation",
+      "text": "Patient experienced one or more asthma exacerbation(s) requiring hospitalization, ED visit, or urgent care visit in the previous year",
+      "check": "event_count",
+      "result": "Not Met",
+      "reason_code": "VALUE_FAILS",
+      "reason_text": "Encounters recorded, none is an asthma ED visit or admission in 12 months",
+      "evidence": []
+     },
+     {
+      "node_type": "criterion",
+      "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.worsening_on_steroid_taper",
+      "criterion_id": "asthma.med.ne.initial.worsening_on_steroid_taper",
+      "text": "Patient has asthma that worsens upon tapering of oral corticosteroid therapy",
+      "check": "other",
+      "result": "Missing",
+      "reason_code": "NOT_IN_STRUCTURED_DATA",
+      "reason_text": "Worsening on steroid taper is not recorded in our charts",
+      "evidence": []
+     }
+    ],
+    "result": "Met"
+   },
+   {
+    "node_type": "criterion",
+    "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.prescriber_specialty",
+    "criterion_id": "asthma.med.ne.initial.prescriber_specialty",
+    "text": "The medication is prescribed by or in consultation with an allergist, immunologist, or pulmonologist",
+    "check": "prescriber_specialty",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "Ordered by a pulmonologist (NUCC 207RP1001X)",
+    "evidence": [
+     {
+      "resource_type": "Practitioner",
+      "resource_id": "prac-pulm-01",
+      "path": "qualification[0].code",
+      "date": "2021-06-14",
+      "display": "Pulmonary Disease",
+      "value": null,
+      "unit": null
+     }
+    ]
+   },
+   {
+    "node_type": "criterion",
+    "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.dosing",
+    "criterion_id": "asthma.med.ne.initial.dosing",
+    "text": "Approve up to a maximum dose of 375 mg administered subcutaneously not more frequently than once every 2 weeks",
+    "check": "dosing",
+    "result": "Met",
+    "reason_code": "VALUE_OK",
+    "reason_text": "300 mg every 4 weeks for IgE 245 IU/mL and 82 kg, within the 375 mg limit",
+    "evidence": [
+     {
+      "resource_type": "MedicationRequest",
+      "resource_id": "mr-xolair-01",
+      "path": "dosageInstruction[0]",
+      "date": "2021-06-14",
+      "display": "omalizumab 150 MG/ML Prefilled Syringe",
+      "value": 300,
+      "unit": "mg"
+     }
+    ]
+   }
+  ],
+  "result": "Met"
+ },
+ "outstanding": [
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_bronchodilator",
+   "text": "Increase of ≥12% and ≥200ml in FEV1 following administration of a standard dose of a short-acting bronchodilator",
+   "result": "Missing",
+   "reason_code": "NO_DATA",
+   "what_is_needed": "Spirometry before and after a short-acting bronchodilator"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_between_visits",
+   "text": "Increase of ≥12% and ≥200ml in FEV1 between prescriber visits",
+   "result": "Missing",
+   "reason_code": "NOT_IN_STRUCTURED_DATA",
+   "what_is_needed": "Note from the prescriber"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.fev1_improvement_treatment",
+   "text": "Increase of ≥12% and ≥200ml in FEV1 from baseline to after at least 4 weeks of asthma treatment",
+   "result": "Missing",
+   "reason_code": "NOT_IN_STRUCTURED_DATA",
+   "what_is_needed": "Note from the prescriber"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.exercise_challenge_testing",
+   "text": "Positive exercise challenge testing",
+   "result": "Missing",
+   "reason_code": "NOT_IN_STRUCTURED_DATA",
+   "what_is_needed": "Exercise challenge test report"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.bronchial_challenge_testing",
+   "text": "Positive bronchial challenge testing",
+   "result": "Missing",
+   "reason_code": "NOT_IN_STRUCTURED_DATA",
+   "what_is_needed": "Bronchial challenge test report"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.allergen_test.a",
+   "text": "Positive skin test for allergen-specific IgE",
+   "result": "Missing",
+   "reason_code": "NO_DATA",
+   "what_is_needed": "A positive allergen skin test"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.hospitalization_exacerbation",
+   "text": "Patient experienced one or more asthma exacerbation(s) requiring hospitalization, ED visit, or urgent care visit in the previous year",
+   "result": "Not Met",
+   "reason_code": "VALUE_FAILS",
+   "what_is_needed": "An asthma ED visit or hospital stay in the last 12 months"
+  },
+  {
+   "key": "asthma|medically_necessary|initial|asthma.med.ne.initial.worsening_on_steroid_taper",
+   "text": "Patient has asthma that worsens upon tapering of oral corticosteroid therapy",
+   "result": "Missing",
+   "reason_code": "NOT_IN_STRUCTURED_DATA",
+   "what_is_needed": "Note from the prescriber"
+  }
+ ]
+}
